@@ -38,7 +38,10 @@ entfernt auch den Abschnitt — und umgekehrt.
 
 **Schutzregeln für den Browser (Simon, 22.10.2026).** Jede Antwort trägt die
 Header aus `SECURITY_HEADERS` in `next.config.ts` (keine fremde Seite darf uns
-einbetten, nosniff, Referrer-Policy, keine Kamera, kein Mikrofon, kein Standort
+einbetten, außer defaultguy.com: Johannes' eigene Seite zeigt raban.ai dort im
+alten Rechner, 21.11.2026; deshalb nennt `frame-ancestors` diese eine Domain,
+und `X-Frame-Options` gibt es nicht mehr, weil es nur alles oder nichts kann,
+nosniff, Referrer-Policy, keine Kamera, kein Mikrofon, kein Standort
 im Browser), und „X-Powered-By: Next.js“ ist aus. Eine Skript-Regel (volle CSP)
 gibt es bewusst nicht; wer eine einbaut, prüft vorher Globus und Fenster-Szenen.
 Soll raban.ai selbst irgendwo eingebettet werden (iframe) oder braucht die

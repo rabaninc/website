@@ -9,14 +9,16 @@ import type { NextConfig } from "next";
 const ASKS_FOR_MARKDOWN = [{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" }];
 
 // Rules every response hands the browser (2026-10-22): no other site may frame
-// ours, files are only what their type says, a link out names our domain but
+// ours, except defaultguy.com (2026-11-21, Johannes: his own site shows
+// raban.ai on the old computer in its room; frame-ancestors names it, and
+// X-Frame-Options is gone because it can only say all or nothing and would
+// forbid that too), files are only what their type says, a link out names our domain but
 // not the page, and the site asks for no camera, microphone or location (the
 // globe reads the country from Vercel's headers, not from the browser). HTTPS
 // only comes from Vercel itself. No script policy (CSP beyond frame-ancestors):
 // the globe and the window scenes would need testing against one first.
 const SECURITY_HEADERS = [
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
-  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://defaultguy.com https://www.defaultguy.com" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
