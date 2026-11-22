@@ -48,6 +48,11 @@ Soll raban.ai selbst irgendwo eingebettet werden (iframe) oder braucht die
 Seite Browser-Standort, Kamera oder Mikrofon, müssen die Regeln dort
 angepasst werden, sonst blockiert der Browser es.
 
+**Abhängigkeiten ohne offene Meldungen (Johannes, 22.11.2026).** `npm audit` meldet nichts. Dafür steht in
+`package.json` unter `overrides` `d3-color` auf `^3.1.0`: `react-simple-maps` 3.0.0 zieht über `d3-zoom` 2 noch
+`d3-color` 2 mit einer gemeldeten Lücke, und `npm audit fix` kommt daran nicht vorbei. Der Globus nutzt den Zoom nicht
+und zeichnet mit der neuen Fassung unverändert. Die Zeile kann weg, sobald `react-simple-maps` selbst `d3-zoom` 3 verlangt.
+
 **Texte und Grafiken (Neubau 28.09.2026):** Die Startseite trägt die ganze
 Seite, im Stil von typesafe.ai: oben der Globus-Hero (Aufbau wie
 vorher: Leitsatz oben links, Globus dahinter, kurzer Text unten rechts; seit
