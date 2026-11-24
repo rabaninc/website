@@ -1,4 +1,4 @@
-// Copied from rabaninc/app (`frontend/src/bausteine/rabanPunkte.ts`, 2026-11-15) and kept identical from the next
+// Copied from rabaninc/app (`frontend/src/bausteine/rabanPunkte.ts`, 2026-11-24) and kept identical from the next
 // comment on, so site and app draw the same sign: change it there first, then copy it here again. Only this type
 // stands in for the app's import of its conversation states (`ton/gptlive.ts`); the site draws from `raban-sign.tsx`.
 type Anzeigezustand = 'hoert' | 'denkt' | 'spricht' | 'wartet' | 'riss' | 'ende' | 'aus' | 'verbindet' | 'pause'
@@ -14,7 +14,7 @@ type Anzeigezustand = 'hoert' | 'denkt' | 'spricht' | 'wartet' | 'riss' | 'ende'
  * | --- | --- |
  * | `aus` | ein einzelner Punkt in der Mitte — Rabans Punkt, wie im App-Symbol |
  * | `ruht` | eine flache Zeile kleiner grauer Punkte, steht still: Raban hört gerade nicht zu (Pause, stumm) |
- * | `hoert` | offen und hohl: Platz für das, was die Person sagt (Scheibe: atmet langsam; Kranz und Reihe: gehen mit dem Mikrofon mit) |
+ * | `hoert` | die Person spricht: Scheibe wie `spricht`, nur mit ihrer Stimme; Kranz und Reihe: offen und hohl, gehen mit dem Mikrofon mit |
  * | `denkt` | es dreht sich: denkt nach, sucht, verbindet, die Verbindung hakt |
  * | `spricht` | voll: Rabans Stimme bewegt die Punkte (Scheibe: sie funkeln) |
  *
@@ -150,18 +150,6 @@ function reihe(form: Form, i: number, u: Uhren): Punkt {
   }
 }
 
-/**
- * Ein Atemzug alle 5,6 Sekunden, 0 (ausgeatmet) bis 1 (eingeatmet): ein wenig kürzer ein als aus, weich an beiden
- * Enden — so langsam wie ein ruhiger Mensch, nicht im Takt einer Stimme. So hört die Scheibe zu (Johannes,
- * 15.11.2026: „Only Atmen … but make it stronger“): aktiv, aber klar nicht so, als täte Raban gerade etwas. Was die Person
- * sagt, ändert daran nichts. Verworfen am selben Tag: eine Welle, die mit der Stimme mitgeht (bis dahin in der App),
- * Nachhall, Umlauf, Ruhig, Nicken in den Pausen der Person und Atmen mit Nicken.
- */
-function atemzug(zeit: number): number {
-  const p = umlauf((TAU * zeit) / 5.6) / TAU
-  return p < 0.42 ? 0.5 - 0.5 * Math.cos((Math.PI * p) / 0.42) : 0.5 + 0.5 * Math.cos((Math.PI * (p - 0.42)) / 0.58)
-}
-
 /** Scheibe: Mitte, innerer Ring (6) und äußerer Ring (12). Welcher Punkt auf welchem Ring an welcher Stelle sitzt. */
 function platz(i: number): { ring: 0 | 1 | 2; winkel: number } {
   if (i === 0) return { ring: 0, winkel: OBEN }
@@ -171,9 +159,11 @@ function platz(i: number): { ring: 0 | 1 | 2; winkel: number } {
 const RING = [0, 0.4, 0.8] as const
 
 /**
- * Scheibe: neunzehn Punkte, die an ihrem Platz bleiben; nur ihre Größe wandert. Beim Zuhören ist die Scheibe hohl und
- * atmet langsam, beim Nachdenken streicht ein Zeiger aus großen Punkten im Kreis wie auf einem
- * Suchschirm, beim Antworten funkeln die Punkte mit der Stimme (`Sprechweise`).
+ * Scheibe: neunzehn Punkte, die an ihrem Platz bleiben; nur ihre Größe wandert. Beim Nachdenken streicht ein Zeiger aus
+ * großen Punkten im Kreis wie auf einem Suchschirm; beim Antworten funkeln die Punkte mit Rabans Stimme (`Sprechweise`),
+ * beim Zuhören genauso mit der Stimme der Person. Vom 15. bis 16.11.2026 atmete die Scheibe beim Zuhören langsam und
+ * hohl, ganz gleich, was gesagt wurde; Johannes, 16.11.2026: Wenn Raban nicht spricht, spricht die Person — dieselbe
+ * Bewegung als Rückmeldung reicht.
  */
 function scheibe(form: Form, i: number, u: Uhren): Punkt {
   const { ring, winkel } = platz(i)
@@ -183,17 +173,15 @@ function scheibe(form: Form, i: number, u: Uhren): Punkt {
       return pol(0, winkel, ring === 0 ? PUNKT : 0.05)
     case 'ruht':
       return zeile(rho, winkel, 0.065)
-    case 'hoert': {
-      // Hohl, und es atmet: Einatmen weitet die Scheibe und macht die Punkte voller, Ausatmen zieht sie unter die Ruhe
-      // zusammen. Die Stimme der Person spielt nicht mit.
-      const zug = atemzug(u.zeit)
-      return pol(rho * (0.94 + 0.12 * zug), winkel, [0.03, 0.055, 0.095][ring] * (0.85 + 0.4 * zug))
-    }
     case 'denkt': {
       // Der Zeiger: außen ein Stück hinterher, so wird aus dem Strich ein Bogen.
       const nah = Math.max(0, Math.cos(winkel - u.dreh[0] + ring * 0.3))
       return pol(rho, winkel, ring === 0 ? 0.075 : 0.035 + 0.085 * nah ** 4)
     }
+    // Zuhören sieht aus wie Sprechen, nur bewegt es die Stimme der Person (`Lauf` nimmt dann den Pegel am Mikrofon):
+    // Spricht Raban nicht, spricht die Person — ein eigenes Zuhören braucht es nicht (Johannes, 16.11.2026). Schweigen
+    // beide, liegt die Scheibe still und voll.
+    case 'hoert':
     case 'spricht':
       switch (u.sprechweise) {
         case 'welle': {
@@ -284,11 +272,12 @@ const leer = () => Object.fromEntries(FORMEN.map((f) => [f, 0])) as Record<Form,
 
 /**
  * Die Form als stehendes Bild — für `prefers-reduced-motion`, für das erste Bild im Markup und für Stellen, an denen
- * das Zeichen nur Marke ist. Beim Nachdenken steht der Zeiger schräg, beim Antworten mitten in einer Silbe.
+ * das Zeichen nur Marke ist. Beim Nachdenken steht der Zeiger schräg, beim Antworten (und bei der Scheibe beim Zuhören)
+ * mitten in einer Silbe.
  */
 export function stillbild(art: Art, form: Form, sprechweise: Sprechweise = 'funkeln'): Bild {
   const schraeg = { kranz: 0, reihe: -38 * GRAD, scheibe: -40 * GRAD }[art]
-  const laut = form === 'spricht' ? 0.6 : 0
+  const laut = form === 'spricht' || (form === 'hoert' && art === 'scheibe') ? 0.6 : 0
   const u: Uhren = { zeit: 0, dreh: form === 'denkt' ? [schraeg, -schraeg] : [0, 0], pegel: laut, nach: laut, echo: [laut, laut], sprechweise }
   return mischen(art, einzig(form), u)
 }

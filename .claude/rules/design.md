@@ -130,12 +130,14 @@ touch (the navbar's glass and polish, the section index, LinkStyle, the
   bigger company uses; don't bring a ball, a face or a character back, and
   don't model the motion on any other company's assistant. The dots keep
   their places, only their size says what Raban does: one dot in the middle
-  (no conversation), hollow, the middle tiny and the rim big, breathing in and
-  out slowly and clearly whatever the person says (listening: attentive, but
-  never looking as if Raban were doing something; Johannes, 2026-11-15), a sweep of a few big
+  (no conversation), a sweep of a few big
   dots circling like a radar (thinking, filling in), every dot sparkling in
   its own beat as strongly as the voice (speaking, „Funkeln“; the app keeps
-  „Welle“ as the second choice), a flat grey row (paused). The maths is the
+  „Welle“ as the second choice), the same sparkle with the person's voice
+  (listening — no animation of its own since Johannes, 2026-11-16: when Raban
+  isn't talking, the person is; the site, having no microphone, hands it
+  made-up syllables; still and full when nobody talks), a flat grey row
+  (paused). From 2026-11-15 to 11-16 the disc listened hollow and breathing. The maths is the
   app's (`home/window/raban-punkte.ts`, a copy of its `rabanPunkte.ts`,
   identical but for one type): change the sign in the app first, then copy
   the file again, never edit it here. In a window the sign shows the form
