@@ -146,6 +146,16 @@ touch (the navbar's glass and polish, the section index, LinkStyle, the
   stands; server, reduced motion and a scene already in view get the last
   form as a still picture. Sizes as in the app: 40px beside the voice
   controls, 16px beside a line of text.
+- **The windows show the app as it is: only the video** (2026-12-08,
+  after the app's redesign of the same day). Three scenes, record, check,
+  follow (`home/window/scenes.tsx`). The process is a video filling the
+  card under a 70px header with the process name; every control lies on the
+  video in white on black (`--app-video`, `--app-video-ink`, the only
+  place these two tokens are used), with the app's sizes: 55px buttons,
+  the step chip top left, the bar with the step marks at the bottom. No
+  chat, no composer, no plan card in a window any more; if the app gets
+  them back, rebuild the scene from the app, not from git. The video is a
+  still photo from `public/fenster/`; nothing is filmed.
 - **The footer is a card, not a slab:** inset `--inset` from the sides,
   flush on the bottom of the page as if the page edge cut it off (top
   corners rounded 40px, bottom square), static (it does not animate in). Inside, Personio's

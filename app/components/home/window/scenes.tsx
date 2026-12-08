@@ -5,653 +5,447 @@ import Image, { type StaticImageData } from "next/image";
 import druckbogen from "@/public/fenster/druckbogen.jpg";
 import schachtel from "@/public/fenster/schachtel.jpg";
 
-import { AppWindow, CardHeader, Composer, DoneButton, Message } from "../app-window";
+import { AppWindow, CardHeader, HeadButton, More } from "../app-window";
 
 import type { WindowCopy } from "./content";
-import { Icon } from "./icons";
-import { Playback, Show, Typed, typedUntil, useAfter, useClock } from "./playback";
-import { RabanSign, type SignScript } from "./raban-sign";
+import { Icon, type IconName } from "./icons";
+import { Playback, Show, useClock } from "./playback";
+import { RabanSign } from "./raban-sign";
 
-// The five scenes of "So arbeitet Raban", in the order Johannes set on
-// 2026-09-30: knowledge going in (a recording), coming out (a plan), the gap
-// (Raban asks the person who knows), Raban doing a step itself, and what
-// that task draws on. Each
-// plays once on its own clock (./playback.tsx); the times are milliseconds
-// from the moment the window comes into view. Sizes are the app's own
-// (app/components/home/app-window.tsx draws the app at its real size).
+// The three scenes of "So arbeitet Raban" (2026-12-08, replacing the five of
+// 2026-09-30, since the app is now built around one thing): someone films a
+// task once, Raban splits the video into steps and the lead checks them, and
+// everyone else follows the video at the machine. Each plays once on its own
+// clock (./playback.tsx); the times are milliseconds from the moment the
+// window comes into view. Sizes are the app's own (../app-window.tsx draws
+// the app at its real size). In the app a process is nothing but its video:
+// the card's top row names it, the video fills the card, and every control
+// lies on the video — one size, two tones — so the scenes are built from the
+// same few pieces: Film, Chip, VButton, Bar.
 
 type Scene = { c: WindowCopy; label: string };
 
-/** A card inside a conversation, as wide as the app lets its cards get. */
-const CARD = "max-w-xl rounded-xl border border-app-line";
+/** Seconds as the app writes them: 0:52. */
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-/* ── 01 Record: Johannes explains by voice, Raban draws the thread ──────── */
-
-/** Milliseconds between two steps Raban hears. */
-const STEP = 150;
-
-/** When each phase is heard, when each of its steps is heard, and when Raban
- *  has summed it up (grey → ink) — counted from the steps themselves, so the
- *  timing follows the content. Phases 1–3 come first; then Raban asks back,
- *  and the answer lands as one more step in phase 3; phase 4 is still being
- *  told and stays grey. */
-function recordTimeline(r: WindowCopy["record"]) {
-  let at = 400;
-  const phase = (count: number, summed: boolean) => {
-    const heard = at;
-    const steps = Array.from({ length: count }, (_, j) => heard + 100 + j * STEP);
-    at = heard + 100 + count * STEP + 250;
-    const done = summed ? at : undefined;
-    at += 200;
-    return { heard, steps, done };
-  };
-  const phases = r.phases.slice(0, 3).map((p) => phase(p.steps.length, true));
-  const asked = at + 200;
-  const added = asked + 1500; // the spoken answer isn't shown, only the step it becomes
-  const addedDone = added + 400;
-  at = addedDone + 300;
-  phases.push(phase(r.phases[3].steps.length, false));
-  return { phases, asked, added, addedDone, end: at + 600 };
+/** 0 → 1 between two moments of the scene's clock, eased out. */
+function glide(t: number, from: number, to: number) {
+  const x = Math.min(1, Math.max(0, (t - from) / (to - from)));
+  return 1 - (1 - x) ** 3;
 }
 
-export function RecordScene({ c, label }: Scene) {
-  const r = c.record;
-  const time = recordTimeline(r);
-  // Raban's sign, as in the app's voice mode (Johannes, 2026-11-14; the ball
-  // until then): it opens into the disc as the recording starts and listens,
-  // sparkling with the person's voice (since 2026-11-16 the same as speaking),
-  // speaks while Raban asks, and listens again; the recording is still running
-  // when the window rests, so it rests open.
-  const sign: SignScript = [
-    [0, "hoert"],
-    [time.asked, "spricht"],
-    [time.asked + 1000, "hoert"],
-  ];
-  let no = 0;
+/* ── The pieces on a video ──────────────────────────────────────────────── */
+
+/** The video, filling the card under its top row: 6px of card around it, the
+ *  app's large radius, a fall to black at top and bottom so the white
+ *  controls stand on any picture. `look` is where in the picture the camera
+ *  is, so each step shows another part of the same film. */
+function Film({ look = "50% 50%", children }: { look?: string; children: React.ReactNode }) {
   return (
-    <Playback length={time.end}>
-      <AppWindow label={label} menu={c.menu} open={0} running>
-        <CardHeader icon="sparkles" title={r.title} />
-        <div className="flex min-h-0 flex-1 flex-col px-5 pb-5 pt-2">
-          <Show at={150}>
-            <p className="text-xs font-medium text-app-grey">{r.hearing}</p>
-            <p className="mt-1 text-lg font-medium tracking-tight">{r.topic}</p>
-          </Show>
-          <div className="mt-6 grid grid-cols-4">
-            {r.phases.map((phase, i) => {
-              const times = time.phases[i];
-              // The first step comes with the photo taken at the press: speech, text and pictures go in alike.
-              const steps = phase.steps.map((text, j) => ({
-                text,
-                heard: times.steps[j],
-                done: times.done,
-                photo: i === 0 && j === 0 ? druckbogen : undefined,
-              }));
-              if (i === 2) steps.push({ text: r.added, heard: time.added, done: time.addedDone, photo: undefined });
-              const numbered = steps.map((s) => ({ ...s, no: ++no }));
-              return (
-                <Phase
-                  key={phase.title}
-                  n={i + 1}
-                  word={r.phase}
-                  title={phase.title}
-                  heard={times.heard}
-                  done={times.done}
-                  steps={numbered}
-                  last={i === r.phases.length - 1}
-                />
-              );
-            })}
-          </div>
-          <div className="mt-auto flex items-end gap-5">
-            <RabanSign className="size-10" script={sign} talking />
-            <div className="min-w-0 max-w-md flex-1 pb-1">
-              <Show at={time.asked}>
-                <p className="text-xs font-medium text-app-grey">{r.asks}</p>
-                <p className="mt-0.5">{r.question}</p>
-              </Show>
-            </div>
-            <div className="ml-auto flex shrink-0 items-center gap-2">
-              <span className="flex h-9 items-center gap-2 rounded-lg border border-app-line px-3 text-sm font-medium">
-                <Icon name="mic" className="size-4" />
-                {r.mute}
-              </span>
-              <span className="flex h-9 items-center gap-2 rounded-lg border border-app-line px-3 text-sm font-medium">
-                <Icon name="pause" className="size-4" />
-                {r.pause}
-              </span>
-              <span className="flex h-9 items-center gap-2 rounded-lg bg-app-ink px-3 text-sm font-medium text-app-card">
-                <span className="size-3.5 rounded-[3px] bg-app-card" />
-                {r.end}
-              </span>
-            </div>
-          </div>
-        </div>
-      </AppWindow>
-    </Playback>
-  );
-}
-
-function Phase({
-  n,
-  word,
-  title,
-  heard,
-  done,
-  steps,
-  last,
-}: {
-  n: number;
-  word: string;
-  title: string;
-  heard: number;
-  done?: number;
-  steps: { text: string; heard: number; done?: number; no: number; photo?: StaticImageData }[];
-  last: boolean;
-}) {
-  const summed = useAfter(done ?? Number.POSITIVE_INFINITY) && done !== undefined;
-  return (
-    <Show at={heard} className="min-w-0">
-      <div className="flex items-center pt-1">
-        <span
-          className={`size-2.5 shrink-0 rounded-full ${
-            summed ? "bg-app-ink" : "border border-dashed border-app-grey bg-app-card"
-          }`}
-        />
-        {!last && <span className="h-px flex-1 bg-app-line" />}
-      </div>
-      <div className="pr-8 pt-3">
-        <p className="text-2xs font-medium uppercase tracking-wide text-app-grey">
-          {word} {n}
-        </p>
-        <p className={`text-sm font-medium transition-colors duration-500 ${summed ? "" : "text-app-grey"}`}>{title}</p>
-        <ol className="mt-2 flex flex-col gap-1.5">
-          {steps.map((s) => (
-            <StepLine key={s.no} {...s} />
-          ))}
-        </ol>
-      </div>
-    </Show>
-  );
-}
-
-function StepLine({
-  text,
-  heard,
-  done,
-  no,
-  photo,
-}: {
-  text: string;
-  heard: number;
-  done?: number;
-  no: number;
-  photo?: StaticImageData;
-}) {
-  const summed = useAfter(done ?? Number.POSITIVE_INFINITY) && done !== undefined;
-  return (
-    <Show as="li" at={heard} className="flex gap-2">
-      <span className="w-4 shrink-0 tabular-nums text-app-grey">{no}</span>
-      <span className="min-w-0">
-        <span className={`block leading-snug transition-colors duration-500 ${summed ? "" : "text-app-grey"}`}>{text}</span>
-        {photo && (
-          <Show as="span" at={heard + 250} className="mt-1.5 block w-24 overflow-hidden rounded-md border border-app-line">
-            <Image src={photo} alt="" sizes="128px" className="block h-auto w-full" />
-          </Show>
-        )}
-      </span>
-    </Show>
-  );
-}
-
-/* ── 02 Plan: someone asks how, Raban answers with the steps ────────────── */
-
-export function PlanScene({ c, label }: Scene) {
-  const p = c.plan;
-  const typed = 300;
-  const sent = typedUntil(typed, p.question, 22) + 300;
-  const raban = sent + 500;
-  const lead = raban + 350;
-  const card = lead + 350;
-  const step = (i: number) => card + 200 + i * 260;
-  return (
-    <Playback length={step(p.steps.length) + 700}>
-      <AppWindow label={label} menu={c.menu} open={1}>
-        <CardHeader icon="search" title={p.title} right={<DoneButton text={c.done} />} />
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden px-2 pt-1">
-          <Message who={c.me} initial={c.meInitial} time="09:14" mine at={sent}>
-            {p.question}
-            <span className="mt-2 block w-48 overflow-hidden rounded-xl border border-app-line bg-app-fill">
-              <Image src={schachtel} alt="" sizes="256px" className="block h-auto w-full" />
-            </span>
-          </Message>
-          <Message who="Raban" initial="R" time="09:14" at={raban}>
-            <Show at={lead}>{p.lead}</Show>
-            <Show at={card} className={`${CARD} mt-2.5 px-4 pb-3 pt-3.5`}>
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-xs font-medium">{p.head}</span>
-                <span className="text-xs text-app-grey">{p.from}</span>
-              </div>
-              <ol className="mt-2">
-                {p.steps.map((s, i) => (
-                  <Show
-                    key={s.text}
-                    as="li"
-                    at={step(i)}
-                    className="flex items-center gap-3 border-t border-app-line py-2 first:border-t-0"
-                  >
-                    <span className="w-3 shrink-0 text-xs tabular-nums text-app-grey">{i + 1}</span>
-                    <span className="min-w-0 flex-1">{s.text}</span>
-                    <span className="shrink-0 rounded-md bg-app-fill px-1.5 py-0.5 text-xs text-app-grey">{s.source}</span>
-                  </Show>
-                ))}
-              </ol>
-            </Show>
-          </Message>
-        </div>
-        <Composer
-          placeholder={c.placeholder}
-          text={p.question}
-          at={typed}
-          sendAt={sent}
-          photo={{ src: schachtel, remove: p.removePhoto }}
-        />
-      </AppWindow>
-    </Playback>
-  );
-}
-
-/* ── 03 Follow up: it isn't written anywhere, Raban asks the person ─────── */
-
-export function AskScene({ c, label }: Scene) {
-  const a = c.ask;
-  const typed = 400;
-  const sent = typedUntil(typed, a.question, 28) + 300;
-  const raban = sent + 500;
-  const reply = raban + 350;
-  const card = reply + 600;
-  const person = card + 300;
-  const buttons = person + 250;
-  const press = buttons + 1400;
-  const done = press + 260;
-  return (
-    <Playback length={done + 700}>
-      <AppWindow label={label} menu={c.menu} open={2}>
-        <CardHeader icon="search" title={a.title} right={<DoneButton text={c.done} />} />
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden px-2 pt-1">
-          {/* The exchange before: already there when the window comes in. */}
-          <Message who={c.me} initial={c.meInitial} time="09:26" mine at={0}>
-            {a.before}
-          </Message>
-          <Message who="Raban" initial="R" time="09:26" at={0}>
-            {a.beforeAnswer}
-            <span className="mt-1.5 flex w-fit items-center gap-1.5 rounded-md bg-app-fill px-1.5 py-0.5 text-xs text-app-grey">
-              <Icon name="file" className="size-3.5" />
-              {a.beforeSource}
-            </span>
-          </Message>
-          <Message who={c.me} initial={c.meInitial} time="09:28" mine at={sent}>
-            {a.question}
-          </Message>
-          <Message who="Raban" initial="R" time="09:28" at={raban}>
-            <Show at={reply}>{a.reply}</Show>
-            <Show at={card}>
-              <Request a={a} person={person} buttons={buttons} press={press} done={done} />
-            </Show>
-          </Message>
-        </div>
-        <Composer placeholder={c.placeholder} text={a.question} at={typed} sendAt={sent} />
-      </AppWindow>
-    </Playback>
-  );
-}
-
-function Request({
-  a,
-  person,
-  buttons,
-  press,
-  done,
-}: {
-  a: WindowCopy["ask"];
-  person: number;
-  buttons: number;
-  press: number;
-  done: number;
-}) {
-  const t = useClock();
-  const pressed = t >= press && t < done;
-  const sent = t >= done;
-  return (
-    <div
-      className={`mt-2.5 max-w-xl rounded-xl border px-4 pb-3.5 pt-3.5 transition-colors duration-500 ${
-        sent ? "border-app-line" : "border-app-ink"
-      }`}
-    >
-      <p className="flex items-center gap-1.5 text-xs">
-        <span className={`size-1.5 rounded-full ${sent ? "bg-app-grey" : "bg-app-ink"}`} />
-        <span className="font-medium">{a.status}</span>
-        <span className="text-app-grey">· {sent ? a.sent : a.waiting}</span>
-      </p>
-      <p className="mt-2.5 border-l-2 border-app-line pl-3">{a.request}</p>
-      <Show at={person} className="mt-3.5 flex items-center gap-3 rounded-lg border border-app-line px-3 py-2.5">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-app-ink text-xs font-medium text-app-card">
-          {a.initials}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-medium leading-tight">{a.person}</span>
-          <span className="block text-xs text-app-grey">{sent ? a.asked : a.suggested}</span>
-        </span>
-        {!sent && (
-          <span className="flex items-center gap-1 text-sm text-app-grey">
-            {a.change}
-            <Icon name="chevronDown" className="size-4" />
-          </span>
-        )}
-      </Show>
-      {sent ? (
-        <p className="mt-3.5 flex min-h-9 items-center gap-2 text-xs text-app-grey">
-          <Icon name="check" className="size-4 text-app-ink" />
-          <span className="min-w-0">{a.sentNote}</span>
-        </p>
-      ) : (
-        <Show at={buttons} className="mt-3.5 flex gap-2">
-          <span
-            className={`flex h-9 flex-[1.7] items-center justify-center rounded-lg text-sm font-medium text-app-card transition-[scale,background-color] duration-150 ${
-              pressed ? "scale-[0.97] bg-app-ink/80" : "bg-app-ink"
-            }`}
-          >
-            {a.send}
-          </span>
-          <span className="flex h-9 flex-1 items-center justify-center rounded-lg border border-app-line text-sm font-medium">
-            {a.discard}
-          </span>
-        </Show>
-      )}
+    <div className="relative mx-[7px] mb-[7px] min-h-0 flex-1 overflow-hidden rounded-[12.5px] bg-app-video text-[20px] leading-[25px] text-app-video-ink">
+      <Image
+        src={druckbogen}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 50vw, 90vw"
+        className="object-cover transition-[object-position] duration-700 ease-out"
+        style={{ objectPosition: look }}
+      />
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-app-video/60 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-app-video/75 to-transparent" />
+      {children}
     </div>
   );
 }
 
-/* ── 04 Get it done: the recorded task on the left, Raban at step 4 ─────── */
-
-const FIELD_PACE = 14;
-
-export function TaskScene({ c, label }: Scene) {
-  const k = c.task;
-  // Each field types in, then its source shows, then a short pause.
-  const starts: number[] = [];
-  let at = 500;
-  for (const f of k.fields) {
-    starts.push(at);
-    at += f.open ? 500 : f.value.length * FIELD_PACE + 400;
-  }
-  const submit = at + 200;
-  const waiting = submit + 300;
-  // The small sign beside "Raban · step 4", as in the app: it thinks while Raban fills the form, then lies still as the full disc.
-  const sign: SignScript = [
-    [0, "denkt"],
-    [waiting, "hoert"],
-  ];
+/** A button on the video: the app's large size (70px here), dark and
+ *  see-through, or white for the one step forward. */
+function VButton({
+  icon,
+  text,
+  light = false,
+  pressed = false,
+  children,
+}: {
+  icon?: IconName;
+  text?: string;
+  light?: boolean;
+  pressed?: boolean;
+  children?: React.ReactNode;
+}) {
   return (
-    <Playback length={waiting + 700}>
-      <AppWindow label={label} menu={c.menu} nav="tasks">
-        <CardHeader
-          icon="tasks"
-          title={k.title}
-          right={<span className="rounded-full bg-app-fill px-2.5 py-1 text-xs text-app-grey">{k.state}</span>}
-        />
-        <div className="grid min-h-0 flex-1 grid-cols-[380px_1fr] border-t border-app-line">
-          <div className="border-r border-app-line px-4 py-5">
-            <p className="px-1 text-lg font-medium leading-snug tracking-tight">{k.name}</p>
-            <p className="mt-1 px-1 text-xs text-app-grey">{k.meta}</p>
-            <ol className="mt-5 flex flex-col gap-1">
-              {k.steps.map((text, i) => (
-                <TaskStep key={text} n={i + 1} text={text} k={k} waiting={waiting} />
-              ))}
-            </ol>
-          </div>
-          <div className="min-w-0 px-6 py-5">
-            <p className="flex items-center gap-1.5 text-xs font-medium text-app-grey">
-              <RabanSign className="size-4" script={sign} />
-              {k.raban}
-            </p>
-            <p className="mt-1 text-lg font-medium tracking-tight">{k.form}</p>
-            <dl className="mt-4">
-              {k.fields.map((f, i) => (
-                <Field key={f.label} f={f} at={starts[i]} sourceWord={k.source} />
-              ))}
-            </dl>
-            <Show at={submit} className="mt-4 flex items-center justify-between gap-4 border-t border-app-line pt-4">
-              <span className="text-xs text-app-grey">{k.count}</span>
-              <span className="flex h-9 items-center whitespace-nowrap rounded-lg bg-app-ink px-4 text-sm font-medium text-app-card">
-                {k.submit}
-              </span>
-            </Show>
-          </div>
-        </div>
-      </AppWindow>
-    </Playback>
-  );
-}
-
-function TaskStep({ n, text, k, waiting }: { n: number; text: string; k: WindowCopy["task"]; waiting: number }) {
-  const t = useClock();
-  const state = n < 4 ? "done" : n === 4 ? "raban" : "open";
-  return (
-    <li className={`flex gap-3 rounded-lg px-2.5 py-2 ${state === "raban" ? "bg-app-fill" : ""}`}>
-      <span className="mt-0.5">
-        <StepMark state={state} working={state === "raban" && t < waiting} />
-      </span>
-      <span className="min-w-0">
-        <span className={`block ${state === "open" ? "text-app-grey" : ""}`}>{text}</span>
-        {state === "raban" && (
-          <span className="block text-xs text-app-grey">{t < waiting ? k.working : k.waiting}</span>
-        )}
-      </span>
-    </li>
-  );
-}
-
-/** A step's mark: ticked, half full while Raban has it, an empty ring still to come. */
-function StepMark({ state, working }: { state: "done" | "raban" | "open"; working: boolean }) {
-  if (state === "done")
-    return (
-      <span className="flex size-4 items-center justify-center rounded-full bg-app-ink text-app-card">
-        <Icon name="check" className="size-2.5 [stroke-width:3]" />
-      </span>
-    );
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      aria-hidden
-      className={`size-4 ${state === "open" ? "text-app-grey/60" : ""} ${working ? "motion-safe:animate-pulse" : ""}`}
+    <span
+      className={`flex h-[70px] shrink-0 items-center justify-center gap-2.5 rounded-[12.5px] font-medium transition-[scale,opacity] duration-150 ${
+        text ? "px-6" : "w-[70px]"
+      } ${light ? "bg-app-video-ink text-app-video" : "bg-app-video/45 backdrop-blur-md"} ${
+        pressed ? "scale-[0.96] opacity-80" : ""
+      }`}
     >
-      <circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      {state === "raban" && <path d="M8 3.5 A4.5 4.5 0 0 1 8 12.5 Z" fill="currentColor" />}
+      {icon && <Icon name={icon} className="size-[25px]" />}
+      {children}
+      {text}
+    </span>
+  );
+}
+
+/** A step's number in its square, white for the one that runs. */
+function Number_({ n }: { n: number }) {
+  return (
+    <span className="flex size-[50px] shrink-0 items-center justify-center rounded-[7.5px] bg-app-video-ink font-medium tabular-nums text-app-video">
+      {n}
+    </span>
+  );
+}
+
+/** Top left on the video: the step that runs. With `field` it is the step's
+ *  name as the lead edits it, without the arrow that opens the list. */
+function Chip({ n, name, field = false }: { n: number; name: string; field?: boolean }) {
+  return (
+    <span className="flex h-[70px] min-w-0 items-center gap-[15px] rounded-[12.5px] bg-app-video/45 pl-2.5 pr-5 backdrop-blur-md">
+      <Number_ n={n} />
+      <span className="truncate text-[22.5px] font-medium">{name}</span>
+      {!field && <Icon name="chevronDown" className="size-[25px] opacity-70" />}
+    </span>
+  );
+}
+
+/** The three filled marks in the middle of a video (lucide's SkipBack, Play,
+ *  SkipForward, filled as the app fills them). */
+function Mark({ name }: { name: "back" | "play" | "next" }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-[25px]" fill="currentColor" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      {name === "play" && <path d="M7 4l12 8-12 8z" />}
+      {name === "back" && (
+        <>
+          <path d="M19 20 9 12l10-8z" />
+          <path d="M5 19V5" fill="none" />
+        </>
+      )}
+      {name === "next" && (
+        <>
+          <path d="m5 4 10 8-10 8z" />
+          <path d="M19 5v14" fill="none" />
+        </>
+      )}
     </svg>
   );
 }
 
-function Field({
-  f,
-  at,
-  sourceWord,
+/** The bar at the foot of every video: the time now, the track, the length.
+ *  Over each step's start stands its number, the running step's stretch is
+ *  lighter. With `handles` (editing) a grip sits on every start instead. Only
+ *  the first `shown` steps are there yet. */
+function Bar({
+  starts,
+  length,
+  now,
+  active,
+  handles = false,
+  shown,
 }: {
-  f: WindowCopy["task"]["fields"][number];
-  at: number;
-  sourceWord: string;
+  starts: number[];
+  length: number;
+  now: number;
+  active: number;
+  handles?: boolean;
+  shown?: number;
 }) {
-  const t = useClock();
-  const typedEnd = at + f.value.length * FIELD_PACE;
+  const pct = (s: number) => `${(Math.min(length, Math.max(0, s)) / length) * 100}%`;
+  const count = shown ?? starts.length;
+  const from = starts[active] ?? 0;
+  const to = starts[active + 1] ?? length;
   return (
-    <div className="grid grid-cols-[150px_1fr] gap-4 border-t border-app-line py-2.5">
-      <dt className="text-app-grey">{f.label}</dt>
-      <dd className="min-w-0">
-        <span className={`block ${f.open ? "text-app-signal" : ""}`}>
-          {f.open ? (
-            <Show as="span" at={at}>
-              {f.value}
-            </Show>
-          ) : (
-            <>
-              <Typed at={at} text={f.value} pace={FIELD_PACE} />
-              {/* The rest of the text holds the line's width from the start, so rows never jump. */}
-              {t < typedEnd && (
-                <span className="invisible">{f.value.slice(Math.max(0, Math.floor((t - at) / FIELD_PACE)))}</span>
+    <div className="flex items-center gap-[15px] text-[17.5px] tabular-nums">
+      <span className="w-[52px] shrink-0 text-right">{clock(now)}</span>
+      <div className="relative min-w-0 flex-1 pb-5 pt-[34px]">
+        <div className="relative">
+          {starts.map((s, i) => (
+            <span
+              key={i}
+              className={`absolute flex -translate-x-1/2 flex-col items-center gap-[5px] text-[15px] font-medium leading-none transition-opacity duration-300 ${
+                handles ? "bottom-1/2 translate-y-[17px]" : "bottom-full mb-2"
+              } ${i >= count ? "opacity-0" : !handles && i !== active ? "opacity-60" : ""}`}
+              style={{ left: pct(s) }}
+            >
+              {i + 1}
+              {handles && (
+                <span className={`h-[30px] w-2.5 rounded-[5px] bg-app-video-ink shadow-sm transition-[scale] ${i === active ? "scale-x-150" : ""}`} />
               )}
-            </>
-          )}
-        </span>
-        {f.source && (
-          <Show at={typedEnd + 100} className="text-xs text-app-grey">
-            {sourceWord}: {f.source}
-          </Show>
-        )}
-      </dd>
+            </span>
+          ))}
+          <div className="relative h-[7.5px] overflow-hidden rounded-[5px] bg-app-video-ink/25">
+            <div className="absolute inset-y-0 bg-app-video-ink/30" style={{ left: pct(from), width: `calc(${pct(to)} - ${pct(from)})` }} />
+            <div className="absolute inset-y-0 left-0 bg-app-video-ink" style={{ width: pct(now) }} />
+            {starts.slice(1, count).map((s, i) => (
+              <span key={i} className="absolute inset-y-0 w-[2px] -translate-x-1/2 bg-app-video/70" style={{ left: pct(s) }} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <span className="w-[52px] shrink-0 opacity-80">{clock(length)}</span>
     </div>
   );
 }
 
-/* ── 05 Inputs: everything the task from 04 draws on ───────────────────── */
+/** Where the camera looks in the one photo, step by step. */
+const LOOKS = ["50% 20%", "20% 55%", "80% 45%", "45% 90%", "65% 30%"];
 
-// The firm connects its systems once; each task picks the ones it reads from
-// (Johannes, 2026-09-30). The view keeps three kinds apart: systems, files
-// someone uploaded, and what people told Raban that was written nowhere.
+/* ── 01 Record: in a job, someone films the task once ───────────────────── */
 
-const SWITCHED = [1300, 1750, 2200]; // the task's three systems switch on, one by one
+const TAP = 900; // „Video aufnehmen“ is tapped
+const CAMERA = 1150; // the camera lies over the card
+const ROLL = 1700; // it records
+const ROLLS = 3350; // …for this long on the scene's clock
+const STOP = ROLL + ROLLS;
+const BACK = STOP + 350; // the job again; Raban watches the video
+const THERE = BACK + 2100; // the new process stands in the job
 
-const FILES = SWITCHED[SWITCHED.length - 1] + 700; // then the uploaded files…
-const HEADS = FILES + 1000; // …then what people told Raban
-
-export function InputsScene({ c, label }: Scene) {
-  const k = c.inputs;
+export function RecordScene({ c, label }: Scene) {
   return (
-    <Playback length={HEADS + 250 * k.heads.rows.length + 800}>
-      <AppWindow label={label} menu={c.menu} nav="tasks">
-        <CardHeader
-          icon="tasks"
-          title={k.title}
-          right={<span className="rounded-full bg-app-fill px-2.5 py-1 text-xs text-app-grey">{k.state}</span>}
-        />
-        <Inputs k={k} />
+    <Playback length={THERE + 900}>
+      <AppWindow label={label} menu={c.menu}>
+        <Record c={c} />
       </AppWindow>
     </Playback>
   );
 }
 
-function Inputs({ k }: { k: WindowCopy["inputs"] }) {
+function Record({ c }: { c: WindowCopy }) {
   const t = useClock();
-  let nth = -1;
-  const systems = k.systems.rows.map((row) => ({ ...row, at: row.on ? SWITCHED[++nth] : undefined }));
-  const chosen = systems.filter((row) => row.at !== undefined && t >= row.at).length;
+  const r = c.record;
+  const filming = t >= CAMERA && t < BACK;
+  const watching = t >= BACK && t < THERE;
+  // The film's clock runs faster than the scene's: the whole 2:14 in a few seconds.
+  const filmed = t < ROLL ? 0 : Math.min(c.length, ((t - ROLL) / ROLLS) * c.length);
   return (
-    <div className="min-h-0 flex-1 border-t border-app-line px-6 pt-5">
-      <div className="flex items-start justify-between gap-6">
-        <div>
-          <p className="text-lg font-medium leading-snug tracking-tight">{k.name}</p>
-          <p className="text-xs text-app-grey">{k.lead}</p>
-        </div>
-        <div className="flex rounded-lg bg-app-fill p-0.5 text-sm">
-          <span className="rounded-md px-3 py-1 text-app-grey">{k.tabs[0]}</span>
-          <span className="rounded-md bg-app-card px-3 py-1 font-medium shadow-xs">{k.tabs[1]}</span>
-        </div>
-      </div>
-
-      <Group label={k.systems.label} right={k.systems.count.replace(/^\d+/, String(chosen))} at={200}>
-        {systems.map((row, i) => {
-          const on = row.at !== undefined && t >= row.at;
-          return (
-            <Show key={row.name} at={300 + i * 120} className="flex h-9 items-center gap-3 px-3">
-              <Icon name={row.icon} className={`size-4 ${on ? "" : "text-app-grey/70"}`} />
-              <span className={`w-44 shrink-0 font-medium transition-colors duration-300 ${on ? "" : "text-app-grey"}`}>
-                {row.name}
-              </span>
-              <span className="min-w-0 flex-1 truncate text-app-grey">{row.what}</span>
-              {row.read && (
-                <Show as="span" at={(row.at ?? 0) + 300} className="text-xs text-app-grey">
-                  {row.read}
-                </Show>
-              )}
-              <Switch on={on} />
-            </Show>
-          );
-        })}
-      </Group>
-
-      <Group
-        label={k.files.label}
+    <>
+      <CardHeader
+        icon="clipboard"
+        title={c.order}
         right={
-          <span className="flex items-center gap-3">
-            {k.files.count}
-            <span className="flex items-center gap-1 rounded-md border border-app-line px-2 py-0.5 text-app-ink">
-              <Icon name="plus" className="size-3.5" />
-              {k.files.add}
-            </span>
-          </span>
+          <>
+            <More />
+            <HeadButton icon="video" text={r.button} pressed={t >= TAP && t < CAMERA} />
+          </>
         }
-        at={FILES}
-      >
-        {k.files.rows.map((row, i) => (
-          <Show key={row.name} at={FILES + 100 + i * 180} className="flex h-9 items-center gap-3 px-3">
-            <Icon name="file" className="size-4 text-app-grey" />
-            <span className="min-w-0 flex-1 truncate">{row.name}</span>
-            <span className="text-xs text-app-grey">{row.by}</span>
+      />
+      <div className="grid min-h-0 flex-1 grid-cols-3 content-start gap-5 px-5 pt-2.5 text-[20px] leading-[25px]">
+        {t >= THERE && (
+          <Show at={THERE}>
+            <Tile photo={druckbogen} name={c.process} length={clock(c.length)} state={r.draft} />
           </Show>
-        ))}
-      </Group>
-
-      <Group label={k.heads.label} right={k.heads.count} at={HEADS}>
-        {k.heads.rows.map((row, i) => (
-          <Show key={row.what} at={HEADS + 100 + i * 250} className="flex h-9 items-center gap-3 px-3">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-app-ink text-2xs font-medium text-app-card">
-              {row.who
-                .split(" ")
-                .map((part) => part[0])
-                .join("")}
+        )}
+        <Tile photo={schachtel} name={r.tiles[0].name} length={r.tiles[0].length} state={r.checked} />
+        <Tile photo={druckbogen} look="50% 100%" name={r.tiles[1].name} length={r.tiles[1].length} state={r.checked} />
+      </div>
+      {watching && (
+        <p className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-3 text-[20px] leading-[25px] text-app-grey">
+          <RabanSign className="size-6" script={[[BACK, "denkt"]]} />
+          {r.watching}
+        </p>
+      )}
+      {filming && (
+        <div className="absolute inset-0 z-10 overflow-hidden bg-app-video text-[20px] leading-[25px] text-app-video-ink">
+          <Image src={druckbogen} alt="" fill sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover" />
+          <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-app-video/75 to-transparent" />
+          <div className="absolute left-[15px] top-[15px]">
+            <VButton icon="x" />
+          </div>
+          <span className="absolute left-1/2 top-[15px] flex h-[70px] -translate-x-1/2 items-center gap-3 rounded-[12.5px] bg-app-video/45 px-6 text-[22.5px] font-medium tabular-nums backdrop-blur-md">
+            {t >= ROLL && <span className="size-3 rounded-[3px] bg-app-video-ink motion-safe:animate-pulse" />}
+            {clock(filmed)}
+          </span>
+          {/* The trigger: a white square to start, and while it records the square that stops it. */}
+          <div className="absolute inset-x-0 bottom-6 flex justify-center">
+            <span
+              className={`flex size-[90px] items-center justify-center rounded-[20px] border-[5px] border-app-video-ink transition-[scale] duration-150 ${
+                t >= STOP ? "scale-[0.94]" : ""
+              }`}
+            >
+              <span className={`bg-app-video-ink transition-all duration-200 ${t >= ROLL ? "size-[30px] rounded-[6px]" : "size-[66px] rounded-[13px]"}`} />
             </span>
-            <span className="w-36 shrink-0 font-medium">{row.who}</span>
-            <span className="min-w-0 flex-1 truncate">{row.what}</span>
-            <span className="text-xs text-app-grey">{row.when}</span>
-          </Show>
-        ))}
-      </Group>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** A process in a job, as the app shows it: a still from its video with the
+ *  play mark and its length, under it the name and where it stands. */
+function Tile({
+  photo,
+  look = "50% 50%",
+  name,
+  length,
+  state,
+}: {
+  photo: StaticImageData;
+  look?: string;
+  name: string;
+  length: string;
+  state: string;
+}) {
+  return (
+    <div className="min-w-0">
+      <div className="relative aspect-video overflow-hidden rounded-[12.5px] bg-app-fill text-app-video-ink">
+        <Image src={photo} alt="" fill sizes="(min-width: 1024px) 20vw, 30vw" className="object-cover" style={{ objectPosition: look }} />
+        <span className="absolute left-1/2 top-1/2 flex size-[55px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[10px] bg-app-video/45 backdrop-blur-md">
+          <Mark name="play" />
+        </span>
+        <span className="absolute bottom-2 right-2 rounded-[7.5px] bg-app-video/60 px-2 text-[15px] font-medium tabular-nums">{length}</span>
+      </div>
+      <p className="mt-3 line-clamp-2 font-medium leading-[1.25]">{name}</p>
+      <p className="mt-1 text-[17.5px] text-app-grey">{state}</p>
     </div>
   );
 }
 
-/** One of the three kinds of input: its name and count, then its rows in a
- *  hairline box. */
-function Group({
-  label,
-  right,
-  at,
-  children,
-}: {
-  label: string;
-  right: React.ReactNode;
-  at: number;
-  children: React.ReactNode;
-}) {
+/* ── 02 Check: Raban's steps on the bar, the lead moves one and checks ──── */
+
+const SET = 350; // the first step lands on the bar
+const EACH = 260; // …and one more this often
+const GRIP = SET + 5 * EACH + 500; // the grip of step 3 is taken
+const DROP = GRIP + 1300; // …and let go six seconds later in the film
+const SAVE = DROP + 600; // „Speichern“
+const SAVED = SAVE + 280;
+const CHECK = SAVED + 1000; // „Geprüft“
+const CHECKED = CHECK + 280;
+
+export function CheckScene({ c, label }: Scene) {
   return (
-    <Show at={at} className="mt-5">
-      <div className="mb-1.5 flex items-center justify-between text-xs">
-        <span className="font-medium text-app-grey">{label}</span>
-        <span className="text-app-grey">{right}</span>
-      </div>
-      <div className="divide-y divide-app-line rounded-xl border border-app-line">{children}</div>
-    </Show>
+    <Playback length={CHECKED + 900}>
+      <AppWindow label={label} menu={c.menu}>
+        <Check c={c} />
+      </AppWindow>
+    </Playback>
   );
 }
 
-/** The app's switch: ink when a system feeds this task, a pale track when not. */
-function Switch({ on }: { on: boolean }) {
+function Check({ c }: { c: WindowCopy }) {
+  const t = useClock();
+  const k = c.check;
+  const editing = t < SAVED;
+  // Step 3 starts six seconds later once the lead has moved its grip.
+  const moved = c.steps[2].from + 6 * glide(t, GRIP, DROP);
+  const starts = c.steps.map((s, i) => (i === 2 ? moved : s.from));
+  const shown = t < SET ? 0 : Math.min(c.steps.length, 1 + Math.floor((t - SET) / EACH));
+  // The picture follows the grip; before, it stands on the step that came in last.
+  const active = t >= GRIP ? (editing ? 2 : 0) : Math.max(0, shown - 1);
+  const now = editing ? starts[active] : 0;
   return (
-    <span className={`relative h-[18px] w-8 shrink-0 rounded-full transition-colors duration-300 ${on ? "bg-app-ink" : "bg-app-line"}`}>
-      <span
-        className={`absolute top-[2px] size-[14px] rounded-full bg-app-card shadow-xs transition-[left] duration-300 ${
-          on ? "left-4" : "left-[2px]"
-        }`}
+    <>
+      <CardHeader
+        icon="tasks"
+        title={c.process}
+        right={
+          editing ? undefined : t < CHECKED ? (
+            <>
+              <More />
+              <HeadButton icon="check" text={k.checked} pressed={t >= CHECK} />
+            </>
+          ) : (
+            <>
+              <More />
+              <HeadButton text={k.doing} />
+            </>
+          )
+        }
       />
-    </span>
+      <Film look={LOOKS[active]}>
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-[15px]">
+          <Chip n={active + 1} name={c.steps[active].name} field={editing} />
+          <div className="flex shrink-0 gap-2.5">
+            {editing ? (
+              <>
+                <VButton text={k.cancel} />
+                <VButton icon="check" text={k.save} light pressed={t >= SAVE} />
+              </>
+            ) : (
+              <>
+                <VButton icon="volumeX" />
+                <VButton icon="maximize" />
+              </>
+            )}
+          </div>
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center gap-[15px]">
+          <VButton>
+            <Mark name="back" />
+          </VButton>
+          <VButton>
+            <Mark name="play" />
+          </VButton>
+          <VButton>
+            <Mark name="next" />
+          </VButton>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 px-[15px] pb-2.5">
+          {editing && (
+            <div className="flex gap-2.5">
+              <VButton icon="plus" text={k.add} />
+              <VButton icon="trash" />
+            </div>
+          )}
+          <Bar starts={starts} length={c.length} now={now} active={active} handles={editing} shown={shown} />
+        </div>
+      </Film>
+    </>
+  );
+}
+
+/* ── 03 Follow: at the machine the step repeats until it is done ────────── */
+
+const LOOP = 2600; // one pass through a step, on the scene's clock
+const NEXT = 3000; // „Fertig, weiter“
+const NEXT_UP = NEXT + 280;
+
+export function FollowScene({ c, label }: Scene) {
+  return (
+    <Playback length={NEXT_UP + 2400}>
+      <AppWindow label={label} menu={c.menu}>
+        <Follow c={c} />
+      </AppWindow>
+    </Playback>
+  );
+}
+
+function Follow({ c }: { c: WindowCopy }) {
+  const t = useClock();
+  const f = c.follow;
+  // Step 2 repeats; one tap, and step 3 does. The window rests in step 3.
+  const active = t >= NEXT_UP ? 2 : 1;
+  const starts = c.steps.map((s) => s.from);
+  const from = starts[active];
+  const to = starts[active + 1] ?? c.length;
+  const since = active === 2 ? t - NEXT_UP : t;
+  const part = Number.isFinite(t) ? (since % LOOP) / LOOP : 0.4;
+  const step = c.steps[active];
+  return (
+    <>
+      <CardHeader icon="tasks" title={c.process} />
+      <Film look={LOOKS[active]}>
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-[15px]">
+          <Chip n={active + 1} name={step.name} />
+          <div className="flex shrink-0 gap-2.5">
+            <VButton icon="volumeX" />
+            <VButton icon="maximize" />
+          </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 px-[15px] pb-2.5">
+          <div className="flex items-end justify-between gap-6">
+            <div className="max-w-[560px] pb-1 leading-[1.3]">
+              <p className="font-medium">{step.says}</p>
+              {active === 2 && <p className="opacity-85">{f.note}</p>}
+            </div>
+            <div className="flex shrink-0 gap-2.5">
+              <VButton icon="chevronLeft" />
+              <VButton icon="check" text={f.next} light pressed={t >= NEXT && t < NEXT_UP} />
+            </div>
+          </div>
+          <Bar starts={starts} length={c.length} now={from + (to - from) * part} active={active} />
+        </div>
+      </Film>
+    </>
   );
 }

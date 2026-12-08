@@ -258,6 +258,10 @@
   --app-signal: #8A5200;
   --app-signal-fill: #FDF3E0;
   --app-rec: #C2261A;
+  /* A video in the app and what lies on it (since 2026-12-08): black under the
+     picture, white controls. */
+  --app-video: #000000;
+  --app-video-ink: #FFFFFF;
   --app-card-edge: -1px -1px 0 0 rgba(209, 209, 214, 0.45), 0 0 4px 0 rgba(0, 0, 0, 0.07);
   /* The window's three lights (app-window.tsx), measured on a real macOS
      window on Johannes' Mac (Buzz, 2026-10-01; the screenshot in sRGB):
@@ -316,6 +320,8 @@
   --color-app-signal: var(--app-signal);
   --color-app-signal-fill: var(--app-signal-fill);
   --color-app-rec: var(--app-rec);
+  --color-app-video: var(--app-video);
+  --color-app-video-ink: var(--app-video-ink);
   /* The app's smallest step (11px on a 16px line), for the drawn windows. */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;

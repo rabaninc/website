@@ -57,14 +57,17 @@ und zeichnet mit der neuen Fassung unverändert. Die Zeile kann weg, sobald `rea
 Seite, im Stil von typesafe.ai: oben der Globus-Hero (Aufbau wie
 vorher: Leitsatz oben links, Globus dahinter, kurzer Text unten rechts; seit
 30.09.2026 auf Salbei, Schrift und Globus dunkel), darunter das Problem als eine große Aussage mit drei Punkten (seit
-13.10.2026 aus dem, was der Pilot als Problem nennt: auch nachts, fragen statt suchen, in deiner Sprache; vorher
-Fundstelle, kein Raten, mit Namen),
-dann die App in fünf Zeilen wie auf x.ai/build, das macOS-Fenster im
-Wechsel links und rechts, der Text daneben (seit 30.09.2026 in Johannes'
-Reihenfolge: Aufzeichnen, Fragen mit Plan, Nachfragen bei einem Menschen,
-Raban erledigt einen Schritt selbst, und worauf diese Aufgabe zugreift: aus
-Systemen, die die Firma einmal anschließt und je Aufgabe wählt, aus Dateien
-und aus Köpfen), die Preise als große
+08.12.2026: Zeigen statt schreiben, an der Maschine, auch nachts),
+dann die App in drei Zeilen wie auf x.ai/build, das macOS-Fenster im
+Wechsel links und rechts, der Text daneben (seit 08.12.2026 passend zur
+schlanken App, Johannes: „redo our actual website so it fits to our app“:
+01 Aufnehmen, ein Erfahrener filmt die Aufgabe im Auftrag; 02 Prüfen, Raban
+teilt das Video in Schritte, die Leitung schiebt nach und tippt „Geprüft“;
+03 Nachmachen, an der Maschine läuft Schritt für Schritt nur das Video.
+Vorher fünf Zeilen mit Gespräch, Plan, Nachfragen, Formular und
+angeschlossenen Systemen, in git; der Hero-Text darunter und die häufigen
+Fragen sagen seitdem dasselbe, der Reißverschluss nennt Videos, Prozesse,
+Schritte), die Preise als große
 Zahlen (`#preise`; seit 29.09.2026 weder in Navbar noch Fußkarte verlinkt),
 darunter, wem die Daten gehören (`#eure-daten`, seit 04.10.2026: „Euer Wissen
 gehört euch.“ in Abschnittsgröße links, rechts ein Satz und „Pilot anfragen“,
@@ -82,29 +85,26 @@ und die Fußkarte. `/product` gibt es nicht mehr, es leitet auf die Startseite
 um (`next.config.ts`). Die Fenster sind seit dem 30.09.2026 gezeichnet, keine
 Bildschirmfotos mehr: die App als Code nachgebaut (grauer Boden wie die App im hellen Schema, seit 03.11.2026 `#F2F2F7`, vorher Salbei, mit den drei
 Lichtern und dem Menü, weiße Karte darauf, wie in Buzz), in echter Größe der
-App: ein 1280 × 800 großes Fenster, das Menü in seiner schmalsten Breite
-(220 px), Schrift und Abstände wie in der App (die drei Lichter in Größe,
+App: ein 1280 × 800 großes Fenster, das Menü wie in der App
+(280 px, ein Eintrag „Aufträge“), Schrift und Abstände wie in der App (die drei Lichter in Größe,
 Lage und Farbe wie an einem echten macOS-Fenster gemessen, seit 01.10.2026 ohne den feinen
 dunklen Rand des Systems, der verkleinert wie ein schwarzer Umriss wirkte), als Ganzes auf
 die Breite
 skaliert, damit alle
-fünf gleich groß sind und in der Sprache der Seite erscheinen; jede Szene
+drei gleich groß sind und in der Sprache der Seite erscheinen; jede Szene
 spielt einmal ab, wenn sie ins Bild kommt (`app/components/home/app-window.tsx`,
 `app/components/home/window/`). Raban steht darin seit dem 15.11.2026 wie in der App als sein Zeichen: neunzehn
 runde Punkte als Scheibe in der Farbe der Schrift, ohne Kachel, ohne Gesicht, einfarbig (`window/raban-sign.tsx`; die
 Rechnung `window/raban-punkte.ts` ist die der App, kopiert; Regel in `.claude/rules/design.md`; am selben Tag zuerst
 einen Tag lang als Ring aus acht Punkten). Es ersetzt die weiße Kugel mit den zwei Augen (11.10.–15.11.2026, in git),
 die einer Figur eines größeren Hauses zu nah war (Johannes, 14.11.2026). Die Punkte bleiben am Platz, nur ihre Größe
-wandert. Es steht an zwei Stellen und bewegt sich, solange seine Szene spielt: In 01 öffnet es sich aus einem Punkt zur
-Scheibe und hört zu (sie funkelt mit der Stimme der Person wie beim Sprechen; ein eigenes Zuhören gibt es seit dem
-16.11.2026 nicht mehr), funkelt, wenn Raban fragt, und hört
-wieder zu; in 04 klein neben „Raban · Schritt 4“ denkt es (ein Zeiger aus großen Punkten kreist wie auf einem
-Suchschirm), solange Raban das Formular füllt, und liegt danach still und voll. Endet die Szene, bleibt es stehen, wo es ist; für
+wandert. Seit dem 08.12.2026 steht es an einer Stelle: in 01 denkt es (ein Zeiger aus großen Punkten kreist wie auf einem
+Suchschirm), während Raban sich das Video ansieht (vorher hörte es in 01 zu und füllte in 04 ein Formular, in git). Endet die Szene, bleibt es stehen, wo es ist; für
 Server, reduzierte Bewegung und eine Szene, die schon im Bild war, steht die letzte Form als Bild.
 Die Inhalte sind erfunden (eine
 Faltschachtel-Fertigung, Konto Johannes Koch in der Firma „Raban“); zwei
-echte Fotos zeigen, dass Raban auch Bilder nimmt — am ersten Schritt in 01
-und mit der Frage in 02 (`public/fenster/`, aus freien Bildarchiven geholt und zugeschnitten von
+echte Fotos stehen seit dem 08.12.2026 als Standbilder der Videos (Kacheln in 01, das Video in 02 und 03; die
+Bedienung liegt wie in der App weiß auf dem schwarzen Video, Tokens `--app-video`, `--app-video-ink`) (`public/fenster/`, aus freien Bildarchiven geholt und zugeschnitten von
 `werkzeuge/fenster-fotos/zuschneiden.py`, Quellen und Lizenz dort; fremde Marken weichgezeichnet). `/about` beginnt seit dem 06.10.2026 mit der Auszeichnung (siehe unten), danach
 kommt, wie seit dem 29.09.2026, genau das Bühnen-Pitch-Deck: neun
 Folien (Englisch), aus dem PDF auf ihr 16:9-Feld zugeschnitten

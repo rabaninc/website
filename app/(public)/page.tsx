@@ -12,7 +12,7 @@ import { PinnedZipper } from "../components/home/daten/reissverschluss";
 import { Faq } from "../components/home/faq";
 import { Panel } from "../components/home/panel";
 import { WINDOWS } from "../components/home/window/content";
-import { AskScene, InputsScene, PlanScene, RecordScene, TaskScene } from "../components/home/window/scenes";
+import { CheckScene, FollowScene, RecordScene } from "../components/home/window/scenes";
 import { BARE, BODY, DISPLAY, LABEL, SECTION } from "../components/type";
 import { T } from "./copy";
 
@@ -23,8 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // The home page carries the whole site since the rebuild of 2026-09-28, in
 // typesafe.ai's style: the hero with the globe (sage since 2026-09-30), then the
-// problem as one big statement, the app in five rows the way x.ai/build shows
-// its product (a macOS window with the app drawn in it, left and right in
+// problem as one big statement, the app in three rows (five until 2026-12-08,
+// when the app became one thing: a task filmed once, split into steps,
+// followed at the machine) the way x.ai/build shows its product (a macOS window with the app drawn in it, left and right in
 // turn, the text beside it), the prices, who owns the data, the questions,
 // and the footer card.
 // The words are in ./copy.ts, which also writes them as Markdown for the
@@ -90,8 +91,8 @@ function DataHead({ data }: { data: (typeof T)[keyof typeof T]["data"] }) {
   );
 }
 
-/** The five drawn windows, by the name each row gives its scene. */
-const SCENES = { record: RecordScene, plan: PlanScene, ask: AskScene, task: TaskScene, inputs: InputsScene } as const;
+/** The three drawn windows, by the name each row gives its scene. */
+const SCENES = { record: RecordScene, check: CheckScene, follow: FollowScene } as const;
 
 function Check() {
   return (
@@ -184,9 +185,10 @@ export default async function HomePage() {
           </div>
         </Section>
 
-        {/* How: the app in five rows the way x.ai/build shows its product —
-            knowledge going in, coming out, the gap, Raban doing a step
-            itself, and what that task draws on (Johannes, 2026-09-30). The window stands left in the
+        {/* How: the app in three rows the way x.ai/build shows its product —
+            filming a task, Raban's steps and the lead's check, and following
+            the video at the machine (2026-12-08; five rows since 2026-09-30
+            until then). The window stands left in the
             first row and swaps sides row by row; on narrow screens the text
             comes first, the window under it. A phone turned sideways (768px
             and up, landscape) gets the rows side by side too, 3:2 with the
