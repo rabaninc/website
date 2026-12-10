@@ -17,8 +17,8 @@ const { chromium } = createRequire(join(APP, 'package.json'))('playwright')
 // Der Leitsatz genau wie im Hero (app/(public)/copy.ts), in denselben drei Zeilen, Englisch in
 // Großschreibung wie dort per CSS.
 const LEITSATZ = {
-  de: 'Behält Wissen\nwenn Leute\ngehen.',
-  en: 'Keeps knowledge\nwhen people\nleave.',
+  de: 'Wie haben wir\ndas letztes Mal\ngemacht?',
+  en: 'How did we\ndo this\nlast time?',
 }
 
 const karte = (sprache) => `<!doctype html>

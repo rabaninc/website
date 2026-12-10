@@ -7,11 +7,14 @@ import { blocks, link, list } from "@/utils/markdown";
 // addressed with "Du", as inside the app.
 export const T = {
   de: {
-    lede: "Behält Wissen\nwenn Leute\ngehen.",
-    ledeEm: 6.5,
+    // The question production leads ask us themselves (Johannes picked it,
+    // 10.12.2026; before: „Behält Wissen wenn Leute gehen.“). ledeEm: the
+    // longest line in Inter, measured, plus 2.5 % air like before.
+    lede: "Wie haben wir\ndas letztes Mal\ngemacht?",
+    ledeEm: 6.8,
     // Where we are now, a small label over the deck (Johannes, 10.12.2026).
     now: "Im Campus Founders Incubator, Heilbronn",
-    deck: "Ein Erfahrener filmt eine Aufgabe einmal\nund erklärt sie dabei. Raban teilt das\nVideo in Schritte, und alle anderen folgen\nihnen an der Maschine.",
+    deck: "Raban hat die Antwort: Ein Erfahrener\nfilmt die Aufgabe einmal, Raban teilt das\nVideo in Schritte, und wer sie nächstes\nMal macht, folgt ihnen an der Maschine.",
     why: {
       label: "Warum Raban",
       display: "Das Wichtigste steht in keinem Ordner.",
@@ -122,10 +125,10 @@ export const T = {
     },
   },
   en: {
-    lede: "Keeps knowledge\nwhen people\nleave.",
-    ledeEm: 8.3,
+    lede: "How did we\ndo this\nlast time?",
+    ledeEm: 5.6,
     now: "In the Campus Founders Incubator, Heilbronn",
-    deck: "An expert films a task once and explains\nit along the way. Raban splits the video\ninto steps, and everyone else follows\nthem at the machine.",
+    deck: "Raban keeps the answer: an expert films\nthe task once, Raban splits the video\ninto steps, and whoever does it next\nfollows them at the machine.",
     why: {
       label: "Why Raban",
       display: "What matters most isn't in any folder.",

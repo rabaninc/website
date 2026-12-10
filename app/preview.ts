@@ -9,15 +9,15 @@ export const PREVIEW = {
   de: {
     title: "Raban - Wissen was bleibt",
     description:
-      "Ein Erfahrener filmt eine Aufgabe einmal und erklärt sie dabei. Raban teilt das Video in Schritte, und alle anderen folgen ihnen an der Maschine.",
-    alt: "Raban. Behält Wissen wenn Leute gehen.",
+      "Raban hat die Antwort: Ein Erfahrener filmt die Aufgabe einmal, Raban teilt das Video in Schritte, und wer sie nächstes Mal macht, folgt ihnen an der Maschine.",
+    alt: "Raban. Wie haben wir das letztes Mal gemacht?",
     ogLocale: "de_DE",
   },
   en: {
     title: "Raban - Knowing what stays",
     description:
-      "An expert films a task once and explains it along the way. Raban splits the video into steps, and everyone else follows them at the machine.",
-    alt: "Raban. Keeps knowledge when people leave.",
+      "Raban keeps the answer: an expert films the task once, Raban splits the video into steps, and whoever does it next follows them at the machine.",
+    alt: "Raban. How did we do this last time?",
     ogLocale: "en_US",
   },
 } as const;
