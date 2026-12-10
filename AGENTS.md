@@ -55,7 +55,7 @@ und zeichnet mit der neuen Fassung unverändert. Die Zeile kann weg, sobald `rea
 
 **Texte und Grafiken (Neubau 28.09.2026):** Die Startseite trägt die ganze
 Seite, im Stil von typesafe.ai: oben der Globus-Hero (Aufbau wie
-vorher: Leitsatz oben links, Globus dahinter, kurzer Text unten rechts; seit
+vorher: Leitsatz oben links, Globus dahinter, kurzer Text unten rechts, darüber seit 10.12.2026 ein kleines Label „Im Campus Founders Incubator, Heilbronn“; seit
 30.09.2026 auf Salbei, Schrift und Globus dunkel), darunter das Problem als eine große Aussage mit drei Punkten (seit
 08.12.2026: Zeigen statt schreiben, an der Maschine, auch nachts),
 dann die App in drei Zeilen wie auf x.ai/build, das macOS-Fenster im

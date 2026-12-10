@@ -9,6 +9,8 @@ export const T = {
   de: {
     lede: "Behält Wissen\nwenn Leute\ngehen.",
     ledeEm: 6.5,
+    // Where we are now, a small label over the deck (Johannes, 10.12.2026).
+    now: "Im Campus Founders Incubator, Heilbronn",
     deck: "Ein Erfahrener filmt eine Aufgabe einmal\nund erklärt sie dabei. Raban teilt das\nVideo in Schritte, und alle anderen folgen\nihnen an der Maschine.",
     why: {
       label: "Warum Raban",
@@ -122,6 +124,7 @@ export const T = {
   en: {
     lede: "Keeps knowledge\nwhen people\nleave.",
     ledeEm: 8.3,
+    now: "In the Campus Founders Incubator, Heilbronn",
     deck: "An expert films a task once and explains\nit along the way. Raban splits the video\ninto steps, and everyone else follows\nthem at the machine.",
     why: {
       label: "Why Raban",
@@ -242,6 +245,7 @@ export function markdown(locale: Locale): string {
   return blocks(
     `# ${t.lede.replace(/\n/g, " ")}`,
     t.deck.replace(/\n/g, " "),
+    `*${t.now}*`,
     `## ${t.why.label}`,
     `**${t.why.display}**`,
     t.why.sub,

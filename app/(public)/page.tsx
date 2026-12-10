@@ -144,8 +144,10 @@ export default async function HomePage() {
             sits 40px above the fold; on its side it waits 120px under the
             fold, read after a little scrolling, so the fading globe below it
             isn't a screen of nothing: about the 200px the next section keeps
-            from the hero. */}
+            from the hero. Over it, in a small label, where we are now: the
+            Campus Founders Incubator (Johannes, 2026-12-10). */}
         <p className="mt-auto mb-[var(--hero-bottom)] max-w-[min(100%,34ch)] self-end pt-6 text-[17px] leading-[1.3] max-md:portrait:mb-10 max-md:portrait:w-max max-md:portrait:max-w-full max-md:portrait:whitespace-pre-line md:text-xl deck-squat:absolute deck-squat:right-0 deck-squat:top-[calc(100svh+120px-var(--tagline-top))] deck-squat:w-max deck-squat:max-w-full deck-squat:whitespace-pre-line deck-squat:text-[17px]">
+          <span className={`${LABEL} mb-3 block whitespace-normal`}>{t.now}</span>
           {t.deck}
         </p>
       </div>
