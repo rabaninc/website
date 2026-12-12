@@ -21,7 +21,7 @@ export const T = {
       sub: "Es steckt in den Händen und Köpfen weniger Menschen. Gehen sie in Rente oder wechseln sie, geht es mit. Raban hält es so fest, wie sie es zeigen: als Video, Schritt für Schritt.",
       principles: [
         ["Zeigen statt schreiben", "Wer eine Aufgabe kann, macht sie einmal vor und filmt dabei. Aufschreiben muss niemand etwas."],
-        ["An der Maschine", "Auf dem Tablet am Arbeitsplatz läuft genau der Schritt, der gerade dran ist, bis er sitzt."],
+        ["An der Maschine", "Auf dem Tablet am Arbeitsplatz läuft das Video, Schritt für Schritt, so oft wie nötig."],
         ["Auch nachts", "Sind die Teamleiter zu Hause, ist ihr Vorgehen trotzdem da: von ihnen gezeigt, von der Leitung geprüft."],
       ],
     },
@@ -31,7 +31,7 @@ export const T = {
         tag: "01 Aufnehmen",
         panel: "Video aufnehmen",
         scene: "record",
-        alt: "In einem Auftrag tippt jemand auf „Video aufnehmen“ und filmt, wie die Stanzform gewechselt wird; danach sieht sich Raban das Video an, und der neue Prozess steht als Entwurf mit fünf Schritten im Auftrag.",
+        alt: "In einem Auftrag tippt jemand auf „Video aufnehmen“ und filmt, wie die Stanzform gewechselt wird; danach sieht sich Raban das Video an, und der neue Ablauf steht als Entwurf mit fünf Schritten im Auftrag.",
         title: "Film es einmal.",
         body: "Die Leitung legt Kunde und Auftrag an. Wer die Aufgabe kann, öffnet den Auftrag, tippt auf „Video aufnehmen“ und macht sie einmal vor, wie für einen Azubi.",
         points: [
@@ -44,9 +44,9 @@ export const T = {
         tag: "02 Prüfen",
         panel: "Schritte prüfen",
         scene: "check",
-        alt: "Raban hat das Video in fünf Schritte geteilt, jeder mit seinem Anfang auf der Leiste; die Leitung schiebt den Anfang von Schritt 3 ein Stück weiter, speichert und tippt auf „Geprüft“.",
+        alt: "Raban hat das Video in fünf Schritte geteilt, jeder mit seinem Anfang auf der Leiste; die Leitung schiebt den Anfang von Schritt 3 ein Stück weiter, tippt auf den Haken und dann auf „Geprüft“.",
         title: "Raban teilt das Video in Schritte.",
-        body: "Raban sieht sich das Video an und setzt die Schritte: jeder mit Namen und der Stelle, an der er beginnt. Die Leitung schiebt nach, wo es nicht passt, und tippt auf „Geprüft“. Erst dann gilt der Prozess für alle.",
+        body: "Raban sieht sich das Video an und setzt die Schritte: jeder mit Namen und der Stelle, an der er beginnt. Die Leitung schiebt nach, wo es nicht passt, und tippt auf „Geprüft“. Erst dann gilt der Ablauf für alle.",
         points: [
           "Jeder Schritt beginnt, wo er im Video beginnt",
           "Einzelne Schritte neu aufnehmen, ohne von vorn anzufangen",
@@ -57,12 +57,12 @@ export const T = {
         tag: "03 Nachmachen",
         panel: "An der Maschine",
         scene: "follow",
-        alt: "An der Maschine wiederholt sich das Video von Schritt 2, darunter steht, was zu tun ist; ein Tipp auf „Fertig, weiter“, und Schritt 3 läuft.",
+        alt: "An der Maschine läuft das Video von Schritt 2, die Nummern auf der Leiste zeigen die Schritte; ein Tipp auf „Weiter“, und Schritt 3 läuft.",
         title: "An der Maschine siehst du nur das Video.",
-        body: "Wer die Aufgabe zum ersten Mal macht, öffnet den Prozess und tippt auf „Erledigen“. Der Schritt wiederholt sich, bis er sitzt. „Fertig, weiter“ zeigt den nächsten.",
+        body: "Wer die Aufgabe zum ersten Mal macht, öffnet den Ablauf und schaut zu. Die Nummern auf der Leiste zeigen die Schritte, „Zurück“ zeigt einen noch einmal, „Weiter“ springt zum nächsten.",
         points: [
           "Ein Schritt auf einmal, so oft wie nötig",
-          "Worauf zu achten ist, steht auf dem Bild",
+          "Kein Text, nur das Video des Fachmanns",
           "Ein Tablet je Arbeitsplatz genügt",
         ],
       },
@@ -83,8 +83,8 @@ export const T = {
       sub: "Was Raban für euch festhält, könnt ihr euch jederzeit selbst herausholen: Ein Klick, und alles ist als ZIP gepackt.",
       cta: "Pilot anfragen",
       // Words in the zipper of the section (2026-10-04; since 2026-12-08 what the app holds now).
-      items: ["Videos", "Prozesse", "Schritte"],
-      zipperAlt: "Ein Reißverschluss schließt sich über Videos, Prozessen und Schritten; am Schieber hängt „ZIP“.",
+      items: ["Videos", "Abläufe", "Schritte"],
+      zipperAlt: "Ein Reißverschluss schließt sich über Videos, Abläufen und Schritten; am Schieber hängt „ZIP“.",
     },
     faq: {
       title: "Häufige Fragen",
@@ -107,7 +107,7 @@ export const T = {
         },
         {
           q: "Woher wissen wir, dass die Schritte stimmen?",
-          a: "Jeder Prozess ist das Video eures eigenen Fachmanns. Raban teilt es nur ein und benennt die Schritte. Bevor ein Prozess für alle gilt, prüft ihn eure Leitung, und sie kann jeden Schritt verschieben oder neu aufnehmen.",
+          a: "Jeder Ablauf ist das Video eures eigenen Fachmanns. Raban teilt es nur ein und benennt die Schritte. Bevor ein Ablauf für alle gilt, prüft ihn eure Leitung, und sie kann jeden Schritt verschieben oder neu aufnehmen.",
         },
         {
           q: "Was brauchen wir dafür?",
@@ -115,7 +115,7 @@ export const T = {
         },
         {
           q: "Wo liegen unsere Daten, und wem gehören sie?",
-          a: "Eure Prozesse liegen bei unserem Datenbank-Anbieter in Frankfurt, und sie gehören euch: Ihr holt sie euch jederzeit selbst als ZIP. Welche KI-Dienste wo rechnen, legen wir vor dem Start offen.",
+          a: "Eure Abläufe liegen bei unserem Datenbank-Anbieter in Frankfurt, und sie gehören euch: Ihr holt sie euch jederzeit selbst als ZIP. Welche KI-Dienste wo rechnen, legen wir vor dem Start offen.",
         },
         {
           q: "Wie fangen wir an?",
@@ -135,7 +135,7 @@ export const T = {
       sub: "It lives in the hands and heads of a few people. When they retire or move on, it leaves with them. Raban holds on to it the way they show it: on video, step by step.",
       principles: [
         ["Show, don't write", "Whoever knows a task does it once and films it. Nobody has to write anything down."],
-        ["At the machine", "The tablet at the workstation plays exactly the step that's due, until it sits."],
+        ["At the machine", "The tablet at the workstation plays the video, step by step, as often as needed."],
         ["At night too", "When the team leads are home, their way of doing it is still there: shown by them, checked by management."],
       ],
     },
@@ -158,7 +158,7 @@ export const T = {
         tag: "02 Check",
         panel: "Checking the steps",
         scene: "check",
-        alt: "Raban has split the video into five steps, each with its start on the bar; the lead moves the start of step 3 a little further, saves and taps “Checked”.",
+        alt: "Raban has split the video into five steps, each with its start on the bar; the lead moves the start of step 3 a little further, taps the check mark and then “Checked”.",
         title: "Raban splits the video into steps.",
         body: "Raban watches the video and sets the steps: each with a name and the point where it starts. Management adjusts what doesn't fit and taps “Checked”. Only then does the process hold for everyone.",
         points: [
@@ -171,12 +171,12 @@ export const T = {
         tag: "03 Follow",
         panel: "At the machine",
         scene: "follow",
-        alt: "At the machine the video of step 2 repeats, with what to do written under it; one tap on “Done, next” and step 3 plays.",
+        alt: "At the machine the video of step 2 plays, the numbers on the bar show the steps; one tap on “Next” and step 3 plays.",
         title: "At the machine, all you see is the video.",
-        body: "Whoever does the task for the first time opens the process and taps “Do it”. The step repeats until it sits. “Done, next” shows the next one.",
+        body: "Whoever does the task for the first time opens the process and watches. The numbers on the bar show the steps, “Back” shows one again, “Next” jumps to the next.",
         points: [
           "One step at a time, as often as needed",
-          "What to watch out for is on the picture",
+          "No text, just the expert's video",
           "One tablet per workstation is enough",
         ],
       },

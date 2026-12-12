@@ -64,9 +64,13 @@ schlanken App, Johannes: „redo our actual website so it fits to our app“:
 01 Aufnehmen, ein Erfahrener filmt die Aufgabe im Auftrag; 02 Prüfen, Raban
 teilt das Video in Schritte, die Leitung schiebt nach und tippt „Geprüft“;
 03 Nachmachen, an der Maschine läuft Schritt für Schritt nur das Video.
+Seit 12.12.2026 wieder wie die App: oben im Fenster nur Name und „×“, das
+Video oben mit der Leiste darauf, die Knöpfe darunter; beim Bearbeiten
+links der Haken; kein „Erledigen“, kein „Fertig, weiter“; „Ablauf“ statt
+„Prozess“ im deutschen Text.
 Vorher fünf Zeilen mit Gespräch, Plan, Nachfragen, Formular und
 angeschlossenen Systemen, in git; der Hero-Text darunter und die häufigen
-Fragen sagen seitdem dasselbe, der Reißverschluss nennt Videos, Prozesse,
+Fragen sagen seitdem dasselbe, der Reißverschluss nennt Videos, Abläufe,
 Schritte), die Preise als große
 Zahlen (`#preise`; seit 29.09.2026 weder in Navbar noch Fußkarte verlinkt),
 darunter, wem die Daten gehören (`#eure-daten`, seit 04.10.2026: „Euer Wissen

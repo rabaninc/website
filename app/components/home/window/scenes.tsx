@@ -12,16 +12,15 @@ import { Icon, type IconName } from "./icons";
 import { Playback, Show, useClock } from "./playback";
 import { RabanSign } from "./raban-sign";
 
-// The three scenes of "So arbeitet Raban" (2026-12-08, replacing the five of
-// 2026-09-30, since the app is now built around one thing): someone films a
-// task once, Raban splits the video into steps and the lead checks them, and
-// everyone else follows the video at the machine. Each plays once on its own
-// clock (./playback.tsx); the times are milliseconds from the moment the
-// window comes into view. Sizes are the app's own (../app-window.tsx draws
-// the app at its real size). In the app a process is nothing but its video:
-// the card's top row names it, the video fills the card, and every control
-// lies on the video — one size, two tones — so the scenes are built from the
-// same few pieces: Film, Chip, VButton, Bar.
+// The three scenes of "So arbeitet Raban" (2026-12-08, redrawn 2026-12-12 to
+// match the app again): someone films a task once, Raban splits the video into
+// steps and the lead checks them, and everyone else follows the video at the
+// machine. Each plays once on its own clock (./playback.tsx); the times are
+// milliseconds from the moment the window comes into view. Sizes are the
+// app's own (../app-window.tsx draws the app at its real size). In the app an
+// Ablauf is its video: the card's top row holds only its name and the ×, the
+// video stands at the top in its own shape with the bar lying on its foot,
+// and the buttons sit under it on the card.
 
 type Scene = { c: WindowCopy; label: string };
 
@@ -34,15 +33,15 @@ function glide(t: number, from: number, to: number) {
   return 1 - (1 - x) ** 3;
 }
 
-/* ── The pieces on a video ──────────────────────────────────────────────── */
+/* ── The pieces of an open Ablauf ───────────────────────────────────────── */
 
-/** The video, filling the card under its top row: 6px of card around it, the
- *  app's large radius, a fall to black at top and bottom so the white
- *  controls stand on any picture. `look` is where in the picture the camera
- *  is, so each step shows another part of the same film. */
+/** The video at the top of the card, as wide as the card and in its own
+ *  shape, the app's large radius, a fall to black at its foot so the white
+ *  bar stands on any picture. `look` is where in the picture the camera is,
+ *  so each step shows another part of the same film. */
 function Film({ look = "50% 50%", children }: { look?: string; children: React.ReactNode }) {
   return (
-    <div className="relative mx-[7px] mb-[7px] min-h-0 flex-1 overflow-hidden rounded-[12.5px] bg-app-video text-[20px] leading-[25px] text-app-video-ink">
+    <div className="relative mx-[7px] aspect-video shrink-0 overflow-hidden rounded-[12.5px] bg-app-video text-[20px] leading-[25px] text-app-video-ink">
       <Image
         src={druckbogen}
         alt=""
@@ -51,35 +50,41 @@ function Film({ look = "50% 50%", children }: { look?: string; children: React.R
         className="object-cover transition-[object-position] duration-700 ease-out"
         style={{ objectPosition: look }}
       />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-app-video/60 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-app-video/75 to-transparent" />
-      {children}
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-app-video/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 px-[15px]">{children}</div>
     </div>
   );
 }
 
-/** A button on the video: the app's large size (70px here), dark and
- *  see-through, or white for the one step forward. */
-function VButton({
+/** A button on the video: dark and see-through (the camera's ×). */
+function VButton({ icon }: { icon: IconName }) {
+  return (
+    <span className="flex size-[70px] shrink-0 items-center justify-center rounded-[12.5px] bg-app-video/45 backdrop-blur-md">
+      <Icon name={icon} className="size-[25px]" />
+    </span>
+  );
+}
+
+/** A button under the video, on the card: the app's large size, still, or
+ *  filled for play, the check mark and „Geprüft“. */
+function CButton({
   icon,
   text,
-  light = false,
+  filled = false,
   pressed = false,
   children,
 }: {
   icon?: IconName;
   text?: string;
-  light?: boolean;
+  filled?: boolean;
   pressed?: boolean;
   children?: React.ReactNode;
 }) {
   return (
     <span
-      className={`flex h-[70px] shrink-0 items-center justify-center gap-2.5 rounded-[12.5px] font-medium transition-[scale,opacity] duration-150 ${
-        text ? "px-6" : "w-[70px]"
-      } ${light ? "bg-app-video-ink text-app-video" : "bg-app-video/45 backdrop-blur-md"} ${
-        pressed ? "scale-[0.96] opacity-80" : ""
-      }`}
+      className={`flex h-[55px] shrink-0 items-center justify-center gap-2.5 rounded-[10px] font-medium transition-[scale,opacity] duration-150 ${
+        text ? "px-6" : "w-[55px]"
+      } ${filled ? "bg-app-ink text-app-card" : "text-app-ink"} ${pressed ? "scale-[0.94] opacity-80" : ""}`}
     >
       {icon && <Icon name={icon} className="size-[25px]" />}
       {children}
@@ -88,33 +93,63 @@ function VButton({
   );
 }
 
-/** A step's number in its square, white for the one that runs. */
-function Number_({ n }: { n: number }) {
+/** The row under the video: left what the lead may do, in the middle back,
+ *  play and next, right the rest and the sound. */
+function Controls({
+  left,
+  right,
+  playing = false,
+  next = false,
+}: {
+  left?: React.ReactNode;
+  right?: React.ReactNode;
+  playing?: boolean;
+  next?: boolean;
+}) {
   return (
-    <span className="flex size-[50px] shrink-0 items-center justify-center rounded-[7.5px] bg-app-video-ink font-medium tabular-nums text-app-video">
-      {n}
+    <div className="mx-[7px] mt-2.5 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2.5 px-1 text-[20px] leading-[25px]">
+      <div className="flex gap-2.5">{left}</div>
+      <div className="flex items-center gap-[15px]">
+        <CButton>
+          <Mark name="back" />
+        </CButton>
+        <CButton filled>
+          <Mark name={playing ? "pause" : "play"} />
+        </CButton>
+        <CButton pressed={next}>
+          <Mark name="next" />
+        </CButton>
+      </div>
+      <div className="flex justify-end gap-2.5">
+        {right}
+        <CButton icon="volumeX" />
+      </div>
+    </div>
+  );
+}
+
+/** The × at the right of the card's top row: the only thing there besides
+ *  the name. */
+function Close() {
+  return (
+    <span className="flex size-[55px] items-center justify-center text-app-grey">
+      <Icon name="x" className="size-[25px]" />
     </span>
   );
 }
 
-/** Top left on the video: the step that runs. With `field` it is the step's
- *  name as the lead edits it, without the arrow that opens the list. */
-function Chip({ n, name, field = false }: { n: number; name: string; field?: boolean }) {
-  return (
-    <span className="flex h-[70px] min-w-0 items-center gap-[15px] rounded-[12.5px] bg-app-video/45 pl-2.5 pr-5 backdrop-blur-md">
-      <Number_ n={n} />
-      <span className="truncate text-[22.5px] font-medium">{name}</span>
-      {!field && <Icon name="chevronDown" className="size-[25px] opacity-70" />}
-    </span>
-  );
-}
-
-/** The three filled marks in the middle of a video (lucide's SkipBack, Play,
+/** The filled marks under a video (lucide's SkipBack, Play, Pause,
  *  SkipForward, filled as the app fills them). */
-function Mark({ name }: { name: "back" | "play" | "next" }) {
+function Mark({ name }: { name: "back" | "play" | "pause" | "next" }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className="size-[25px]" fill="currentColor" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       {name === "play" && <path d="M7 4l12 8-12 8z" />}
+      {name === "pause" && (
+        <>
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </>
+      )}
       {name === "back" && (
         <>
           <path d="M19 20 9 12l10-8z" />
@@ -232,11 +267,11 @@ function Record({ c }: { c: WindowCopy }) {
       <div className="grid min-h-0 flex-1 grid-cols-3 content-start gap-5 px-5 pt-2.5 text-[20px] leading-[25px]">
         {t >= THERE && (
           <Show at={THERE}>
-            <Tile photo={druckbogen} name={c.process} length={clock(c.length)} state={r.draft} />
+            <Tile photo={druckbogen} name={c.process} state={r.draft} />
           </Show>
         )}
-        <Tile photo={schachtel} name={r.tiles[0].name} length={r.tiles[0].length} state={r.checked} />
-        <Tile photo={druckbogen} look="50% 100%" name={r.tiles[1].name} length={r.tiles[1].length} state={r.checked} />
+        <Tile photo={schachtel} name={r.tiles[0]} />
+        <Tile photo={druckbogen} look="50% 100%" name={r.tiles[1]} />
       </div>
       {watching && (
         <p className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-3 text-[20px] leading-[25px] text-app-grey">
@@ -271,32 +306,32 @@ function Record({ c }: { c: WindowCopy }) {
   );
 }
 
-/** A process in a job, as the app shows it: a still from its video with the
- *  play mark and its length, under it the name and where it stands. */
+/** An Ablauf in a job, as the app shows it: its symbol and name, under it a
+ *  still from its video with a small play mark; a draft says so under it. */
 function Tile({
   photo,
   look = "50% 50%",
   name,
-  length,
   state,
 }: {
   photo: StaticImageData;
   look?: string;
   name: string;
-  length: string;
-  state: string;
+  state?: string;
 }) {
   return (
     <div className="min-w-0">
+      <p className="mb-3 flex min-w-0 items-center gap-2 font-medium leading-[1.25]">
+        <Icon name="tasks" className="size-5 shrink-0 text-app-grey" />
+        <span className="truncate">{name}</span>
+      </p>
       <div className="relative aspect-video overflow-hidden rounded-[12.5px] bg-app-fill text-app-video-ink">
         <Image src={photo} alt="" fill sizes="(min-width: 1024px) 20vw, 30vw" className="object-cover" style={{ objectPosition: look }} />
-        <span className="absolute left-1/2 top-1/2 flex size-[55px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[10px] bg-app-video/45 backdrop-blur-md">
+        <span className="absolute left-1/2 top-1/2 flex size-[40px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[7.5px] bg-app-video/45 backdrop-blur-md">
           <Mark name="play" />
         </span>
-        <span className="absolute bottom-2 right-2 rounded-[7.5px] bg-app-video/60 px-2 text-[15px] font-medium tabular-nums">{length}</span>
       </div>
-      <p className="mt-3 line-clamp-2 font-medium leading-[1.25]">{name}</p>
-      <p className="mt-1 text-[17.5px] text-app-grey">{state}</p>
+      {state && <p className="mt-2 text-[17.5px] text-app-grey">{state}</p>}
     </div>
   );
 }
@@ -307,7 +342,7 @@ const SET = 350; // the first step lands on the bar
 const EACH = 260; // …and one more this often
 const GRIP = SET + 5 * EACH + 500; // the grip of step 3 is taken
 const DROP = GRIP + 1300; // …and let go six seconds later in the film
-const SAVE = DROP + 600; // „Speichern“
+const SAVE = DROP + 600; // the check mark under the video
 const SAVED = SAVE + 280;
 const CHECK = SAVED + 1000; // „Geprüft“
 const CHECKED = CHECK + 280;
@@ -324,7 +359,6 @@ export function CheckScene({ c, label }: Scene) {
 
 function Check({ c }: { c: WindowCopy }) {
   const t = useClock();
-  const k = c.check;
   const editing = t < SAVED;
   // Step 3 starts six seconds later once the lead has moved its grip.
   const moved = c.steps[2].from + 6 * glide(t, GRIP, DROP);
@@ -335,69 +369,21 @@ function Check({ c }: { c: WindowCopy }) {
   const now = editing ? starts[active] : 0;
   return (
     <>
-      <CardHeader
-        icon="tasks"
-        title={c.process}
-        right={
-          editing ? undefined : t < CHECKED ? (
-            <>
-              <More />
-              <HeadButton icon="check" text={k.checked} pressed={t >= CHECK} />
-            </>
-          ) : (
-            <>
-              <More />
-              <HeadButton text={k.doing} />
-            </>
-          )
-        }
-      />
+      <CardHeader icon="tasks" title={c.process} right={<Close />} />
       <Film look={LOOKS[active]}>
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-[15px]">
-          <Chip n={active + 1} name={c.steps[active].name} field={editing} />
-          <div className="flex shrink-0 gap-2.5">
-            {editing ? (
-              <>
-                <VButton text={k.cancel} />
-                <VButton icon="check" text={k.save} light pressed={t >= SAVE} />
-              </>
-            ) : (
-              <>
-                <VButton icon="volumeX" />
-                <VButton icon="maximize" />
-              </>
-            )}
-          </div>
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center gap-[15px]">
-          <VButton>
-            <Mark name="back" />
-          </VButton>
-          <VButton>
-            <Mark name="play" />
-          </VButton>
-          <VButton>
-            <Mark name="next" />
-          </VButton>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 px-[15px] pb-2.5">
-          {editing && (
-            <div className="flex gap-2.5">
-              <VButton icon="plus" text={k.add} />
-              <VButton icon="trash" />
-            </div>
-          )}
-          <Bar starts={starts} length={c.length} now={now} active={active} handles={editing} shown={shown} />
-        </div>
+        <Bar starts={starts} length={c.length} now={now} active={active} handles={editing} shown={shown} />
       </Film>
+      <Controls
+        left={editing ? <CButton icon="check" filled pressed={t >= SAVE} /> : <CButton icon="ellipsis" />}
+        right={!editing && t < CHECKED && <CButton icon="check" text={c.check.checked} filled pressed={t >= CHECK} />}
+      />
     </>
   );
 }
 
-/* ── 03 Follow: at the machine the step repeats until it is done ────────── */
+/* ── 03 Follow: at the machine the video plays, „next“ jumps a step ─────── */
 
-const LOOP = 2600; // one pass through a step, on the scene's clock
-const NEXT = 3000; // „Fertig, weiter“
+const NEXT = 3000; // the next-step button
 const NEXT_UP = NEXT + 280;
 
 export function FollowScene({ c, label }: Scene) {
@@ -412,40 +398,20 @@ export function FollowScene({ c, label }: Scene) {
 
 function Follow({ c }: { c: WindowCopy }) {
   const t = useClock();
-  const f = c.follow;
-  // Step 2 repeats; one tap, and step 3 does. The window rests in step 3.
+  // Step 2 plays; one tap, and step 3 does. The window rests in step 3.
   const active = t >= NEXT_UP ? 2 : 1;
   const starts = c.steps.map((s) => s.from);
   const from = starts[active];
   const to = starts[active + 1] ?? c.length;
   const since = active === 2 ? t - NEXT_UP : t;
-  const part = Number.isFinite(t) ? (since % LOOP) / LOOP : 0.4;
-  const step = c.steps[active];
+  const part = Number.isFinite(since) ? Math.min(0.9, since / 4000) : 0.4;
   return (
     <>
-      <CardHeader icon="tasks" title={c.process} />
+      <CardHeader icon="tasks" title={c.process} right={<Close />} />
       <Film look={LOOKS[active]}>
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-[15px]">
-          <Chip n={active + 1} name={step.name} />
-          <div className="flex shrink-0 gap-2.5">
-            <VButton icon="volumeX" />
-            <VButton icon="maximize" />
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 px-[15px] pb-2.5">
-          <div className="flex items-end justify-between gap-6">
-            <div className="max-w-[560px] pb-1 leading-[1.3]">
-              <p className="font-medium">{step.says}</p>
-              {active === 2 && <p className="opacity-85">{f.note}</p>}
-            </div>
-            <div className="flex shrink-0 gap-2.5">
-              <VButton icon="chevronLeft" />
-              <VButton icon="check" text={f.next} light pressed={t >= NEXT && t < NEXT_UP} />
-            </div>
-          </div>
-          <Bar starts={starts} length={c.length} now={from + (to - from) * part} active={active} />
-        </div>
+        <Bar starts={starts} length={c.length} now={from + (to - from) * part} active={active} />
       </Film>
+      <Controls playing next={t >= NEXT && t < NEXT_UP} />
     </>
   );
 }
