@@ -72,7 +72,7 @@ Vorher fünf Zeilen mit Gespräch, Plan, Nachfragen, Formular und
 angeschlossenen Systemen, in git; der Hero-Text darunter und die häufigen
 Fragen sagen seitdem dasselbe, der Reißverschluss nennt Videos, Abläufe,
 Schritte), die Preise als große
-Zahlen (`#preise`; seit 29.09.2026 weder in Navbar noch Fußkarte verlinkt),
+Zahlen (`#preise`; seit 29.09.2026 weder in Navbar noch Fußkarte verlinkt; seit 16.12.2026: `0 €` im Pilot, `1 Ablauf` als Aufwand, `Danach` offen und fair ohne vorweggenommenes Preismodell),
 darunter, wem die Daten gehören (`#eure-daten`, seit 04.10.2026: „Euer Wissen
 gehört euch.“ in Abschnittsgröße links, rechts ein Satz und „Pilot anfragen“,
 das vorher die Preise schloss; darunter ein gezeichneter Reißverschluss, der
@@ -84,7 +84,7 @@ reicht er geschlossen bis an den rechten Rand der Spalte) —
 euch jederzeit selbst heraus“ stimmt, weil die Leitung seitdem in der App unter
 Einstellungen › Leitstelle › Export alles selbst als ZIP packt — vorher hieß es
 „auf Wunsch“),
-häufige Fragen
+häufige Fragen (inkl. Brust-/Kopfhalterung für freie Hände und Klarstellung, dass keine dauerhafte Überwachung stattfindet)
 und die Fußkarte. `/product` gibt es nicht mehr, es leitet auf die Startseite
 um (`next.config.ts`). Die Fenster sind seit dem 30.09.2026 gezeichnet, keine
 Bildschirmfotos mehr: die App als Code nachgebaut (grauer Boden wie die App im hellen Schema, seit 03.11.2026 `#F2F2F7`, vorher Salbei, mit den drei
@@ -109,121 +109,11 @@ Die Inhalte sind erfunden (eine
 Faltschachtel-Fertigung, Konto Johannes Koch in der Firma „Raban“); zwei
 echte Fotos stehen seit dem 08.12.2026 als Standbilder der Videos (Kacheln in 01, das Video in 02 und 03; die
 Bedienung liegt wie in der App weiß auf dem schwarzen Video, Tokens `--app-video`, `--app-video-ink`) (`public/fenster/`, aus freien Bildarchiven geholt und zugeschnitten von
-`werkzeuge/fenster-fotos/zuschneiden.py`, Quellen und Lizenz dort; fremde Marken weichgezeichnet). `/about` beginnt seit dem 06.10.2026 mit der Auszeichnung (siehe unten), danach
-kommt, wie seit dem 29.09.2026, genau das Bühnen-Pitch-Deck: neun
-Folien (Englisch), aus dem PDF auf ihr 16:9-Feld zugeschnitten
-(`werkzeuge/pitch-folien/`, Bilder in `public/pitch/`) und als Stapel
-gezeigt, der beim Scrollen wächst — jede Folie gleitet gerade von unten
-herein, ohne Drehung, und legt sich auf die vorige; die früheren fahren
-aufrecht wie auf einem Riesenrad hoch, nach hinten und über den Scheitel
-hinter den Stapel, ganz körperlich (kein Abdecken der Logos: jede Folie
-zeigt, was keine vordere verdeckt); in Ruhe stehen vier Folien eng
-gestapelt, die vordere und drei dahinter, rund wie der Kranz eines
-Riesenrads (seit 01.10.2026, vorher gerade Stufen): alle Oberkanten auf
-einem Kreis, die Streifen werden nach oben schmaler, die Seiten rücken
-immer stärker ein, so laufen die Ecken im Bogen; ein kleines Rad, die
-Folien 25° auseinander, der Bogen steht gut ein Viertel einer Folienhöhe
-über der vorderen, Logos schauen hervor (Johannes, 01.10.2026: erst
-„20% arch“, dann „make the arch bigger, sort of make the wheel smaller“);
-die hinterste beginnt ihre letzte Drehung nah am Scheitel und ist im Takt
-des Rads (nur wenig schneller) zur Mitte der Drehung hinter dem Stapel
-versunken: die hinteren gehen schnell runter, ohne sich vom Rad zu lösen
-(ein eigener Sprung von 120° wirkte abgelöst, und den ganzen Stapel im
-selben Ruck mitzudrehen wollte Johannes nicht); daneben
-steht, was die Gründer zur Folie sagen (Bühnen-Skript). Folien und Skript
-bleiben, wie sie an dem Tag gezeigt und gesagt wurden, auch wo heute etwas
-anderes gilt (Pilot „im September“, Folie 7 „Europa“; Johannes, 04.10.2026:
-„That's the pitch we gave on that day“) — nicht nachbessern. Kein Seitentitel:
-über dem Deck steht nur „Unser Pitch Deck“ (seit 07.10.2026 ohne Bindestrich,
-Johannes; seit 06.10.2026 eine h2, die h1
-der Seite ist die Auszeichnung darüber; seit 07.10.2026 abends die normale
-Abschnittsüberschrift der Seite (`SECTION`, 40–76 px), in einer eigenen
-Zeile über Deck und Text mittig, am Handy über den Folien (Johannes,
-07.10.2026: „let's just use a normal heading“; davor einen Tag lang eine
-Fallblattanzeige aus der Vorschau d69afb8, in git als
-`app/components/pitch/anzeigetafel.tsx` bis 8c07b40, davor kurz ein Tinten-Tag und eine
-28-px-Überschrift, die fehl am Platz wirkte); „Über uns“
-nennt nur die Navbar (Johannes, 01.10.2026: erst der große Titel, dann
-das Mono-Label weg). Die ganze Bühne samt Überschrift klebt ab dem Anfang
-ihrer Spur, die erste Folie steht also an ihrem Platz, sobald das Deck oben
-ankommt (bis 06.10.2026 eröffnete das Deck die Seite). Auf dem Handy dieselbe Bühne in einer Spalte,
-der Text unter dem Deck statt rechts daneben, die nächste Folie steigt aus
-der Lücke zwischen Deck und Text auf statt über den Text; jeder Text
-bekommt dort die größte Schrift zwischen 13 und 11 px (Zeilenabstand 1,3),
-bei der er in seinen Kasten passt, und steht still (Johannes, 01.10.2026:
-kleiner, und kein Scrollen im Kasten); auf einem iPhone in Safari
-(etwa 393 × 659 sichtbar) sind fast alle 13 px, die längste, Folie 6, 11 px.
-Nur wo selbst 11 px nicht reichen (iPhone SE, quer gehaltenes Handy),
-scrollt ein Text noch in seinem Kasten, solange seine Folie ruht, erst
-danach dreht das Rad (`app/components/pitch/slide-stack.tsx`; filmen mit
-`werkzeuge/deck-film/`). Die Folie 8
-ist das Team; die alten SVG-Grafiken sind entfernt (in git). Unter dem Deck,
-als eigener Abschnitt vor der Fußkarte, steht seit dem 08.10.2026 „Unser
-Team“ / "Our Team" (`SECTION`, links bündig mit Simons Foto, nicht mittig wie
-die Überschrift des Decks; Johannes, 08.10.2026): Simon links, Johannes rechts wie auf
-Folie 8, auch am Handy nebeneinander, je ein flaches quadratisches Porträt
-ohne Klammerecken (Johannes, 08.10.2026: „Und entferne die Chevrons.“),
-darunter in einer Haarlinien-Spalte Name, „Co-Founder“,
-Studium und Universität wie auf der Folie und „LinkedIn ↗“ als
-unterstrichener Link nach außen. Die Fotos sind ihre LinkedIn-Profilbilder,
-genau wie dort, nichts beschnitten oder weichgezeichnet, auch nicht die zwei
-Passanten hinter Johannes (Johannes, 08.10.2026: „I don't want any censoring
-on my photo“), und nichts bewegt sich (Johannes wählte diese Porträts ohne
-den Scan, der sie in der Vorschau einspielte, vor einem Salbei-Duoton,
-Tintenkarten und den beiden einander gegenüber wie auf der Folie; alle vier
-im Vorschau-Commit f6f9d10; `app/components/pitch/team.tsx`,
-`werkzeuge/team-fotos/`).
-Vor dem Deck, als Erstes auf der Seite und einen Bildschirm hoch, steht seit
-dem 06.10.2026 die Auszeichnung (Johannes: erst „das Deck vielleicht als
-Zweites“, dann die Karte gewählt, vor einer Fallblattanzeige, einem Siegel
-und dem Kalender, der am selben Tag kurz unter dem Deck stand; alle vier im
-Vorschau-Commit d69afb8): als h1 in Display-Größe, so groß, wie
-ihre Spalte es erlaubt, „Unter den Gewinnerteams.“ / "Among the winning
-teams." (es waren mehrere Gewinnerteams, und das soll klar sein; seit
-07.10.2026 in Johannes' Worten, vorher „Unter den Gewinnern.“), in beiden
-Sprachen zweizeilig (höchstens 13 % der Spaltenbreite), direkt darunter sein
-Satz (mit diesem Pitch eines der Gewinnerteams bei AI Start von Campus
-Founders, Heilbronn, 2. September 2026), daneben eine Punktkarte von
-Deutschland mit Gradnetz: zwei Haarlinien fahren ein und finden Heilbronn,
-die Markierung blinkt, und daneben tippen sich drei Tags wie beim Globus der
-Startseite, Ort, Finale und zuletzt „Gewinnerteam“, dann läuft ein Ping über
-die Punkte; sie spielt einmal, sofort beim Öffnen der Seite (Johannes,
-07.10.2026: „starts right away when I land on the page“), nur auf einer
-weiter unten wiederhergestellten Seite erst beim Zurückscrollen. Seit dem
-07.10.2026 passt die Auszeichnung auf den ersten Bildschirm, auch am Handy:
-hochkant steht die Karte unter dem Satz, unten, mitsamt den Breitengraden
-links mittig auf dem Bildschirm, ihr Rahmen also etwas rechts der Mitte
-(Johannes, 07.10.2026: erst rechts in der Ecke, dann der Rahmen genau mittig,
-das wirkte nach links verschoben), und nimmt die Höhe,
-die bleibt; quer steht sie wie am Desktop daneben, so hoch wie der Bildschirm,
-und Überschrift und Satz stehen zusammen oben in der Spalte, die
-Versalhöhe der Überschrift auf der Oberkante der Karte (Johannes,
-07.10.2026: zuerst Überschrift oben und Satz unten auf der Grundlinie der
-Längengrade, das ließ ein Loch, dann beide unten, dann beide oben). Den Raum
-unter dem Satz füllen seit dem 07.10.2026 Johannes' drei Fotos aus Heilbronn
-(Treppenhaus 27.08., Brücke 28.08., Finaltag 02.09.2026), nebeneinander bis
-zum Fuß des Kartenrahmens, flach und eckig, unter jedem eine Haarlinie zu
-seinem Datum in Mono auf der Grundlinie der Längengrade; am Handy stehen sie
-nach der Karte, unter dem ersten Bildschirm, mit Tag und Monat und beim
-letzten „Finale“ dahinter, und in einem sehr niedrigen
-Fenster gar nicht (`app/components/pitch/fotos.tsx`; Johannes wählte sie vor
-Fallblatt-Kacheln und Abzügen, die aus Heilbronn fliegen, beide im
-Vorschau-Commit c61941e; zugeschnitten mit
-`werkzeuge/auszeichnung-fotos/zuschneiden.py`, ohne Ort und Zeit, ohne die
-zwei Menschen am Brückengeländer). Auszeichnung und Deck sind ein
-einziger Abschnitt (Johannes, 07.10.2026: „all one big section“), seit
-demselben Tag ohne Klammerecken (ganz oben und ganz unten auf einer Seite
-markieren sie nichts); er endet nach der letzten Folie, am Handy hochkant
-32 px unter ihrem Text statt am Fuß der Bühne (die Spur endet um den leeren
-Rest höher, Johannes, 07.10.2026); das Deck
-rückt eine Navbar-Höhe unter die Karte, ohne Linie dazwischen (`app/(public)/about/page.tsx`, `app/components/pitch/karte.tsx`; der Umriss aus world-atlas, von
-`werkzeuge/deutschland-karte/karte.mjs` nach
-`app/components/pitch/deutschland.ts` gerechnet).
-Die Folien sind die Ausnahme vom Salbei-Tinte-Weiß der übrigen Seite.
+`werkzeuge/fenster-fotos/zuschneiden.py`, Quellen und Lizenz dort; fremde Marken weichgezeichnet). `/about` öffnet seit dem 06.10.2026 mit der AI-Start-Auszeichnung vom 02.09.2026 (Karte von Deutschland mit Heilbronn in `app/components/pitch/karte.tsx`, drei Fotos aus Heilbronn in `app/components/pitch/fotos.tsx`, seit 16.12.2026 darunter der aktuelle Stand Campus Founders Incubator Batch 6 in Heilbronn) und zeigt danach den Team-Abschnitt (`app/components/pitch/team.tsx`: Simon Waiß links, Johannes Koch rechts, flache quadratische LinkedIn-Porträts ohne Klammerecken, Name, „Co-Founder“, Studium, Universität und „LinkedIn ↗“). Das historische September-Pitch-Deck (`slide-stack.tsx` und `public/pitch/`) wurde am 16.12.2026 entfernt (in git).
 `/contact` spricht dieselbe Sprache wie die Startseite: eine
 Display-Zeile („Schreibt uns.“, ohne Mono-Label „Kontakt“ darüber seit
 01.10.2026; die Navbar nennt die Seite), die Adresse als großer unterstrichener Link
-mit Kopierknopf, der Pilotaufruf in einer Haarlinien-Spalte. Die Seite spricht mit
+mit Kopierknopf, darunter der Hinweis auf die zwei laufenden Pilotbetriebe in der Fertigung in Baden-Württemberg und offene Pilotplätze in einer Haarlinien-Spalte. Die Seite spricht mit
 „Du", wie die App. Jeder Satz ist Entwurf, bis Johannes ihn freigibt. Das
 `Placeholder`-Bauteil bleibt für künftige offene Stellen; vor jedem Livegang
 muss `grep -rn "<Placeholder" app` leer zurückkommen.

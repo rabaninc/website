@@ -1,33 +1,26 @@
 import type { Metadata } from "next";
 import { Fotos } from "@/app/components/pitch/fotos";
 import { Karte } from "@/app/components/pitch/karte";
-import { SlideStack } from "@/app/components/pitch/slide-stack";
 import { Team } from "@/app/components/pitch/team";
-import { BODY, DISPLAY_FIT } from "@/app/components/type";
+import { BODY, DISPLAY_FIT, LABEL } from "@/app/components/type";
 import { titleAt } from "@/app/md/pages";
 import { getLocale } from "@/utils/locale-server";
 
-import { AWARD, fotosFor, slidesFor, T, TEAM, teamFor } from "./copy";
+import { AWARD, fotosFor, TEAM, teamFor } from "./copy";
 
 // The tab and search results name the page (app/md/pages.ts).
 export async function generateMetadata(): Promise<Metadata> {
   return { title: titleAt("/about", await getLocale()) };
 }
 
-// /about opens with what the pitch won (2026-10-06; Johannes: "maybe we
-// should put the pitch deck second", then picked the map): one of the
-// winning teams at AI Start, the heading at the display size its column
-// allows, his sentence under it, under that his three photos from Heilbronn
-// (fotos.tsx, since 2026-10-07), and beside it the map that finds Heilbronn
-// (karte.tsx), a screen high, as the page opens. Then the pitch deck, exactly
-// as the founders present it (the stage pitch, nine slides; English, and
-// German on the German page since 2026-10-03), cut from its PDFs by
-// werkzeuge/pitch-folien/ and shown as a stack that builds up while you
-// scroll (slide-stack.tsx), with what the founders say to each slide beside
-// it: the stage pitch script as Johannes wrote it minus the [pause] cues and
-// three typos (2026-09-29), in German on the German page (2026-10-03).
-// Slide 8 is the team; under the deck the founders stand once more, with
-// their photos and LinkedIn (since 2026-10-08, pitch/team.tsx).
+// /about opens with the AI Start award (2026-10-06; Johannes picked the map):
+// one of the winning teams at AI Start, the heading at the display size its
+// column allows, the award sentence and current Incubator status under it,
+// under that Johannes' three photos from Heilbronn (fotos.tsx, since
+// 2026-10-07), and beside it the map that finds Heilbronn (karte.tsx), a
+// screen high, as the page opens. Below sits the team section with both
+// founders, their photos and LinkedIn (since 2026-10-08, pitch/team.tsx).
+// The September 2026 stage pitch deck was removed in December 2026 (in git).
 
 export default async function AboutPage() {
   const locale = await getLocale();
@@ -35,14 +28,10 @@ export default async function AboutPage() {
   const fotos = fotosFor(locale);
   return (
     <main className="px-[var(--inset)] pb-[var(--inset)] text-ink">
-      {/* One section (Johannes, 2026-10-07: "all one big section"): what
-          the pitch won, and under it the pitch itself. Its bracket marks went
-          the same day: at the very top and foot of the page they mark off
-          nothing (brackets.tsx). */}
+      {/* Award hero with map and Heilbronn photos. No bracket marks at the very
+          top of the page (brackets.tsx; Johannes, 2026-10-07). */}
       <section className="relative pt-[var(--nav-h)]">
-        {/* flow-root, so the deck's track can end the section above its own
-            foot on the phone (slide-stack.tsx: END). */}
-        <div className="relative flow-root">
+        <div className="relative">
           {/* What it won fits the first screen, map and all (Johannes,
               2026-10-07, on his phone the map ran under the fold). */}
           <div
@@ -65,7 +54,10 @@ export default async function AboutPage() {
             <div className="flex flex-1 flex-col gap-8 deck-wide:grid deck-wide:flex-none deck-wide:grid-cols-[minmax(0,1fr)_auto] deck-wide:gap-16 deck-squat:gap-10">
               <div className="flex flex-col gap-6 @container md:gap-10 deck-squat:gap-6">
                 <h1 className={`${DISPLAY_FIT} deck-wide:[text-box:trim-start_cap_alphabetic]`}>{award.title}</h1>
-                <p className={`${BODY} max-w-[26em] text-pretty`}>{award.text}</p>
+                <div className="max-w-[26em]">
+                  <p className={`${BODY} text-pretty`}>{award.text}</p>
+                  <p className={`${LABEL} mt-4`}>{award.now}</p>
+                </div>
                 <Fotos photos={fotos} where="spalte" />
               </div>
               {/* The box the map fits is laid over its flex slot: a flex
@@ -84,14 +76,6 @@ export default async function AboutPage() {
               screen (fotos.tsx); on the desktop they stand under the
               sentence. */}
           <Fotos photos={fotos} where="unten" />
-          {/* The deck's heading stands inside its stage, so the stage can
-              be stuck from the top of its track (slide-stack.tsx). Its track
-              starts a navbar higher, in the empty foot of the screen above,
-              so the deck's heading follows the sentence at about the gap it
-              keeps under the navbar once the deck is pinned. */}
-          <div className="-mt-[var(--nav-h)]">
-            <SlideStack title={T[locale].deck} slides={slidesFor(locale)} />
-          </div>
         </div>
       </section>
       <Team title={TEAM.title[locale]} people={teamFor(locale)} />
