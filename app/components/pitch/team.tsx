@@ -38,7 +38,7 @@ const NAME = "text-[18px] font-medium leading-none tracking-[-0.02em] md:text-[2
 
 export function Team({ title, people }: { title: string; people: readonly Person[] }) {
   return (
-    <section aria-labelledby="team" className="relative mt-16 pb-16 pt-20 md:mt-6 md:pb-32 md:pt-[120px]">
+    <section aria-labelledby="team" className="relative mt-16 pb-20 pt-20 md:mt-6 md:pb-[120px] md:pt-[120px]">
       <Brackets inset="0px" up bottom={false} />
       {/* Heading and portraits stand left, the heading flush with Simon's
           photo (Johannes, 2026-10-08: „Lass unser Team links stehen, nicht
