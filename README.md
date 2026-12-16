@@ -1,15 +1,8 @@
 # Raban — Website
 
-Die oeffentliche Website von **Raban** (raban.ai). Next.js, statisch, deployt auf Vercel.
+Die öffentliche Website von **Raban** (raban.ai). Next.js, deployt auf Vercel.
 
-**Stand: Grundgeruest.** Struktur, Gestaltung und Navigation stehen; die Texte sind
-noch leer und tragen sichtbare Marker. Vor einem Livegang muss
-
-```
-grep -rn "<Placeholder" app
-```
-
-leer zurueckkommen, und Impressum wie Datenschutz muessen ausgefuellt sein.
+**Stand: Live** auf [raban.ai](https://raban.ai), zweisprachig (Deutsch und Englisch) inklusive Markdown-Ansicht für Agenten (`/index.md`, `/about.md`, `/contact.md`, `/llms.txt`, `/llms-full.txt`).
 
 ## Entwickeln
 
@@ -19,7 +12,7 @@ npm run dev
 ```
 
 Die Arbeitsregeln stehen in [AGENTS.md](AGENTS.md), die Gestaltungssprache in
-[.claude/rules/design.md](.claude/rules/design.md) — dort zuerst nachlesen, bevor hier Farben, Abstaende oder
+[.claude/rules/design.md](.claude/rules/design.md) — dort zuerst nachlesen, bevor hier Farben, Abstände oder
 Typografie angefasst werden.
 
 ## Seiten
@@ -27,8 +20,7 @@ Typografie angefasst werden.
 | Pfad | Inhalt |
 | --- | --- |
 | `/` | Startseite |
-| `/product` | wie Raban arbeitet |
-| `/about` | wer dahintersteht |
-| `/contact` | Kontakt |
+| `/about` | Auszeichnung, aktueller Stand und Team |
+| `/contact` | Kontakt und Pilotplätze |
 | `/legal` | Impressum (§ 5 DDG) |
-| `/privacy` | Datenschutzerklaerung |
+| `/privacy` | Datenschutzerklärung |

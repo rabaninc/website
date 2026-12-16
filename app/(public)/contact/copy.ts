@@ -7,14 +7,14 @@ export const T = {
   de: {
     label: "Kontakt",
     display: "Schreibt uns.",
-    pilotLabel: "Zweites Pilotunternehmen",
-    pilot: "Unser erstes Pilotunternehmen ist eine Verpackungsfertigung. Wir suchen ein zweites, das das Wissen seiner Experten sichern will, bevor es mit ihnen geht, und das Raban dabei mitformt. Wenn das nach euch klingt, schreibt uns.",
+    pilotLabel: "Pilotbetriebe",
+    pilot: "Wir arbeiten aktuell mit zwei Pilotbetrieben aus der Fertigung in Baden-Württemberg. Für weitere Fertigungsbetriebe haben wir noch offene Pilotplätze. Wenn ihr das Wissen an euren Maschinen sichern wollt, schreibt uns.",
   },
   en: {
     label: "Contact",
     display: "Write to us.",
-    pilotLabel: "Second pilot company",
-    pilot: "Our first pilot company is a packaging manufacturer. We are looking for a second one that wants to secure its experts' knowledge before it leaves with them, and that shapes Raban along the way. If that sounds like you, write to us.",
+    pilotLabel: "Pilot companies",
+    pilot: "We are currently working with two manufacturing pilot companies in Baden-Württemberg. We still have open pilot spots for more manufacturers. If you want to secure the knowledge at your machines, write to us.",
   },
 } as const;
 

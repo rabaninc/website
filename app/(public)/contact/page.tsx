@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Kontakt in the home page's language (Johannes, 2026-09-29): one display
 // line (its mono label „Kontakt“ above it went on 2026-10-01; the navbar
 // names the page), the address as the call to action, and why to write —
-// Raban is looking for a second pilot company — in a hairline column.
+// current manufacturing pilots and open pilot spots — in a hairline column.
 // (History: two macOS-window cards, the address and the pilot call, from
 // 2026-09-06 until then.)
 export default async function ContactPage() {

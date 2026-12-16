@@ -1,15 +1,6 @@
 import bruecke from "@/public/auszeichnung/bruecke.jpg";
 import finaltag from "@/public/auszeichnung/finaltag.jpg";
 import treppenhaus from "@/public/auszeichnung/treppenhaus.jpg";
-import folie01 from "@/public/pitch/folie-01.png";
-import folie02 from "@/public/pitch/folie-02.png";
-import folie03 from "@/public/pitch/folie-03.png";
-import folie04 from "@/public/pitch/folie-04.png";
-import folie05 from "@/public/pitch/folie-05.png";
-import folie06 from "@/public/pitch/folie-06.png";
-import folie07 from "@/public/pitch/folie-07.png";
-import folie08 from "@/public/pitch/folie-08.png";
-import folie09 from "@/public/pitch/folie-09.png";
 import folie01De from "@/public/pitch/de/folie-01.png";
 import folie02De from "@/public/pitch/de/folie-02.png";
 import folie03De from "@/public/pitch/de/folie-03.png";
@@ -19,36 +10,41 @@ import folie06De from "@/public/pitch/de/folie-06.png";
 import folie07De from "@/public/pitch/de/folie-07.png";
 import folie08De from "@/public/pitch/de/folie-08.png";
 import folie09De from "@/public/pitch/de/folie-09.png";
+import folie01 from "@/public/pitch/folie-01.png";
+import folie02 from "@/public/pitch/folie-02.png";
+import folie03 from "@/public/pitch/folie-03.png";
+import folie04 from "@/public/pitch/folie-04.png";
+import folie05 from "@/public/pitch/folie-05.png";
+import folie06 from "@/public/pitch/folie-06.png";
+import folie07 from "@/public/pitch/folie-07.png";
+import folie08 from "@/public/pitch/folie-08.png";
+import folie09 from "@/public/pitch/folie-09.png";
 import johannes from "@/public/team/johannes.jpg";
 import simon from "@/public/team/simon.jpg";
 import type { Locale } from "@/utils/locale";
-import { blocks, fromReact, image } from "@/utils/markdown";
+import { blocks, fromReact, image, link } from "@/utils/markdown";
 
 // The words of /about: the page's name (the title for agents, app/md; the
-// page itself shows it only in the navbar since 2026-10-01) and the deck's
-// heading in both languages („Pitch Deck“ without the hyphen, Johannes,
-// 2026-10-07), then the nine slides with what the founders
-// say to each, in both languages since 2026-10-03: the German slides are
-// the same deck switched to German in Claude Design, cut from its own PDF
-// (werkzeuge/pitch-folien), their alts read off them. page.tsx shows them
-// through slidesFor(), markdown() below writes them for agents
-// (utils/markdown.ts).
+// page itself shows it only in the navbar since 2026-10-01), the AI Start
+// award with the current Incubator status, Johannes' three photos from
+// Heilbronn, the team section, and the historical September 2026 pitch deck
+// tucked into a collapsed archive below the team. page.tsx sets them on the
+// page, markdown() below writes them for agents (utils/markdown.ts).
 export const T = {
-  de: { label: "Über uns", deck: "Unser Pitch Deck" },
-  en: { label: "About", deck: "Our Pitch Deck" },
+  de: { label: "Über uns" },
+  en: { label: "About" },
 } as const;
 
-// What this pitch won, first on the page since 2026-10-06, before the deck
-// (Johannes picked the map over a split-flap board, a seal and a calendar).
-// The heading says it was one of several winners (Johannes: "make sure that
-// it is clear that we were one of the winning teams", then "let us say,
-// among the winning teams", 2026-10-07); the sentence is his, as he approved
-// it. The map's words are for the drawing
+// AI Start award (first on the page since 2026-10-06; Johannes picked the map
+// over a split-flap board, a seal and a calendar), paired with the current
+// Campus Founders Incubator status. The heading says it was one of several
+// winners (Johannes, 2026-10-07). The map's words are for the drawing
 // (components/pitch/karte.tsx), its alt for whoever can't see it.
 export const AWARD = {
   de: {
     title: "Unter den Gewinnerteams.",
-    text: "Mit diesem Pitch waren wir eines der Gewinnerteams bei AI Start von Campus Founders, Heilbronn, 2. September 2026.",
+    text: "Am 2. September 2026 waren wir eines der Gewinnerteams bei AI Start von Campus Founders.",
+    now: "Aktuell im Campus Founders Incubator (Batch 6, Heilbronn)",
     map: {
       place: "Heilbronn",
       finals: "Finale · 02.09.2026",
@@ -58,7 +54,8 @@ export const AWARD = {
   },
   en: {
     title: "Among the winning teams.",
-    text: "The pitch that made us one of the winning teams at Campus Founders' AI Start, Heilbronn, 2 September 2026.",
+    text: "On 2 September 2026 we were one of the winning teams at Campus Founders' AI Start.",
+    now: "Currently in the Campus Founders Incubator (Batch 6, Heilbronn)",
     map: {
       place: "Heilbronn",
       finals: "Finals · 2 Sep 2026",
@@ -111,12 +108,41 @@ export function fotosFor(locale: Locale) {
   return FOTOS.map((f) => ({ key: f.key, src: f.src, date: f.date[locale], day: f.day[locale], alt: f.alt[locale] }));
 }
 
+// Historical archive wrapper around the original 2 September 2026 stage pitch
+// deck (components/pitch/archiv.tsx): collapsed by default below the team
+// section so visitors and agents always see it clearly marked as historical.
+export const ARCHIVE = {
+  de: {
+    label: "Archiv · 02.09.2026",
+    title: "Unser erster Pitch beim AI Start (02.09.2026)",
+    subtitle: "Historischer Stand aus dem Archiv. Produkt und Preismodell haben sich seither weiterentwickelt.",
+    notice:
+      "Historisches Archiv vom 2. September 2026. Diese Folien zeigen unseren ersten Bühnen-Pitch beim AI Start. Produkt, Preismodell und Pilotstand haben sich seither geändert.",
+    currentLinkLabel: "Aktuelles Produkt und Preise auf der Startseite",
+    deckTitle: "Unser Pitch Deck",
+    deckNote: "Archiv · Stand 02.09.2026",
+    slidePrefix: "Archiv 02.09.2026 ·",
+  },
+  en: {
+    label: "Archive · 2 Sep 2026",
+    title: "Our first pitch at AI Start (2 Sep 2026)",
+    subtitle: "Historical archive snapshot. Product and pricing have evolved since then.",
+    notice:
+      "Historical archive from 2 September 2026. These slides show our first stage pitch at AI Start. Product, pricing and pilot status have changed since then.",
+    currentLinkLabel: "Current product and pricing on the home page",
+    deckTitle: "Our Pitch Deck",
+    deckNote: "Archive · 2 Sep 2026 snapshot",
+    slidePrefix: "Archive 2 Sep 2026 ·",
+  },
+} as const;
+
 // The slides are pictures, so each one's text is written out as its alt.
 // Each picture sits in a white box; `ground` paints that box in the slide's
 // own colour where the slide isn't white. While a slide moves, Safari can
 // draw the picture a fraction of a pixel short of its box, and on the red
 // last slide the box's white showed as a hairline down its right edge
 // (Johannes, 2026-10-01); in the slide's own red, nothing shows.
+// Kept verbatim as presented on 2 September 2026 (Johannes, 2026-10-04).
 export const SLIDES = [
   {
     src: { en: folie01, de: folie01De },
@@ -241,10 +267,9 @@ export const SLIDES = [
   },
 ];
 
-// The founders under the deck (Johannes, 2026-10-08: "a team section
-// underneath the slides … with our profile pictures from LinkedIn and our
-// links to LinkedIn"), in the slide's order, Simon left: name, role and what
-// each studies where, as slide 8 says it. Their photos are their LinkedIn
+// The founders on /about (Johannes, 2026-10-08: "a team section … with our
+// profile pictures from LinkedIn and our links to LinkedIn"), Simon left:
+// name, role and what each studies where. Their photos are their LinkedIn
 // pictures exactly as they are there (werkzeuge/team-fotos).
 export const TEAM = {
   title: { de: "Unser Team", en: "Our Team" },
@@ -287,7 +312,7 @@ export function teamFor(locale: Locale) {
   }));
 }
 
-/** The slides in one language: its picture, alt and script for each. */
+/** The historical pitch slides in one language: picture, alt and script. */
 export function slidesFor(locale: Locale) {
   return SLIDES.map((slide) => ({
     ...slide,
@@ -297,32 +322,35 @@ export function slidesFor(locale: Locale) {
   }));
 }
 
-/** /about in Markdown: what the pitch won, the map by its alt text and the
- *  photos by theirs, then each slide under the label the page gives it
- *  (slide-stack.tsx), its picture by its alt text, then the script, and
- *  last the team. */
+/** /about in Markdown: the AI Start award and current Incubator status, the
+ *  map by its alt text and the photos by theirs, the team, and below it the
+ *  clearly marked historical archive of the 2 September 2026 pitch deck with
+ *  a link to current product and pricing on the home page. */
 export function markdown(locale: Locale): string {
   const pad = (k: number) => String(k).padStart(2, "0");
+  const a = ARCHIVE[locale];
   return blocks(
     `# ${T[locale].label}`,
     `## ${AWARD[locale].title}`,
     AWARD[locale].text,
+    `*${AWARD[locale].now}*`,
     `*${AWARD[locale].map.alt}*`,
     ...fotosFor(locale).map((foto) => image(foto.alt, foto.src.src)),
-    `## ${T[locale].deck}`,
-    ...slidesFor(locale).map((slide, i) =>
-      blocks(
-        `### ${pad(i + 1)} / ${pad(SLIDES.length)} · ${slide.speaker}`,
-        image(slide.alt, slide.src.src),
-        fromReact(slide.script),
-      ),
-    ),
     `## ${TEAM.title[locale]}`,
     ...teamFor(locale).map((p) =>
       blocks(
         `### ${p.name}`,
         image(p.alt, p.photo.src),
         `${p.role} · ${p.study}, ${p.uni} · [LinkedIn](${p.linkedin})`,
+      ),
+    ),
+    `## ${a.title}`,
+    `> ${a.notice} ${link(a.currentLinkLabel, "/")}.`,
+    ...slidesFor(locale).map((slide, i) =>
+      blocks(
+        `### ${a.slidePrefix} ${pad(i + 1)} / ${pad(SLIDES.length)} · ${slide.speaker}`,
+        image(slide.alt, slide.src.src),
+        fromReact(slide.script),
       ),
     ),
   );

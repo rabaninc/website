@@ -35,9 +35,9 @@ export const T = {
         title: "Film es einmal.",
         body: "Die Leitung legt Kunde und Auftrag an. Wer die Aufgabe kann, öffnet den Auftrag, tippt auf „Video aufnehmen“ und macht sie einmal vor, wie für einen Azubi.",
         points: [
-          "Mit Tablet oder Handy, direkt in der App",
-          "Dabei erklären, was man tut",
-          "Kein Formular, kein Text",
+          "Mit Tablet, Handy oder Halterung am Brustgurt oder Kopf für freie Hände",
+          "Einmalig und freiwillig gefilmt, keine dauerhafte Überwachung",
+          "Einfach dabei erklären, ohne Formular und ohne Text",
         ],
       },
       {
@@ -71,11 +71,12 @@ export const T = {
       label: "Preise",
       title: "Preise",
       stats: [
-        ["0 €", "im Pilot: ein Ablauf, in dem immer wieder Probleme auftreten, an denen Leute ohne Erfahrung hängen bleiben."],
-        ["~5 h", "von eurem Experten, der Raban zeigt, wie er diese Probleme löst. Dabei legen wir gemeinsam das Ziel fest."],
-        ["Anteil", "an dem, was Raban euch spart. Wir gewinnen also nur, wenn ihr gewinnt."],
+        ["0 €", "im Pilot für einen Ablauf an einer Maschine aus eurem Alltag."],
+        ["1 Ablauf", "als Aufwand. Das Aufnehmen dauert so lange wie die Aufgabe selbst, ohne extra Schreiben."],
+        ["Danach", "offen und fair. Bezahlt wird erst, wenn Raban im Alltag messbar hilft."],
       ],
-      promise: "Der Pilot kostet euch nichts. Wir wollen nur bezahlt werden, wenn wir auch Mehrwert liefern. Für die KI zahlt ihr nur so viel, wie ihr sie auch braucht. Monatlich kündbar.",
+      promise:
+        "Der Pilot kostet euch nichts und verpflichtet zu nichts. Ob und wie es danach weitergeht, entscheidet ihr erst nach dem Pilot.",
     },
     data: {
       label: "Eure Daten",
@@ -111,7 +112,11 @@ export const T = {
         },
         {
           q: "Was brauchen wir dafür?",
-          a: "Ein Tablet, ein Handy oder einen Rechner mit Browser. Installiert wird nichts, an eure Systeme angeschlossen auch nichts.",
+          a: "Ein Tablet, ein Handy oder einen Rechner mit Browser. Beim Vorführen hilft eine Halterung am Brustgurt oder Kopf, damit beide Hände frei bleiben. Installiert oder angeschlossen wird nichts.",
+        },
+        {
+          q: "Werden Mitarbeiter bei der Arbeit dauerhaft gefilmt?",
+          a: "Nein. Gefilmt wird nur einmalig und freiwillig, wenn ein erfahrener Mitarbeiter einen Ablauf vorführt. Im laufenden Betrieb läuft keine Kamera, und Raban dient nie zur Mitarbeiterkontrolle.",
         },
         {
           q: "Wo liegen unsere Daten, und wem gehören sie?",
@@ -149,9 +154,9 @@ export const T = {
         title: "Film it once.",
         body: "Management sets up the customer and the job. Whoever knows the task opens the job, taps “Record video” and does it once, the way they'd show a trainee.",
         points: [
-          "On a tablet or phone, right in the app",
-          "Explain what you're doing as you go",
-          "No form, no text",
+          "With a tablet, phone, or chest or head mount to keep both hands free",
+          "Filmed once and voluntarily, no continuous monitoring",
+          "Explain as you go, with no form and no text",
         ],
       },
       {
@@ -185,11 +190,12 @@ export const T = {
       label: "Pricing",
       title: "Pricing",
       stats: [
-        ["€0", "In the pilot: one process where problems keep coming up that people without experience get stuck on."],
-        ["~5 h", "From your expert, who shows Raban how they solve these problems. Along the way we set the goal together."],
-        ["A cut", "Of what Raban saves you. So we only win if you win."],
+        ["€0", "In the pilot, for one everyday task at one of your machines."],
+        ["1 task", "As your effort. Filming takes as long as the task itself, with no extra writing."],
+        ["After", "Open and fair. You only pay once Raban measurably helps in daily work."],
       ],
-      promise: "The pilot costs you nothing. We only want to be paid when we deliver value. For the AI, you only pay for what you actually need. Cancel any month.",
+      promise:
+        "The pilot costs you nothing and comes with no obligation. You decide whether and how to continue only after the pilot.",
     },
     data: {
       label: "Your data",
@@ -224,7 +230,11 @@ export const T = {
         },
         {
           q: "What do we need for it?",
-          a: "A tablet, a phone or a computer with a browser. Nothing is installed, and nothing is connected to your systems.",
+          a: "A tablet, a phone or a computer with a browser. A chest or head mount keeps both hands free when showing a task at the machine. Nothing needs to be installed or connected to your systems.",
+        },
+        {
+          q: "Are employees filmed continuously at work?",
+          a: "No. Filming happens only once and voluntarily, when an experienced employee demonstrates a task. No camera runs during normal work, and Raban is never used to monitor staff.",
         },
         {
           q: "Where does our data live, and who owns it?",

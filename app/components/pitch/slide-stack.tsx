@@ -43,7 +43,7 @@ import { BODY, LABEL, SECTION } from "../type";
 
 // `ground` is the colour of a slide's own edge where that isn't white
 // (copy.tsx): the box under its picture takes it.
-type Slide = { src: StaticImageData; alt: string; speaker: string; script: ReactNode; ground?: string };
+export type Slide = { src: StaticImageData; alt: string; speaker: string; script: ReactNode; ground?: string };
 
 // How much scroll each slide takes on the desktop, in viewport heights (0.75
 // until 2026-09-30, when Johannes asked for less scrolling per slide), and
@@ -133,7 +133,7 @@ const ease = (x: number) => x * x * x * (x * (6 * x - 15) + 10);
 // that time, and how long a turn is.
 type Plan = { starts: number[]; rests: number[]; lifts: number[]; hold: number; turn: number; span: number };
 
-export function SlideStack({ title, slides }: { title: string; slides: readonly Slide[] }) {
+export function SlideStack({ title, note, slides }: { title: string; note?: string; slides: readonly Slide[] }) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -513,7 +513,9 @@ export function SlideStack({ title, slides }: { title: string; slides: readonly 
       <div
         ref={track}
         data-deck-track={n}
-        className="relative h-[var(--track-phone,900svh)] [will-change:transform] [--deck-chrome:88px] [--deck-head:calc(var(--section)*0.92)] [--deck-top:var(--content-top)] motion-reduce:hidden deck-wide:h-[var(--track)] deck-squat:[--deck-chrome:32px] deck-squat:[--deck-top:calc(var(--nav-h)+12px)]"
+        className={`relative h-[var(--track-phone,900svh)] [will-change:transform] [--deck-chrome:88px] ${
+          note ? "[--deck-head:calc(var(--section)*0.92+24px)]" : "[--deck-head:calc(var(--section)*0.92)]"
+        } [--deck-top:var(--content-top)] motion-reduce:hidden deck-wide:h-[var(--track)] deck-squat:[--deck-chrome:32px] deck-squat:[--deck-top:calc(var(--nav-h)+12px)]`}
         style={measures}
       >
         {/* The box that pins the stage is hidden itself and holds nothing
@@ -534,7 +536,7 @@ export function SlideStack({ title, slides }: { title: string; slides: readonly 
                 stood over the deck, at its left edge); on a phone over the
                 slides, as wide as they are. */}
             <div className="w-[var(--slide-phone)] deck-wide:col-span-2 deck-wide:w-auto">
-              <DeckHead title={title} />
+              <DeckHead title={title} note={note} />
             </div>
             {/* On the phone this column dissolves (`contents`), so the deck
                 and the text box are one column under the heading. */}
@@ -618,7 +620,7 @@ export function SlideStack({ title, slides }: { title: string; slides: readonly 
       </div>
 
       <div className="hidden space-y-[var(--content-gap)] pt-[var(--content-top)] motion-reduce:block">
-        <DeckHead title={title} />
+        <DeckHead title={title} note={note} />
         {slides.map((s, i) => (
           <div key={s.alt}>
             <div className={card} style={s.ground ? { backgroundColor: s.ground } : undefined}>
@@ -637,6 +639,11 @@ export function SlideStack({ title, slides }: { title: string; slides: readonly 
  *  and its texts (Johannes, 2026-10-07: "let's just use a normal heading
  *  that we would normally use"; before, for a day, a split-flap board, and
  *  before that a plain 28px heading and an ink tag). */
-function DeckHead({ title }: { title: string }) {
-  return <h2 className={`${SECTION} text-center`}>{title}</h2>;
+function DeckHead({ title, note }: { title: string; note?: string }) {
+  return (
+    <div className="text-center">
+      <h2 className={SECTION}>{title}</h2>
+      {note && <p className={`${LABEL} mt-2`}>{note}</p>}
+    </div>
+  );
 }
