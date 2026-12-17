@@ -14,7 +14,7 @@ export const T = {
     ledeEm: 6.8,
     // Where we are now, a small label over the deck (Johannes, 10.12.2026).
     now: "Im Campus Founders Incubator, Heilbronn",
-    deck: "Raban hat die Antwort: Ein Erfahrener\nfilmt die Aufgabe einmal, Raban teilt das\nVideo in Schritte, und wer sie nächstes\nMal macht, folgt ihnen an der Maschine.",
+    deck: "Einmal filmen. Raban macht daraus\nklare Schritte. Jeder Kollege kann sie\ndirekt an der Maschine nachmachen.",
     why: {
       label: "Warum Raban",
       display: "Das Wichtigste steht in keinem Ordner.",
@@ -133,7 +133,7 @@ export const T = {
     lede: "How did we\ndo this\nlast time?",
     ledeEm: 5.6,
     now: "In the Campus Founders Incubator, Heilbronn",
-    deck: "Raban keeps the answer: an expert films\nthe task once, Raban splits the video\ninto steps, and whoever does it next\nfollows them at the machine.",
+    deck: "Film a task once. Raban turns it into\nclear steps. Any colleague can follow\nthem right at the machine.",
     why: {
       label: "Why Raban",
       display: "What matters most isn't in any folder.",
