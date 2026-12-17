@@ -72,8 +72,8 @@ export const T = {
       title: "Preise",
       stats: [
         ["0 €", "im Pilot für einen Ablauf an einer Maschine aus eurem Alltag."],
-        ["1 Ablauf", "als Aufwand. Das Aufnehmen dauert so lange wie die Aufgabe selbst, ohne extra Schreiben."],
-        ["Danach", "offen und fair. Bezahlt wird erst, wenn Raban im Alltag messbar hilft."],
+        ["10 Min.", "reicht fürs erste Mitfilmen. Kein IT-Projekt, kein extra Schreiben."],
+        ["Danach", "ein klarer Monatspreis, monatlich kündbar. Erst, wenn der Pilot euch überzeugt hat."],
       ],
       promise:
         "Der Pilot kostet euch nichts und verpflichtet zu nichts. Ob und wie es danach weitergeht, entscheidet ihr erst nach dem Pilot.",
@@ -191,8 +191,8 @@ export const T = {
       title: "Pricing",
       stats: [
         ["€0", "In the pilot, for one everyday task at one of your machines."],
-        ["1 task", "As your effort. Filming takes as long as the task itself, with no extra writing."],
-        ["After", "Open and fair. You only pay once Raban measurably helps in daily work."],
+        ["10 min", "Is enough to film the first task. No IT project, no extra writing."],
+        ["After", "A clear monthly price, cancellable anytime. Only once the pilot has convinced you."],
       ],
       promise:
         "The pilot costs you nothing and comes with no obligation. You decide whether and how to continue only after the pilot.",
