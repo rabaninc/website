@@ -46,7 +46,7 @@ export const WINDOWS: Record<"de" | "en", WindowCopy> = {
     record: {
       button: "Video aufnehmen",
       tiles: ["Leimwerk am Kleber reinigen", "Bogenanlage einstellen"],
-      draft: "Entwurf · 5 Schritte",
+      draft: "5 Schritte",
       watching: "Raban sieht sich das Video an …",
     },
     check: { checked: "Geprüft" },
@@ -66,7 +66,7 @@ export const WINDOWS: Record<"de" | "en", WindowCopy> = {
     record: {
       button: "Record video",
       tiles: ["Cleaning the glue unit", "Setting the sheet feeder"],
-      draft: "Draft · 5 steps",
+      draft: "5 steps",
       watching: "Raban is watching the video …",
     },
     check: { checked: "Checked" },

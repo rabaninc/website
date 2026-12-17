@@ -22,7 +22,7 @@ export const T = {
       principles: [
         ["Zeigen statt schreiben", "Wer eine Aufgabe kann, macht sie einmal vor und filmt dabei. Aufschreiben muss niemand etwas."],
         ["An der Maschine", "Auf dem Tablet am Arbeitsplatz läuft das Video, Schritt für Schritt, so oft wie nötig."],
-        ["Auch nachts", "Sind die Teamleiter zu Hause, ist ihr Vorgehen trotzdem da: von ihnen gezeigt, von der Leitung geprüft."],
+        ["Auch nachts", "Sind die Teamleiter zu Hause, ist ihr Vorgehen trotzdem da. Einmal von ihnen gezeigt, jederzeit am Tablet abrufbar."],
       ],
     },
     how: "So arbeitet Raban",
@@ -41,16 +41,16 @@ export const T = {
         ],
       },
       {
-        tag: "02 Prüfen",
-        panel: "Schritte prüfen",
+        tag: "02 Schritte",
+        panel: "Schritte anpassen",
         scene: "check",
-        alt: "Raban hat das Video in fünf Schritte geteilt, jeder mit seinem Anfang auf der Leiste; die Leitung schiebt den Anfang von Schritt 3 ein Stück weiter, tippt auf den Haken und dann auf „Geprüft“.",
+        alt: "Raban hat das Video in fünf Schritte geteilt, jeder mit seinem Anfang auf der Leiste; bei Bedarf schiebt man den Anfang von Schritt 3 ein Stück weiter und speichert.",
         title: "Raban teilt das Video in Schritte.",
-        body: "Raban sieht sich das Video an und setzt die Schritte: jeder mit Namen und der Stelle, an der er beginnt. Die Leitung schiebt nach, wo es nicht passt, und tippt auf „Geprüft“. Erst dann gilt der Ablauf für alle.",
+        body: "Raban sieht sich das Video an und setzt alle Schritte mit Namen und Zeitmarke. Wer will, schiebt einen Anfang nach oder nimmt einen einzelnen Schritt neu auf. Sofort fertig, ohne extra Schreibarbeit.",
         points: [
-          "Jeder Schritt beginnt, wo er im Video beginnt",
+          "Jeder Schritt beginnt exakt dort, wo er im Video beginnt",
           "Einzelne Schritte neu aufnehmen, ohne von vorn anzufangen",
-          "Nichts gilt, bevor ein Mensch es geprüft hat",
+          "Direkt einsatzbereit, bei Bedarf jederzeit anpassbar",
         ],
       },
       {
@@ -59,11 +59,11 @@ export const T = {
         scene: "follow",
         alt: "An der Maschine läuft das Video von Schritt 2, die Nummern auf der Leiste zeigen die Schritte; ein Tipp auf „Weiter“, und Schritt 3 läuft.",
         title: "An der Maschine siehst du nur das Video.",
-        body: "Wer die Aufgabe zum ersten Mal macht, öffnet den Ablauf und schaut zu. Die Nummern auf der Leiste zeigen die Schritte, „Zurück“ zeigt einen noch einmal, „Weiter“ springt zum nächsten.",
+        body: "Wer die Aufgabe zum ersten Mal macht, öffnet den Ablauf und schaut zu. Bei Fragen einfach per Sprache fragen, und Raban springt sofort zur passenden Stelle im Video. Auf Wunsch spricht die Erklärung auch in der Sprache jedes Mitarbeiters.",
         points: [
           "Ein Schritt auf einmal, so oft wie nötig",
-          "Kein Text, nur das Video des Fachmanns",
-          "Ein Tablet je Arbeitsplatz genügt",
+          "Per Sprache fragen und direkt zur passenden Video-Stelle springen",
+          "Auf Wunsch in der Sprache jedes Mitarbeiters erklärt",
         ],
       },
     ],
@@ -92,7 +92,7 @@ export const T = {
       items: [
         {
           q: "Wie sichern wir das Wissen eines Mitarbeiters, bevor er in Rente geht?",
-          a: "Fangt an, solange die Person noch da ist. Sie macht ihre Aufgaben einmal vor, filmt dabei und erklärt sie, wie sie es einem Azubi erklären würde. Raban teilt jedes Video in Schritte, eure Leitung prüft sie.",
+          a: "Fangt an, solange die Person noch da ist. Sie macht ihre Aufgaben einmal vor, filmt dabei und erklärt sie, wie sie es einem Azubi erklären würde. Raban teilt jedes Video in Schritte, und euer Team kann sie sofort nutzen.",
         },
         {
           q: "Für welche Betriebe ist Raban gedacht?",
@@ -104,11 +104,11 @@ export const T = {
         },
         {
           q: "Was ist anders als Videos auf einem Laufwerk?",
-          a: "Ein Video auf dem Laufwerk muss man finden und durchspulen. In Raban liegt es bei seinem Auftrag, ist in Schritte geteilt, und an der Maschine läuft genau der Schritt, der gerade dran ist.",
+          a: "Ein Video auf dem Laufwerk muss man finden und durchspulen. In Raban liegt es bei seinem Auftrag, ist in Schritte geteilt, und bei einer Frage per Sprache springt das Tablet sofort zur passenden Stelle.",
         },
         {
           q: "Woher wissen wir, dass die Schritte stimmen?",
-          a: "Jeder Ablauf ist das Video eures eigenen Fachmanns. Raban teilt es nur ein und benennt die Schritte. Bevor ein Ablauf für alle gilt, prüft ihn eure Leitung, und sie kann jeden Schritt verschieben oder neu aufnehmen.",
+          a: "Jeder Ablauf ist das Video eures eigenen Fachmanns. Raban teilt es nur ein und benennt die Schritte, ohne etwas dazuzuerfinden. Jeder Schritt lässt sich jederzeit verschieben oder neu aufnehmen.",
         },
         {
           q: "Was brauchen wir dafür?",
@@ -141,7 +141,7 @@ export const T = {
       principles: [
         ["Show, don't write", "Whoever knows a task does it once and films it. Nobody has to write anything down."],
         ["At the machine", "The tablet at the workstation plays the video, step by step, as often as needed."],
-        ["At night too", "When the team leads are home, their way of doing it is still there: shown by them, checked by management."],
+        ["At night too", "When the team leads are home, their way of doing it is still there. Shown once by them, ready at the tablet anytime."],
       ],
     },
     how: "How Raban works",
@@ -160,16 +160,16 @@ export const T = {
         ],
       },
       {
-        tag: "02 Check",
-        panel: "Checking the steps",
+        tag: "02 Steps",
+        panel: "Adjusting steps",
         scene: "check",
-        alt: "Raban has split the video into five steps, each with its start on the bar; the lead moves the start of step 3 a little further, taps the check mark and then “Checked”.",
+        alt: "Raban has split the video into five steps, each with its start on the bar; if needed, you adjust the start of step 3 and save.",
         title: "Raban splits the video into steps.",
-        body: "Raban watches the video and sets the steps: each with a name and the point where it starts. Management adjusts what doesn't fit and taps “Checked”. Only then does the process hold for everyone.",
+        body: "Raban watches the video and sets every step with a name and timestamp. If anything needs tweaking, you adjust a start point or re-record a single step. Ready right away, with no extra writing.",
         points: [
-          "Every step starts where it starts in the video",
+          "Every step starts right where it starts in the video",
           "Re-record single steps without starting over",
-          "Nothing holds before a person has checked it",
+          "Ready to use right away, easy to adjust anytime",
         ],
       },
       {
@@ -178,11 +178,11 @@ export const T = {
         scene: "follow",
         alt: "At the machine the video of step 2 plays, the numbers on the bar show the steps; one tap on “Next” and step 3 plays.",
         title: "At the machine, all you see is the video.",
-        body: "Whoever does the task for the first time opens the process and watches. The numbers on the bar show the steps, “Back” shows one again, “Next” jumps to the next.",
+        body: "Whoever does the task for the first time opens the process and watches. If a question comes up, just ask by voice and Raban jumps straight to the right moment in the video. When needed, the explanation plays in each worker's own language.",
         points: [
           "One step at a time, as often as needed",
-          "No text, just the expert's video",
-          "One tablet per workstation is enough",
+          "Ask by voice and jump straight to the right clip",
+          "Explained in each worker's own language when needed",
         ],
       },
     ],
@@ -210,7 +210,7 @@ export const T = {
       items: [
         {
           q: "How do we secure an employee's knowledge before they retire?",
-          a: "Start while the person is still there. They do their tasks once, film them and explain them the way they'd explain them to a trainee. Raban splits each video into steps, and your management checks them.",
+          a: "Start while the person is still there. They do their tasks once, film them and explain them the way they'd explain them to a trainee. Raban splits each video into steps so your team can use them right away.",
         },
         {
           q: "Which companies is Raban for?",
@@ -222,11 +222,11 @@ export const T = {
         },
         {
           q: "How is this different from videos on a shared drive?",
-          a: "A video on a drive has to be found and scrubbed through. In Raban it sits with its job, is split into steps, and at the machine exactly the step that's due plays.",
+          a: "A video on a drive has to be found and scrubbed through. In Raban it sits with its job, is split into steps, and when someone asks by voice the tablet jumps straight to the right moment.",
         },
         {
           q: "How do we know the steps are right?",
-          a: "Every process is your own expert's video. Raban only divides it up and names the steps. Before a process holds for everyone, your management checks it, and it can move or re-record any step.",
+          a: "Every process is your own expert's video. Raban only divides it up and names the steps without inventing anything. Any step can be adjusted or re-recorded anytime.",
         },
         {
           q: "What do we need for it?",

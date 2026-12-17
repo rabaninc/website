@@ -344,12 +344,10 @@ const GRIP = SET + 5 * EACH + 500; // the grip of step 3 is taken
 const DROP = GRIP + 1300; // …and let go six seconds later in the film
 const SAVE = DROP + 600; // the check mark under the video
 const SAVED = SAVE + 280;
-const CHECK = SAVED + 1000; // „Geprüft“
-const CHECKED = CHECK + 280;
 
 export function CheckScene({ c, label }: Scene) {
   return (
-    <Playback length={CHECKED + 900}>
+    <Playback length={SAVED + 1200}>
       <AppWindow label={label} menu={c.menu}>
         <Check c={c} />
       </AppWindow>
@@ -360,7 +358,7 @@ export function CheckScene({ c, label }: Scene) {
 function Check({ c }: { c: WindowCopy }) {
   const t = useClock();
   const editing = t < SAVED;
-  // Step 3 starts six seconds later once the lead has moved its grip.
+  // Step 3 starts six seconds later once the user has moved its grip.
   const moved = c.steps[2].from + 6 * glide(t, GRIP, DROP);
   const starts = c.steps.map((s, i) => (i === 2 ? moved : s.from));
   const shown = t < SET ? 0 : Math.min(c.steps.length, 1 + Math.floor((t - SET) / EACH));
@@ -375,7 +373,7 @@ function Check({ c }: { c: WindowCopy }) {
       </Film>
       <Controls
         left={editing ? <CButton icon="check" filled pressed={t >= SAVE} /> : <CButton icon="ellipsis" />}
-        right={!editing && t < CHECKED && <CButton icon="check" text={c.check.checked} filled pressed={t >= CHECK} />}
+        right={null}
       />
     </>
   );
