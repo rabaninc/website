@@ -10,8 +10,9 @@ import { blocks, fromReact } from "@/utils/markdown";
 // is carried over from another site, because a policy that describes someone
 // else's data handling is worse than none. Sections that only existed for the
 // other site's features (account login, AI voice interviews) are deliberately
-// not here; add sections as the site grows features that need them. The globe
-// IS here — this site has one.
+// not here; add sections as the site grows features that need them. What Art. 13
+// GDPR asks for stays: controller, purposes with their legal basis, how long,
+// recipients, transfers, rights and the complaint.
 type Entry = {
   id: string;
   title: Record<Locale, string>;
@@ -52,45 +53,30 @@ export const ENTRIES: Entry[] = [
     title: { de: "Was wir verarbeiten und warum", en: "What we process and why" },
     body: {
       de: (
-        <p>
-          Diese Website verarbeitet, was nötig ist, um Seiten auszuliefern, den
-          Globus auf der Startseite auf Ihr Land zu richten (siehe unten) und,
-          falls Sie uns schreiben, das, was Sie selbst in diese Nachricht
-          schreiben. Wir betreiben keine Analyse, keine Tracking-Skripte und
-          keine Werbe-Cookies.
-        </p>
+        <>
+          <p>
+            Rufen Sie diese Website auf, verarbeiten wir die technischen Daten, die zum Ausliefern der Seite nötig sind. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
+          <p>
+            Schreiben Sie uns, verarbeiten wir Ihre Nachricht und Ihre Kontaktdaten, um zu antworten. Rechtsgrundlage ist die Anbahnung oder Erfüllung eines Vertrags mit Ihnen (Art. 6 Abs. 1 lit. b DSGVO), sonst unser berechtigtes Interesse an der Beantwortung (lit. f). Wir löschen die Nachricht, sobald wir sie nicht mehr brauchen und keine gesetzliche Frist die Aufbewahrung verlangt.
+          </p>
+          <p>
+            Wir betreiben keine Analyse, keine Tracking-Skripte und keine Werbe-Cookies.
+          </p>
+        </>
       ),
       en: (
-        <p>
-          This site processes what it needs to serve pages, point the homepage
-          globe at your country (see below), and, if you write to us, whatever
-          you put in that message yourself. We run no analytics, no tracking
-          scripts, and no advertising cookies.
-        </p>
-      ),
-    },
-  },
-  // The home page resolves the visitor's COUNTRY from Vercel's edge geo headers
-  // to point the globe (utils/visitor-geo.ts): per request, never stored, no
-  // cookie. It still has to be declared here.
-  {
-    id: "globe-location",
-    title: { de: "Standort für den Globus auf der Startseite", en: "Location of the homepage globe" },
-    body: {
-      de: (
-        <p>
-          Der Globus auf der Startseite zeigt auf Ihr Land. Es stammt aus
-          Headern, die unser Hosting-Anbieter Vercel jeder Anfrage hinzufügt.
-          Das geschieht bei jeder Anfrage neu — nichts wird gespeichert, und es
-          wird kein Cookie gesetzt.
-        </p>
-      ),
-      en: (
-        <p>
-          The homepage globe points to your country, read from headers our
-          hosting provider, Vercel, adds to each request. This happens fresh on
-          every request — nothing is stored, and no cookie is set.
-        </p>
+        <>
+          <p>
+            When you visit this site, we process the technical data needed to serve the page. The legal basis is our legitimate interest in a working and secure website (Art. 6 (1) (f) GDPR).
+          </p>
+          <p>
+            When you write to us, we process your message and your contact details in order to reply. The legal basis is taking steps towards or performing a contract with you (Art. 6 (1) (b) GDPR), otherwise our legitimate interest in answering you (point (f)). We delete the message once we no longer need it and no statutory period requires us to keep it.
+          </p>
+          <p>
+            We run no analytics, no tracking scripts, and no advertising cookies.
+          </p>
+        </>
       ),
     },
   },
@@ -182,8 +168,8 @@ export const ENTRIES: Entry[] = [
   },
   // vercel.json pins the function region to fra1 (Frankfurt). Without it Vercel
   // defaults to iad1, Washington D.C. (vercel.com/docs/regions, "Compute
-  // defaults", read 28.08.2026) — and the home page is dynamic, because it reads
-  // the geo headers, so it would have run there. Change that region and this
+  // defaults", read 28.08.2026) — and the pages are dynamic, because they
+  // read the visitor's language, so they would have run there. Change that region and this
   // section has to change with it. Apple's own privacy policy (updated
   // 30.07.2025, read 03.10.2026) bases its transfers out of the EEA on standard
   // contractual clauses; the iCloud terms name no storage location.
@@ -219,70 +205,25 @@ export const ENTRIES: Entry[] = [
     title: { de: "Ihre Rechte", en: "Your rights" },
     body: {
       de: (
-        <p>
-          Nach der DSGVO können Sie Auskunft über die Daten verlangen, die wir
-          über Sie gespeichert haben, sie berichtigen oder löschen lassen, eine
-          Kopie davon erhalten, ihre Verarbeitung einschränken lassen und einer
-          Verarbeitung auf Grundlage berechtigter Interessen widersprechen.
-          Wenden Sie sich dafür an die unter „Verantwortlicher“ genannten
-          Kontaktdaten.
-        </p>
+        <>
+          <p>
+            Sie können Auskunft über die Daten verlangen, die wir über Sie gespeichert haben, sie berichtigen oder löschen lassen, eine Kopie erhalten und die Verarbeitung einschränken lassen. Einer Verarbeitung auf Grundlage berechtigter Interessen können Sie widersprechen. Schreiben Sie uns dafür an humans@raban.ai.
+          </p>
+          <p>
+            Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an Ihrem Wohnort oder Arbeitsplatz.
+          </p>
+        </>
       ),
       en: (
-        <p>
-          Under the GDPR, you can ask to see the data we hold on you, have it
-          corrected or deleted, get a copy of it, limit how we use it, and
-          object to processing based on legitimate interest. Contact us using
-          the details in Controller above to use any of these.
-        </p>
+        <>
+          <p>
+            You can ask to see the data we hold on you, have it corrected or deleted, get a copy of it, and have its processing restricted. You can object to processing based on legitimate interests. Write to humans@raban.ai to use any of these rights.
+          </p>
+          <p>
+            You can also complain to a data protection supervisory authority, for example where you live or work.
+          </p>
+        </>
       ),
-    },
-  },
-  {
-    id: "complaint",
-    title: { de: "Beschwerderecht", en: "Right to lodge a complaint" },
-    body: {
-      de: (
-        <p>
-          Sie können sich jederzeit bei einer Datenschutz-Aufsichtsbehörde
-          beschweren — insbesondere in dem Mitgliedstaat, in dem Sie wohnen, in
-          dem Sie arbeiten oder in dem der mutmaßliche Verstoß stattgefunden
-          hat.
-        </p>
-      ),
-      en: (
-        <p>
-          You can complain to a data protection supervisory authority at any
-          time — in particular in the state where you live, where you work, or
-          where you believe a violation took place.
-        </p>
-      ),
-    },
-  },
-  {
-    id: "automated-decisions",
-    title: { de: "Automatisierte Entscheidungen", en: "Automated decision-making" },
-    body: {
-      de: (
-        <p>
-          Auf dieser Website findet keine automatisierte Entscheidungsfindung
-          einschließlich Profiling statt.
-        </p>
-      ),
-      en: <p>No automated decision-making, including profiling, takes place on this site.</p>,
-    },
-  },
-  {
-    id: "changes",
-    title: { de: "Änderungen dieser Erklärung", en: "Changes to this policy" },
-    body: {
-      de: (
-        <p>
-          Diese Erklärung kann sich ändern, wenn sich die Website ändert. Die
-          Fassung auf dieser Seite ist stets die aktuelle.
-        </p>
-      ),
-      en: <p>This policy may change as the site changes. The version on this page is always the current one.</p>,
     },
   },
 ];

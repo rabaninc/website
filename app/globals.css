@@ -284,19 +284,6 @@
   /* The veil behind a modal (app/components/emergent.tsx): 10% black, a
      scrim that absorbs a little light. */
   --veil: rgba(0, 0, 0, 0.10);
-  /* The globe's centre-to-limb depth grade (app/components/globe-map.tsx),
-     as four stops: the country strokes and, fainter, the sphere + graticule,
-     mixes of the sage and the ink, darkest at the near face and each a step
-     closer to the sage, so the globe dissolves into the page. The fractions
-     are the ones the grey stops had on the old white hero (countries 25% →
-     8% ink, grid 14% → 4.5%), so it reads as faint as it did there. */
-  --globe-near: #889392;
-  --globe-far: #A0AEAD;
-  --globe-faint-near: #97A4A3;
-  --globe-faint-far: #A5B3B2;
-  /* The globe marker and its typed label: sage and ink half and half, the
-     mid grey it was on the white. */
-  --globe-marker: #5C6362;
 }
 
 /* Tailwind sees the palette through these four utility colours, so the whole
