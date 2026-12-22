@@ -35,7 +35,7 @@ export const ENTRIES: Entry[] = [
           Raban GbR, vertreten durch Simon Waiß und Johannes Koch, Sülmermühlstraße 20,
           74072 Heilbronn, Deutschland.
           <br />
-          E-Mail: humans@raban.ai
+          E-Mail: <a href="mailto:humans@raban.ai">humans@raban.ai</a>
         </p>
       ),
       en: (
@@ -43,7 +43,7 @@ export const ENTRIES: Entry[] = [
           Raban GbR, represented by Simon Waiß and Johannes Koch, Sülmermühlstraße 20,
           74072 Heilbronn, Germany.
           <br />
-          Email: humans@raban.ai
+          Email: <a href="mailto:humans@raban.ai">humans@raban.ai</a>
         </p>
       ),
     },

@@ -20,7 +20,17 @@ existiert hier nicht.
 
 ---
 
-# Rebuild 2026-09-28 — read this first
+# Umbau 2026-12-22 — zuerst lesen
+
+Gilt vor allem, was darunter steht. Farben (nur als Tokens in `app/globals.css`): Papier `#F0F2EE`, Schrift `#171D16`,
+Reseda `#4F6646` (RAL 6011, das Grün deutscher Werkzeugmaschinen, abgedunkelt) für Knöpfe, Schrittleiste und den einen
+großen Block, Schrank `#E1E5DE`, Fußkarte `#22301F`. Eine Schrift: Barlow, 400 und 600. Das Eine, was auffällt, ist der
+Film mit der Schrittleiste; alles andere bleibt ruhig. Hintergrund einfarbig, große Abschnitte über die volle Breite,
+keine Klammern, Raster oder Mono-Schrift auf der Startseite. Globus, Preistabelle und Reißverschluss gibt es nicht mehr;
+ihre Regeln unten sind Geschichte. Navbar, Fußkarte, Schalter, Abschnittsverzeichnis und die App-Fenster gelten weiter
+wie unten beschrieben.
+
+# Rebuild 2026-09-28
 
 The founders rebuilt the look on 2026-09-28 after typesafe.ai (style, colours),
 x.ai/build (the app windows) and Personio (the footer card). Where the older

@@ -436,7 +436,7 @@ export function Navbar({ locale = "de" }: { locale?: Locale }) {
                             }}
                             aria-current={activeSection === section.id ? "true" : undefined}
                             className={`block cursor-pointer py-2.5 no-underline ${
-                              activeSection === section.id ? "text-ink" : "text-ink/50"
+                              activeSection === section.id ? "text-ink" : "text-ink/70"
                             }`}
                           >
                             {i + 1}. {section.title}

@@ -1,6 +1,5 @@
-// Zeichnet die Linkvorschau von raban.ai (og:image, 1200 × 630) als Karte: Salbei, „Raban" oben links,
-// das Zeichen oben rechts, darunter der Leitsatz des Heros, je Sprache ein Bild nach `public/vorschau/`. Inter statt SF,
-// weil SF nur für Apple-Oberflächen lizenziert ist. Aufruf: siehe README.md.
+// Zeichnet die Linkvorschau von raban.ai (og:image, 1200 × 630): Reseda, „Raban" oben links, das Zeichen oben rechts,
+// darunter der Leitsatz des Heros, je Sprache ein Bild nach `public/vorschau/`. Aufruf: siehe README.md.
 
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -14,37 +13,31 @@ const ZIEL = resolve(HIER, '../../public/vorschau')
 
 const { chromium } = createRequire(join(APP, 'package.json'))('playwright')
 
-// Der Leitsatz genau wie im Hero (app/(public)/copy.ts), in denselben drei Zeilen, Englisch in
-// Großschreibung wie dort per CSS.
+// Der Leitsatz wie im Hero (app/(public)/copy.ts).
 const LEITSATZ = {
-  de: 'Wie haben wir\ndas letztes Mal\ngemacht?',
-  en: 'How did we\ndo this\nlast time?',
+  de: 'Einmal zeigen.\nJeder kann es\nnachmachen.',
+  en: 'Show it once.\nAnyone\ncan follow.',
 }
 
 const karte = (sprache) => `<!doctype html>
 <html lang="${sprache}">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=block">
 <style>
   * { margin: 0; box-sizing: border-box; }
   body {
     width: 1200px; height: 630px; padding: 84px 84px 76px;
-    background: #ABBAB9; color: #1E1E1E;
-    font-family: Inter, sans-serif;
+    background: #4F6646; color: #FFFFFF;
+    font-family: Barlow, sans-serif;
     display: flex; flex-direction: column; justify-content: space-between;
   }
-  /* Das Zeichen steht oben so weit vom Rand wie rechts (84px). Nur die beiden Gewichte der Seite: „Raban"
-     im Textgewicht der Navbar, 440 (app/components/link-style.tsx; 350, gleich dicht wie SF bei 16px in
-     Safari, war am 1.10.2026 kurz live und zu dünn für ein Bild, das Messenger verkleinern), der Leitsatz
-     wie der Hero: 570, Zeilenabstand 0,86, Laufweite -0,035em (app/(public)/page.tsx). */
-  .marke { display: flex; align-items: center; justify-content: space-between; font-size: 52px; font-weight: 440; letter-spacing: -0.02em; }
+  .marke { display: flex; align-items: center; justify-content: space-between; font-size: 52px; font-weight: 600; letter-spacing: -0.02em; }
   .marke svg { width: 64px; height: 64px; }
   h1 {
-    font-size: 116px; font-weight: 570; line-height: 0.86; letter-spacing: -0.035em;
+    font-size: 116px; font-weight: 600; line-height: 0.98; letter-spacing: -0.02em;
     white-space: pre-line;
   }
-  h1:lang(en) { text-transform: capitalize; }
 </style>
 </head>
 <body>

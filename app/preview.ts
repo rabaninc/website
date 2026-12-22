@@ -10,14 +10,14 @@ export const PREVIEW = {
     title: "Raban - Wissen was bleibt",
     description:
       "Einmal beim Arbeiten aufnehmen. Raban macht daraus klare Schritte. Jeder Kollege kann sie direkt an der Maschine nachmachen.",
-    alt: "Raban. Wie haben wir das letztes Mal gemacht?",
+    alt: "Raban. Einmal zeigen. Jeder kann es nachmachen.",
     ogLocale: "de_DE",
   },
   en: {
     title: "Raban - Knowing what stays",
     description:
       "Record a task once while working. Raban turns it into clear steps. Any colleague can follow them right at the machine.",
-    alt: "Raban. How did we do this last time?",
+    alt: "Raban. Show it once. Anyone can follow.",
     ogLocale: "en_US",
   },
 } as const;

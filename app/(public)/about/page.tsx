@@ -3,7 +3,7 @@ import { PitchArchiv } from "@/app/components/pitch/archiv";
 import { Fotos } from "@/app/components/pitch/fotos";
 import { Karte } from "@/app/components/pitch/karte";
 import { Team } from "@/app/components/pitch/team";
-import { BODY, DISPLAY_FIT, LABEL } from "@/app/components/type";
+import { BODY, DISPLAY_FIT } from "@/app/components/type";
 import { titleAt } from "@/app/md/pages";
 import { getLocale } from "@/utils/locale-server";
 
@@ -59,7 +59,6 @@ export default async function AboutPage() {
                 <h1 className={`${DISPLAY_FIT} deck-wide:[text-box:trim-start_cap_alphabetic]`}>{award.title}</h1>
                 <div className="max-w-[26em]">
                   <p className={`${BODY} text-pretty`}>{award.text}</p>
-                  <p className={`${LABEL} mt-4`}>{award.now}</p>
                 </div>
                 <Fotos photos={fotos} where="spalte" />
               </div>

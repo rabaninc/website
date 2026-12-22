@@ -6,9 +6,9 @@ import { blocks, link } from "@/utils/markdown";
 export const T = {
   de: {
     label: "Kontakt",
-    display: "Schreibt uns.",
+    display: "Schreiben Sie uns.",
     pilotLabel: "Pilotbetriebe",
-    pilot: "Wir starten aktuell mit drei Pilotbetrieben aus der Fertigung in Baden-Württemberg. Für weitere Fertigungsbetriebe haben wir noch offene Pilotplätze. Wenn ihr das Wissen an euren Maschinen sichern wollt, schreibt uns.",
+    pilot: "Wir starten aktuell mit drei Pilotbetrieben aus der Fertigung in Baden-Württemberg. Für weitere Fertigungsbetriebe haben wir noch offene Pilotplätze. Wenn Sie das Wissen an Ihren Maschinen sichern wollen, schreiben Sie uns.",
   },
   en: {
     label: "Contact",

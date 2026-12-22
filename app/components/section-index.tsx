@@ -209,7 +209,7 @@ export function SectionIndex({
               className={`block cursor-pointer py-2 no-underline ${
                 active === section.id
                   ? "text-ink"
-                  : "text-ink/50 hover:text-ink active:text-ink"
+                  : "text-ink/70 hover:text-ink active:text-ink"
               }`}
             >
               {i + 1}. {section.title}
