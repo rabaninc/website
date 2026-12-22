@@ -31,16 +31,16 @@ export const ENTRIES: Entry[] = [
     body: {
       de: (
         <p>
-          Raban GbR, vertreten durch Simon Waiß und Johannes Koch, Fichtenweg 22, 72076
-          Tübingen, Deutschland.
+          Raban GbR, vertreten durch Simon Waiß und Johannes Koch, Sülmermühlstraße 20,
+          74072 Heilbronn, Deutschland.
           <br />
           E-Mail: humans@raban.ai
         </p>
       ),
       en: (
         <p>
-          Raban GbR, represented by Simon Waiß and Johannes Koch, Fichtenweg 22, 72076
-          Tübingen, Germany.
+          Raban GbR, represented by Simon Waiß and Johannes Koch, Sülmermühlstraße 20,
+          74072 Heilbronn, Germany.
           <br />
           Email: humans@raban.ai
         </p>

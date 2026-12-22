@@ -29,7 +29,7 @@ export const ENTRIES: Entry[] = [
         <p>
           Raban GbR, vertreten durch die Gesellschafter Simon Waiß und Johannes Koch.
           <br />
-          Fichtenweg 22, 72076 Tübingen, Deutschland.
+          Sülmermühlstraße 20, 74072 Heilbronn, Deutschland.
         </p>
       ),
       en: (
@@ -37,7 +37,7 @@ export const ENTRIES: Entry[] = [
           Raban GbR (German civil-law partnership), represented by its partners Simon Waiß and
           Johannes Koch.
           <br />
-          Fichtenweg 22, 72076 Tübingen, Germany.
+          Sülmermühlstraße 20, 74072 Heilbronn, Germany.
         </p>
       ),
     },
@@ -50,33 +50,14 @@ export const ENTRIES: Entry[] = [
         <p>
           Telefon: <a href="tel:+491622091542">+49 162 2091542</a>
           <br />
-          E-Mail: humans@raban.ai
+          E-Mail: <a href="mailto:humans@raban.ai">humans@raban.ai</a>
         </p>
       ),
       en: (
         <p>
           Phone: <a href="tel:+491622091542">+49 162 2091542</a>
           <br />
-          Email: humans@raban.ai
-        </p>
-      ),
-    },
-  },
-  {
-    id: "dispute-resolution",
-    title: { de: "Verbraucherstreitbeilegung", en: "Consumer dispute resolution" },
-    body: {
-      de: (
-        <p>
-          Wir sind nicht verpflichtet und nicht bereit, an
-          Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
-          teilzunehmen.
-        </p>
-      ),
-      en: (
-        <p>
-          We are not obligated to participate in dispute resolution proceedings
-          before a consumer arbitration board, and do not intend to.
+          Email: <a href="mailto:humans@raban.ai">humans@raban.ai</a>
         </p>
       ),
     },
