@@ -13,6 +13,8 @@ export function SchrittFilm({
   length,
   label,
   jump,
+  src = "/start/blech.mp4",
+  poster = "/start/schritt-1.jpg",
 }: {
   steps: readonly { name: string; from: number }[];
   length: number;
@@ -20,6 +22,8 @@ export function SchrittFilm({
   label: string;
   /** "Zu Schritt" — the start of each step button's name. */
   jump: string;
+  src?: string;
+  poster?: string;
 }) {
   const film = useRef<HTMLVideoElement>(null);
   const [now, setNow] = useState(0);
@@ -50,8 +54,8 @@ export function SchrittFilm({
       <div className="relative aspect-[10/11] overflow-hidden rounded-[14px] bg-app-video sm:aspect-video lg:aspect-auto lg:h-[clamp(360px,calc(100svh-430px),640px)]">
         <video
           ref={film}
-          src="/start/blech.mp4"
-          poster="/start/schritt-1.jpg"
+          src={src}
+          poster={poster}
           muted
           loop
           playsInline
