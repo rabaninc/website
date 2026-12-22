@@ -22,10 +22,10 @@ export const T = {
       ],
     },
     why: {
-      display: "Der Kollege, der es kann, hat heute frei.",
+      display: "Einer kann es. Und wenn er fehlt?",
       cases: [
         ["Nachtschicht", "Die Maschine steht. Wer sie einstellen kann, schläft."],
-        ["Seltener Auftrag", "Zuletzt lief er vor einem Jahr. Keiner weiß mehr genau, wie."],
+        ["Seltener Auftrag", "Zuletzt lief er vor einem Jahr. Der Kollege von damals ist nicht mehr da."],
         ["Rente", "Ein Kollege geht nach 30 Jahren. Sein Wissen geht mit."],
       ],
     },
@@ -108,10 +108,10 @@ export const T = {
       ],
     },
     why: {
-      display: "The one who knows how is off today.",
+      display: "One person knows how. What if they’re away?",
       cases: [
         ["Night shift", "The machine is down. The person who can set it is asleep."],
-        ["A rare order", "It last ran a year ago. Nobody remembers exactly how."],
+        ["A rare order", "It last ran a year ago. The colleague who did it is no longer here."],
         ["Retirement", "A colleague leaves after 30 years. The know-how leaves too."],
       ],
     },
