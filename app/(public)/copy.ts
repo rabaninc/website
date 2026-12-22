@@ -22,7 +22,7 @@ export const T = {
       ],
     },
     why: {
-      display: "Einer kann es. Und wenn er fehlt?",
+      display: "Einer kann es.\nUnd wenn er fehlt?",
       cases: [
         ["Nachtschicht", "Die Maschine steht. Wer sie einstellen kann, schläft."],
         ["Seltener Auftrag", "Zuletzt lief er vor einem Jahr. Der Kollege von damals ist nicht mehr da."],
@@ -108,7 +108,7 @@ export const T = {
       ],
     },
     why: {
-      display: "One person knows how. What if they’re away?",
+      display: "One person knows how.\nWhat if they’re away?",
       cases: [
         ["Night shift", "The machine is down. The person who can set it is asleep."],
         ["A rare order", "It last ran a year ago. The colleague who did it is no longer here."],
@@ -188,7 +188,7 @@ export function markdown(locale: Locale): string {
     t.deck,
     link(t.cta, "/contact"),
     `*${t.film.label}*`,
-    `## ${t.why.display}`,
+    `## ${t.why.display.replace("\n", " ")}`,
     list(t.why.cases.map(([label, text]) => `**${label}:** ${text}`)),
     `## ${t.how}`,
     ...t.rows.map((row) => blocks(`### ${row.title}`, row.body, `*${row.alt}*`)),

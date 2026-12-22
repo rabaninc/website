@@ -69,7 +69,7 @@ export default async function HomePage() {
       {/* The moment Raban is for, on the green of the machine itself. */}
       <section className="bg-reseda text-hero">
         <div className={`${WRAP} py-20 md:py-32`}>
-          <h2 className="max-w-[18ch] text-[clamp(42px,7.2vw,108px)] font-medium leading-[0.98] tracking-[-0.03em] text-balance">
+          <h2 className="max-w-[22ch] whitespace-pre-line text-[clamp(38px,7.2vw,108px)] font-medium leading-[0.98] tracking-[-0.03em] text-balance">
             {t.why.display}
           </h2>
           <dl className="mt-14 grid gap-9 md:mt-24 md:grid-cols-3 md:gap-12">
