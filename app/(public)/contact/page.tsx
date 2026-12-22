@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Kontakt in the home page's language (Johannes, 2026-09-29): one display
 // line (its mono label „Kontakt“ above it went on 2026-10-01; the navbar
 // names the page), the address as the call to action, and why to write —
-// current manufacturing pilots and open pilot spots — in a hairline column.
+// what happens after writing — in a hairline column.
 // (History: two macOS-window cards, the address and the pilot call, from
 // 2026-09-06 until then.)
 export default async function ContactPage() {
@@ -30,8 +30,8 @@ export default async function ContactPage() {
           <Address locale={locale} />
         </div>
         <div className="mt-20 max-w-md border-l border-ink/30 pl-3">
-          <p className={`${LABEL} mb-6`}>{t.pilotLabel}</p>
-          <p className="text-[17px] leading-[1.3]">{t.pilot}</p>
+          <p className={`${LABEL} mb-6`}>{t.nextLabel}</p>
+          <p className="text-[17px] leading-[1.3]">{t.next}</p>
         </div>
       </section>
     </main>

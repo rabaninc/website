@@ -7,28 +7,28 @@ export const T = {
   de: {
     label: "Kontakt",
     display: "Schreiben Sie uns.",
-    pilotLabel: "Pilotbetriebe",
-    pilot: "Wir starten aktuell mit drei Pilotbetrieben aus der Fertigung in Baden-Württemberg. Für weitere Fertigungsbetriebe haben wir noch offene Pilotplätze. Wenn Sie das Wissen an Ihren Maschinen sichern wollen, schreiben Sie uns.",
+    nextLabel: "Was dann passiert",
+    next: "Schreiben Sie kurz, was Ihr Betrieb fertigt und wo es hakt. Wir melden uns bei Ihnen und finden gemeinsam heraus, ob Raban passt.",
   },
   en: {
     label: "Contact",
     display: "Write to us.",
-    pilotLabel: "Pilot companies",
-    pilot: "We are currently starting with three manufacturing pilot companies in Baden-Württemberg. We still have open pilot spots for more manufacturers. If you want to secure the knowledge at your machines, write to us.",
+    nextLabel: "What happens next",
+    next: "Tell us briefly what your company makes and where things get stuck. We will get back to you and find out together whether Raban fits.",
   },
 } as const;
 
 const ADDRESS = "humans@raban.ai";
 
 /** /contact in Markdown: the label as the title, the line, the address as
- *  a mail link, and the pilot call under its label. */
+ *  a mail link, and what happens next under its label. */
 export function markdown(locale: Locale): string {
   const t = T[locale];
   return blocks(
     `# ${t.label}`,
     `**${t.display}**`,
     link(ADDRESS, `mailto:${ADDRESS}`),
-    `## ${t.pilotLabel}`,
-    t.pilot,
+    `## ${t.nextLabel}`,
+    t.next,
   );
 }

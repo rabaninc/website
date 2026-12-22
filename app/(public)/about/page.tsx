@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PitchArchiv } from "@/app/components/pitch/archiv";
 import { Fotos } from "@/app/components/pitch/fotos";
 import { Karte } from "@/app/components/pitch/karte";
 import { Team } from "@/app/components/pitch/team";
@@ -7,7 +6,7 @@ import { BODY, DISPLAY_FIT } from "@/app/components/type";
 import { titleAt } from "@/app/md/pages";
 import { getLocale } from "@/utils/locale-server";
 
-import { ARCHIVE, AWARD, fotosFor, slidesFor, TEAM, teamFor } from "./copy";
+import { AWARD, fotosFor, TEAM, teamFor } from "./copy";
 
 // The tab and search results name the page (app/md/pages.ts).
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,14 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // under that Johannes' three photos from Heilbronn (fotos.tsx, since
 // 2026-10-07), and beside it the map that finds Heilbronn (karte.tsx), a
 // screen high, as the page opens. Below sits the team section with both
-// founders, their photos and LinkedIn (since 2026-10-08, pitch/team.tsx),
-// followed by the original 2 September 2026 stage pitch deck tucked into a
-// collapsed-by-default historical archive (pitch/archiv.tsx).
+// founders, their photos and LinkedIn (since 2026-10-08, pitch/team.tsx).
 
 export default async function AboutPage() {
   const locale = await getLocale();
   const award = AWARD[locale];
-  const archive = ARCHIVE[locale];
   const fotos = fotosFor(locale);
   return (
     <main className="px-[var(--inset)] pb-[var(--inset)] text-ink">
@@ -81,16 +77,6 @@ export default async function AboutPage() {
         </div>
       </section>
       <Team title={TEAM.title[locale]} people={teamFor(locale)} />
-      <PitchArchiv
-        label={archive.label}
-        title={archive.title}
-        subtitle={archive.subtitle}
-        notice={archive.notice}
-        currentLinkLabel={archive.currentLinkLabel}
-        deckTitle={archive.deckTitle}
-        deckNote={archive.deckNote}
-        slides={slidesFor(locale)}
-      />
     </main>
   );
 }

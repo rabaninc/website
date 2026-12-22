@@ -61,7 +61,7 @@ export const T = {
     },
     team: {
       title: "Sie sprechen direkt mit uns",
-      body: "Wir sind Simon Waiß und Johannes Koch und bauen Raban am Bildungscampus in Heilbronn. Gerade starten wir mit drei Pilotbetrieben aus der Fertigung in Baden-Württemberg.",
+      body: "Wir sind Simon Waiß und Johannes Koch und bauen Raban am Bildungscampus in Heilbronn. Anfang 2027 starten wir mit drei Pilotbetrieben aus der Fertigung in Baden-Württemberg.",
       people: ["Simon Waiß", "Johannes Koch"],
     },
     trust: {
@@ -147,7 +147,7 @@ export const T = {
     },
     team: {
       title: "You talk to us directly",
-      body: "We are Simon Waiß and Johannes Koch, and we build Raban at the Bildungscampus in Heilbronn. We are currently starting with three manufacturing pilot companies in Baden-Württemberg.",
+      body: "We are Simon Waiß and Johannes Koch, and we build Raban at the Bildungscampus in Heilbronn. In early 2027 we start with three manufacturing pilot companies in Baden-Württemberg.",
       people: ["Simon Waiß", "Johannes Koch"],
     },
     trust: {

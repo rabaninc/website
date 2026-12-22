@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* The /about deck's stage (app/components/pitch/slide-stack.tsx): the
-   desktop's two columns, deck left and text right, from 1024px wide and on
+/* /about's two columns (named after the pitch deck that used them first), from 1024px wide and on
    any screen held sideways, a phone in landscape too (Johannes, 2026-10-02);
    `deck-narrow` is the rest, the phone's one column. `deck-squat` is a short
    sideways screen, a phone on its side, where the two columns sit tighter;

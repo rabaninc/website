@@ -47,8 +47,7 @@ Satz, ein Knopf; darunter ein stummer Film einer Aufgabe an einer CNC-Drehmaschi
 (`app/components/home/schritt-film.tsx`, `public/start/`, Clips von Mixkit, freie Lizenz); „Einer kann es. Und wenn er
 fehlt?“ mit drei Fällen; die App in drei gezeichneten Fenstern (`app/components/home/window/`), dieselbe Aufgabe wie
 im Film; wie wir anfangen (Test kostenlos, kein Preis); wer wir sind; fünf Fragen zu Videos, Daten und Betriebsrat.
-`/about`: Auszeichnung mit Karte und Fotos, Team, darunter eingeklappt fünf Folien aus dem Pitch vom 02.09.2026 (ohne
-Preise, Pilot und altes Produkt). `/contact`: eine Zeile, die Adresse, der Hinweis auf die Pilotbetriebe. Namen und
+`/about`: Auszeichnung mit Karte und Fotos, Team; kein Pitch Deck (Simon, 22.12.2026). `/contact`: eine Zeile, die Adresse, was nach dem Schreiben passiert. Namen und
 Erkennbares zu Pilotbetrieben stehen nie auf der Seite. Sprachen der App nur nennen, wenn es sie in der App gibt.
 Das `Placeholder`-Bauteil bleibt für offene Stellen; vor jedem Livegang muss `grep -rn "<Placeholder" app` leer
 zurückkommen.
