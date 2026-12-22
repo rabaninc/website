@@ -2,19 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The hero's picture: one real task at a sheet-metal bench, and under it the
+// The hero's picture: one real task at a CNC lathe, and under it the
 // thing Raban does with it. The track is the film cut into its steps, each as
 // long as it is in the film; it fills as the film runs, and a tap on a step
 // jumps there, as at the machine. The film is silent and loops; for a reader
 // who asked for reduced motion it stands still on the first step until tapped.
+// Cut from Mixkit clips 2244, 2246, 2235 and 2237 (Mixkit Stock Video Free
+// License: commercial use, no credit required; read 22.12.2026).
 
 export function SchrittFilm({
   steps,
   length,
   label,
   jump,
-  src = "/start/blech.mp4",
-  poster = "/start/schritt-1.jpg",
 }: {
   steps: readonly { name: string; from: number }[];
   length: number;
@@ -22,8 +22,6 @@ export function SchrittFilm({
   label: string;
   /** "Zu Schritt" — the start of each step button's name. */
   jump: string;
-  src?: string;
-  poster?: string;
 }) {
   const film = useRef<HTMLVideoElement>(null);
   const [now, setNow] = useState(0);
@@ -54,8 +52,8 @@ export function SchrittFilm({
       <div className="relative aspect-[10/11] overflow-hidden rounded-[14px] bg-app-video sm:aspect-video lg:aspect-auto lg:h-[clamp(360px,calc(100svh-430px),640px)]">
         <video
           ref={film}
-          src={src}
-          poster={poster}
+          src="/start/drehen.mp4"
+          poster="/start/schritt-1.jpg"
           muted
           loop
           playsInline

@@ -10,15 +10,15 @@ export const T = {
     deck: "Ein erfahrener Kollege macht die Aufgabe einmal vor und nimmt sie freihändig auf. Raban teilt das Video in Schritte. Die laufen dann direkt an der Maschine.",
     cta: "Gespräch vereinbaren",
     film: {
-      label: "Beispiel aus der Blechbearbeitung. Hände reißen eine Kontur auf ein Blech an, schneiden es zu, sägen, entgraten und schleifen es.",
+      label: "Beispiel an einer CNC-Drehmaschine. Eine Hand gibt am Bedienfeld Werte ein, Anzeige und Spannfutter werden geprüft, dann startet die Maschine und dreht Stahl.",
       jump: "Zu Schritt",
-      length: 18.56,
+      length: 16.52,
       steps: [
-        { name: "Kontur anreißen", from: 0 },
-        { name: "Zuschneiden", from: 4.6 },
-        { name: "Sägen", from: 7.8 },
-        { name: "Entgraten", from: 10.56 },
-        { name: "Schleifen", from: 12.8 },
+        { name: "Werte eingeben", from: 0 },
+        { name: "Anzeige prüfen", from: 2.8 },
+        { name: "Spannfutter messen", from: 5.44 },
+        { name: "Starten", from: 8.08 },
+        { name: "Drehen", from: 11.08 },
       ],
     },
     why: {
@@ -33,7 +33,7 @@ export const T = {
     rows: [
       {
         scene: "record",
-        alt: "An der Station Blechbearbeitung tippt jemand auf „Video aufnehmen“ und nimmt die Arbeit am Blech auf. Danach steht der neue Ablauf mit fünf Schritten da.",
+        alt: "An der Station CNC-Drehmaschine tippt jemand auf „Video aufnehmen“ und nimmt das Einrichten auf. Danach steht der neue Ablauf mit fünf Schritten da.",
         title: "Einmal aufnehmen",
         body: "Wer die Aufgabe kann, macht sie vor und erklärt sie dabei wie einem Azubi. Mit einer Brust- oder Kopfhalterung bleiben beide Hände frei. Aufschreiben muss niemand etwas.",
       },
@@ -96,15 +96,15 @@ export const T = {
     deck: "An experienced colleague does the task once and records it hands-free. Raban splits the video into steps. They then play right at the machine.",
     cta: "Arrange a call",
     film: {
-      label: "An example from sheet metal work. Hands scribe an outline on a sheet, cut it, saw it, deburr it and grind it.",
+      label: "An example at a CNC lathe. A hand enters values on the control panel, display and chuck are checked, then the machine starts and turns steel.",
       jump: "Go to step",
-      length: 18.56,
+      length: 16.52,
       steps: [
-        { name: "Scribe", from: 0 },
-        { name: "Cut", from: 4.6 },
-        { name: "Saw", from: 7.8 },
-        { name: "Deburr", from: 10.56 },
-        { name: "Grind", from: 12.8 },
+        { name: "Enter values", from: 0 },
+        { name: "Check display", from: 2.8 },
+        { name: "Measure chuck", from: 5.44 },
+        { name: "Start", from: 8.08 },
+        { name: "Turn", from: 11.08 },
       ],
     },
     why: {
@@ -119,7 +119,7 @@ export const T = {
     rows: [
       {
         scene: "record",
-        alt: "At the sheet metal station someone taps “Record video” and records the work. Then the new process stands there with five steps.",
+        alt: "At the CNC lathe station someone taps “Record video” and records the setup. Then the new process stands there with five steps.",
         title: "Record it once",
         body: "Whoever knows the task does it and explains it the way they would to a trainee. A chest or head mount keeps both hands free. Nobody has to write anything down.",
       },

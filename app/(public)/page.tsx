@@ -7,7 +7,6 @@ import johannes from "@/public/team/johannes.jpg";
 import simon from "@/public/team/simon.jpg";
 import { getLocale } from "@/utils/locale-server";
 
-import { FILM_DREHEN } from "../components/home/film-drehen";
 import { SchrittFilm } from "../components/home/schritt-film";
 import { WINDOWS } from "../components/home/window/content";
 import { CheckScene, FollowScene, RecordScene } from "../components/home/window/scenes";
@@ -44,10 +43,9 @@ function Cta({ label, onDark = false }: { label: string; onDark?: boolean }) {
 const SCENES = { record: RecordScene, check: CheckScene, follow: FollowScene } as const;
 const FACES = [simon, johannes];
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ film?: string }> }) {
+export default async function HomePage() {
   const locale = await getLocale();
   const t = T[locale];
-  const film = (await searchParams).film === "drehen" ? FILM_DREHEN[locale] : t.film;
 
   return (
     <main className="bg-paper text-ink">
@@ -64,7 +62,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
         </div>
         <div className="mt-8 md:mt-11">
-          <SchrittFilm {...film} />
+          <SchrittFilm {...t.film} />
         </div>
       </section>
 

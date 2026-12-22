@@ -1,7 +1,7 @@
-// What the three app windows on home show, in both languages: one job in a
-// folding-carton works, and in it the change of a die on the flatbed die
-// cutter — filmed once, split into steps, followed at the machine. Job,
-// customer and steps are invented; the account is Johannes Koch's in the
+// What the three app windows on home show, in both languages: one station in
+// a machine shop, and in it setting up the CNC lathe for a new job — filmed
+// once, split into steps, followed at the machine. Station and steps are
+// invented; the account is Johannes Koch's in the
 // firm "Raban", as in the founders' own login.
 
 export type WindowCopy = {
@@ -33,19 +33,19 @@ export type WindowCopy = {
 export const WINDOWS: Record<"de" | "en", WindowCopy> = {
   de: {
     menu: { search: "Suchen", orders: "Stationen", person: "Johannes Koch", firm: "Raban" },
-    order: "Blechbearbeitung",
-    process: "Halteblech aus Aluminium anfertigen",
+    order: "CNC-Drehmaschine",
+    process: "Neuen Auftrag einrichten",
     steps: [
-      { name: "Kontur anreißen", from: 0 },
-      { name: "Blech zuschneiden", from: 21 },
-      { name: "Ausschnitt sägen", from: 52 },
-      { name: "Kante entgraten", from: 84 },
-      { name: "Oberfläche schleifen", from: 109 },
+      { name: "Werte eingeben", from: 0 },
+      { name: "Anzeige prüfen", from: 21 },
+      { name: "Spannfutter messen", from: 52 },
+      { name: "Maschine starten", from: 84 },
+      { name: "Erstes Teil drehen", from: 109 },
     ],
     length: 134,
     record: {
       button: "Video aufnehmen",
-      tiles: ["Schleifteller wechseln", "Winkel nacharbeiten", "Tafelschere einstellen", "Sägeband wechseln"],
+      tiles: ["Spannbacken wechseln", "Werkzeug vermessen", "Kühlmittel nachfüllen", "Späne entfernen"],
       draft: "5 Schritte",
       watching: "Raban sieht sich das Video an …",
     },
@@ -53,19 +53,19 @@ export const WINDOWS: Record<"de" | "en", WindowCopy> = {
   },
   en: {
     menu: { search: "Search", orders: "Stations", person: "Johannes Koch", firm: "Raban" },
-    order: "Sheet metal",
-    process: "Making an aluminium bracket plate",
+    order: "CNC lathe",
+    process: "Setting up a new job",
     steps: [
-      { name: "Scribe the outline", from: 0 },
-      { name: "Cut the sheet", from: 21 },
-      { name: "Saw the cut-out", from: 52 },
-      { name: "Deburr the edge", from: 84 },
-      { name: "Grind the surface", from: 109 },
+      { name: "Enter the values", from: 0 },
+      { name: "Check the display", from: 21 },
+      { name: "Measure the chuck", from: 52 },
+      { name: "Start the machine", from: 84 },
+      { name: "Turn the first part", from: 109 },
     ],
     length: 134,
     record: {
       button: "Record video",
-      tiles: ["Changing the grinding disc", "Reworking the bracket", "Setting the shear", "Changing the saw band"],
+      tiles: ["Changing the chuck jaws", "Measuring a tool", "Topping up coolant", "Clearing the chips"],
       draft: "5 steps",
       watching: "Raban is watching the video …",
     },
