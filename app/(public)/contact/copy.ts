@@ -8,13 +8,13 @@ export const T = {
     label: "Kontakt",
     display: "Schreibt uns.",
     pilotLabel: "Pilotbetriebe",
-    pilot: "Wir arbeiten aktuell mit zwei Pilotbetrieben aus der Fertigung in Baden-Württemberg. Für weitere Fertigungsbetriebe haben wir noch offene Pilotplätze. Wenn ihr das Wissen an euren Maschinen sichern wollt, schreibt uns.",
+    pilot: "Wir starten aktuell mit drei Pilotbetrieben aus der Fertigung in Baden-Württemberg. Für weitere Fertigungsbetriebe haben wir noch offene Pilotplätze. Wenn ihr das Wissen an euren Maschinen sichern wollt, schreibt uns.",
   },
   en: {
     label: "Contact",
     display: "Write to us.",
     pilotLabel: "Pilot companies",
-    pilot: "We are currently working with two manufacturing pilot companies in Baden-Württemberg. We still have open pilot spots for more manufacturers. If you want to secure the knowledge at your machines, write to us.",
+    pilot: "We are currently starting with three manufacturing pilot companies in Baden-Württemberg. We still have open pilot spots for more manufacturers. If you want to secure the knowledge at your machines, write to us.",
   },
 } as const;
 
