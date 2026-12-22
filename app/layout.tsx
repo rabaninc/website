@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Barlow, JetBrains_Mono } from "next/font/google";
 import { getLocale } from "@/utils/locale-server";
 import { Navbar } from "./components/navbar";
 import { ScrollReset } from "./components/scroll-reset";
@@ -43,11 +43,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // preloaded — an Apple device never uses them, so it should not download
 // them either. (History: Inter Tight, 2026-09-28 to 2026-09-29, as the
 // closest free twin of typesafe.ai's Die Grotesk.)
-const inter = Inter({
+const barlow = Barlow({
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
   display: "swap",
-  preload: false,
-  variable: "--font-inter",
+  variable: "--font-barlow",
 });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "latin-ext"],
@@ -64,7 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     // No inline script and no hydration exemption here any more: both served
     // the dark theme's stored override, gone 2026-09-06 (see app/globals.css).
-    <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang={locale} className={`${barlow.variable} ${jetbrainsMono.variable}`}>
       <body>
         <ScrollReset />
         <Navbar locale={locale} />

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* The /about deck's stage (app/components/pitch/slide-stack.tsx): the
-   desktop's two columns, deck left and text right, from 1024px wide and on
+/* /about's two columns (named after the pitch deck that used them first), from 1024px wide and on
    any screen held sideways, a phone in landscape too (Johannes, 2026-10-02);
    `deck-narrow` is the rest, the phone's one column. `deck-squat` is a short
    sideways screen, a phone on its side, where the two columns sit tighter;
@@ -201,18 +200,23 @@
      then; the pitch deck's red lives on only inside
      the slides on /about, which are pictures of the deck.) */
   /* The page — every page's surface, the home hero included: typesafe's sage. */
-  --paper: #ABBAB9;
+  --paper: #F0F2EE;
   /* typesafe's near-white: the ground under the slides on /about. (History:
      the home hero's surface from the rebuild until 2026-09-30, when Johannes
      made the hero sage — for an hour with everything on it white, then back
      to ink.) */
   --hero: #FEFEFE;
   /* Resting ink: typesafe's near-black. Static text is always full ink. */
-  --ink: #1E1E1E;
+  --ink: #171D16;
   /* The footer card (app/components/footer.tsx): the same near-black, with
      the hero's white as its ink. */
-  --slab: #1E1E1E;
+  --slab: #22301F;
   --slab-ink: #FEFEFE;
+  /* Reseda, the green German machine tools are painted in (RAL 6011),
+     a step darker so white text stands on it. */
+  --reseda: #4F6646;
+  /* The light grey of a control cabinet, for quiet areas on the paper. */
+  --cabinet: #E1E5DE;
   /* The navbar's glass: tinted with the page's own sage, so the bar has the
      page's colour and only its blur and shadow set it apart. (History: the
      white until 2026-09-30, a pale pane over the sage; Johannes wanted the
@@ -233,10 +237,7 @@
      to the right. (History: the dark arm was black at 0.30 until 2026-10-02;
      measured in Safari, the shaded side then weighed about three times the
      lit side. Johannes evened it out.) */
-  --neu: -16px -16px 40px rgba(254, 254, 254, 0.34),
-    18px 18px 44px rgba(0, 0, 0, 0.14),
-    inset 1px 1px 0 rgba(254, 254, 254, 0.10),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.60);
+  --neu: 0 0 0 0 transparent;
   /* The app as the home page draws it (app/components/home/app-window.tsx,
      2026-09-30: drawn, no longer photographed) — the real app's own palette
      (frontend/src/index.css in the app repo), so the window reads as the
@@ -282,19 +283,6 @@
   /* The veil behind a modal (app/components/emergent.tsx): 10% black, a
      scrim that absorbs a little light. */
   --veil: rgba(0, 0, 0, 0.10);
-  /* The globe's centre-to-limb depth grade (app/components/globe-map.tsx),
-     as four stops: the country strokes and, fainter, the sphere + graticule,
-     mixes of the sage and the ink, darkest at the near face and each a step
-     closer to the sage, so the globe dissolves into the page. The fractions
-     are the ones the grey stops had on the old white hero (countries 25% →
-     8% ink, grid 14% → 4.5%), so it reads as faint as it did there. */
-  --globe-near: #889392;
-  --globe-far: #A0AEAD;
-  --globe-faint-near: #97A4A3;
-  --globe-faint-far: #A5B3B2;
-  /* The globe marker and its typed label: sage and ink half and half, the
-     mid grey it was on the white. */
-  --globe-marker: #5C6362;
 }
 
 /* Tailwind sees the palette through these four utility colours, so the whole
@@ -309,6 +297,8 @@
   --color-slab: var(--slab);
   --color-slab-ink: var(--slab-ink);
   --color-hero: var(--hero);
+  --color-reseda: var(--reseda);
+  --color-cabinet: var(--cabinet);
   --color-frost: var(--frost);
   --color-app-floor: var(--app-floor);
   --color-app-floor-line: var(--app-floor-line);
@@ -325,15 +315,15 @@
   /* The app's smallest step (11px on a 16px line), for the drawn windows. */
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
-  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-barlow), "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", var(--font-jetbrains), Menlo, monospace;
   /* SF at typesafe.ai's weights, not their names: its Die Grotesk C runs
      heavier than SF at the same number. Measured at equal cap height (stem
      width and ink per line), their Medium matches SF at 570 and their Regular
      SF at 440. SF and Inter are both variable, so the odd numbers render
      exactly. Body text takes the 440 below, on html/body. */
-  --font-weight-normal: 440;
-  --font-weight-medium: 570;
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
 }
 
 /* The one breakpoint in the type scale. Below it a 48px mono title is simply
@@ -366,7 +356,7 @@ html, body {
      BlinkMacSystemFont for Chrome on a Mac), Inter everywhere else (see
      app/layout.tsx). No system-ui: on Windows that would pick Segoe UI
      ahead of Inter. */
-  font-family: -apple-system, BlinkMacSystemFont, var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-barlow), "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   /* Contain horizontal overflow (e.g. the home globe). Must sit on html, not
      just body: on iOS Safari the viewport scroll lives on the root element, so
@@ -383,7 +373,7 @@ html, body {
      added here. Headings set their own, negative. */
   line-height: 1.45;
   letter-spacing: 0;
-  font-weight: 440;
+  font-weight: 400;
 }
 
 /* Default body text size is 16px. Set on body only (not html) so the rem-based
@@ -408,7 +398,7 @@ body {
    it overlaps the fill), nor the globe's SVG, nor the texts marked BARE
    (app/components/type.ts). */
 main {
-  -webkit-text-stroke: 0.5px currentColor;
+  -webkit-text-stroke: 0;
 }
 main :is(.font-medium, nav, figure, svg) {
   -webkit-text-stroke-width: 0;

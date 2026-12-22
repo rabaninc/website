@@ -1,7 +1,7 @@
-// What the three app windows on home show, in both languages: one job in a
-// folding-carton works, and in it the change of a die on the flatbed die
-// cutter — filmed once, split into steps, followed at the machine. Job,
-// customer and steps are invented; the account is Johannes Koch's in the
+// What the three app windows on home show, in both languages: one station in
+// a machine shop, and in it setting up the CNC lathe for a new job — filmed
+// once, split into steps, followed at the machine. Station and steps are
+// invented; the account is Johannes Koch's in the
 // firm "Raban", as in the founders' own login.
 
 export type WindowCopy = {
@@ -32,41 +32,41 @@ export type WindowCopy = {
 
 export const WINDOWS: Record<"de" | "en", WindowCopy> = {
   de: {
-    menu: { search: "Suchen", orders: "Aufträge", person: "Johannes Koch", firm: "Raban" },
-    order: "Faltschachtel Tee 20 Beutel",
-    process: "Stanzform am Flachbettstanzer wechseln",
+    menu: { search: "Suchen", orders: "Stationen", person: "Johannes Koch", firm: "Raban" },
+    order: "CNC-Drehmaschine",
+    process: "Neuen Auftrag einrichten",
     steps: [
-      { name: "Maschine stoppen und sichern", from: 0 },
-      { name: "Alte Stanzform lösen", from: 21 },
-      { name: "Neue Stanzform einsetzen", from: 52 },
-      { name: "Zurichtung prüfen", from: 84 },
-      { name: "Probebogen stanzen", from: 109 },
+      { name: "Werte eingeben", from: 0 },
+      { name: "Anzeige prüfen", from: 21 },
+      { name: "Spannfutter messen", from: 52 },
+      { name: "Maschine starten", from: 84 },
+      { name: "Erstes Teil drehen", from: 109 },
     ],
     length: 134,
     record: {
       button: "Video aufnehmen",
-      tiles: ["Leimwerk am Kleber reinigen", "Bogenanlage einstellen"],
-      draft: "Entwurf · 5 Schritte",
+      tiles: ["Spannbacken wechseln", "Werkzeug vermessen", "Kühlmittel nachfüllen", "Späne entfernen"],
+      draft: "5 Schritte",
       watching: "Raban sieht sich das Video an …",
     },
     check: { checked: "Geprüft" },
   },
   en: {
-    menu: { search: "Search", orders: "Jobs", person: "Johannes Koch", firm: "Raban" },
-    order: "Folding carton, tea, 20 bags",
-    process: "Changing the die on the flatbed die cutter",
+    menu: { search: "Search", orders: "Stations", person: "Johannes Koch", firm: "Raban" },
+    order: "CNC lathe",
+    process: "Setting up a new job",
     steps: [
-      { name: "Stop and lock out the machine", from: 0 },
-      { name: "Release the old die", from: 21 },
-      { name: "Insert the new die", from: 52 },
-      { name: "Check the make-ready", from: 84 },
-      { name: "Cut a test sheet", from: 109 },
+      { name: "Enter the values", from: 0 },
+      { name: "Check the display", from: 21 },
+      { name: "Measure the chuck", from: 52 },
+      { name: "Start the machine", from: 84 },
+      { name: "Turn the first part", from: 109 },
     ],
     length: 134,
     record: {
       button: "Record video",
-      tiles: ["Cleaning the glue unit", "Setting the sheet feeder"],
-      draft: "Draft · 5 steps",
+      tiles: ["Changing the chuck jaws", "Measuring a tool", "Topping up coolant", "Clearing the chips"],
+      draft: "5 steps",
       watching: "Raban is watching the video …",
     },
     check: { checked: "Checked" },

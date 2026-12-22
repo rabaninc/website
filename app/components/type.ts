@@ -8,7 +8,7 @@
 // are title-cased the way typesafe sets them ("We Took The Opposite Research
 // Direction"); German keeps its own capitals, which carry grammar.
 
-const DISPLAY_TYPE = "font-medium leading-[0.86] tracking-[-0.035em] text-balance [&:lang(en)]:capitalize";
+const DISPLAY_TYPE = "font-medium leading-[0.98] tracking-[-0.025em] text-balance";
 
 /** The one big statement of a section, up to 150px. */
 export const DISPLAY = `text-[length:var(--display)] ${DISPLAY_TYPE}`;
@@ -23,11 +23,11 @@ export const DISPLAY_FIT = `text-[length:min(var(--display),13cqw)] ${DISPLAY_TY
 
 /** A section heading, a step below the display. */
 export const SECTION =
-  "text-[length:var(--section)] font-medium leading-[0.92] tracking-[-0.03em] text-balance [&:lang(en)]:capitalize";
+  "text-[length:var(--section)] font-medium leading-[1] tracking-[-0.02em] text-balance";
 
 /** A page title (/about, /contact, /privacy, /legal). */
 export const H1 =
-  "text-[length:var(--h1)] font-medium leading-[var(--h1-line)] tracking-[-0.03em] [&:lang(en)]:capitalize";
+  "text-[length:var(--h1)] font-medium leading-[var(--h1-line)] tracking-[-0.03em]";
 
 /** A document's section heading (/privacy, /legal). */
 export const H2 = "text-[length:var(--h2)] font-medium leading-[var(--h2-line)] tracking-[-0.02em]";
@@ -35,7 +35,7 @@ export const H2 = "text-[length:var(--h2)] font-medium leading-[var(--h2-line)] 
 /** typesafe's small mono label: SF Mono Regular (JetBrains Mono off Apple
  *  devices), 11px, a little open. A literal 400, not font-normal: that token
  *  is 440 for SF, and SF Mono has fixed cuts, so 440 would snap to Medium. */
-export const LABEL = "font-mono text-[11px] font-[400] leading-[1.2] tracking-[0.04em]";
+export const LABEL = "text-[15px] font-medium leading-[1.3]";
 
 /** The inverted mono tag that names a panel, as typesafe tags its windows. */
 export const TAG = `${LABEL} inline-block bg-ink px-1.5 py-0.5 text-paper`;

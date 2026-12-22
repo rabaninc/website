@@ -2,8 +2,11 @@
 
 import Image, { type StaticImageData } from "next/image";
 
-import druckbogen from "@/public/fenster/druckbogen.jpg";
-import schachtel from "@/public/fenster/schachtel.jpg";
+import s1 from "@/public/start/schritt-1.jpg";
+import s2 from "@/public/start/schritt-2.jpg";
+import s3 from "@/public/start/schritt-3.jpg";
+import s4 from "@/public/start/schritt-4.jpg";
+import s5 from "@/public/start/schritt-5.jpg";
 
 import { AppWindow, CardHeader, HeadButton, More } from "../app-window";
 
@@ -39,16 +42,15 @@ function glide(t: number, from: number, to: number) {
  *  shape, the app's large radius, a fall to black at its foot so the white
  *  bar stands on any picture. `look` is where in the picture the camera is,
  *  so each step shows another part of the same film. */
-function Film({ look = "50% 50%", children }: { look?: string; children: React.ReactNode }) {
+function Film({ step, children }: { step: number; children: React.ReactNode }) {
   return (
     <div className="relative mx-[7px] aspect-video shrink-0 overflow-hidden rounded-[12.5px] bg-app-video text-[20px] leading-[25px] text-app-video-ink">
       <Image
-        src={druckbogen}
+        src={STILLS[step]}
         alt=""
         fill
         sizes="(min-width: 1024px) 50vw, 90vw"
-        className="object-cover transition-[object-position] duration-700 ease-out"
-        style={{ objectPosition: look }}
+        className="object-cover"
       />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-app-video/70 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 px-[15px]">{children}</div>
@@ -222,8 +224,8 @@ function Bar({
   );
 }
 
-/** Where the camera looks in the one photo, step by step. */
-const LOOKS = ["50% 20%", "20% 55%", "80% 45%", "45% 90%", "65% 30%"];
+/** A still of every step of the one task. */
+const STILLS = [s1, s2, s3, s4, s5];
 
 /* ── 01 Record: in a job, someone films the task once ───────────────────── */
 
@@ -267,11 +269,13 @@ function Record({ c }: { c: WindowCopy }) {
       <div className="grid min-h-0 flex-1 grid-cols-3 content-start gap-5 px-5 pt-2.5 text-[20px] leading-[25px]">
         {t >= THERE && (
           <Show at={THERE}>
-            <Tile photo={druckbogen} name={c.process} state={r.draft} />
+            <Tile photo={s1} name={c.process} />
           </Show>
         )}
-        <Tile photo={schachtel} name={r.tiles[0]} />
-        <Tile photo={druckbogen} look="50% 100%" name={r.tiles[1]} />
+        <Tile photo={s5} name={r.tiles[0]} />
+        <Tile photo={s4} name={r.tiles[1]} />
+        <Tile photo={s2} name={r.tiles[2]} />
+        <Tile photo={s3} name={r.tiles[3]} />
       </div>
       {watching && (
         <p className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-3 text-[20px] leading-[25px] text-app-grey">
@@ -281,7 +285,7 @@ function Record({ c }: { c: WindowCopy }) {
       )}
       {filming && (
         <div className="absolute inset-0 z-10 overflow-hidden bg-app-video text-[20px] leading-[25px] text-app-video-ink">
-          <Image src={druckbogen} alt="" fill sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover" />
+          <Image src={STILLS[Math.min(4, Math.max(0, Math.floor((filmed / c.length) * 5)))]} alt="" fill sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover" />
           <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-app-video/75 to-transparent" />
           <div className="absolute left-[15px] top-[15px]">
             <VButton icon="x" />
@@ -344,12 +348,10 @@ const GRIP = SET + 5 * EACH + 500; // the grip of step 3 is taken
 const DROP = GRIP + 1300; // …and let go six seconds later in the film
 const SAVE = DROP + 600; // the check mark under the video
 const SAVED = SAVE + 280;
-const CHECK = SAVED + 1000; // „Geprüft“
-const CHECKED = CHECK + 280;
 
 export function CheckScene({ c, label }: Scene) {
   return (
-    <Playback length={CHECKED + 900}>
+    <Playback length={SAVED + 1200}>
       <AppWindow label={label} menu={c.menu}>
         <Check c={c} />
       </AppWindow>
@@ -360,7 +362,7 @@ export function CheckScene({ c, label }: Scene) {
 function Check({ c }: { c: WindowCopy }) {
   const t = useClock();
   const editing = t < SAVED;
-  // Step 3 starts six seconds later once the lead has moved its grip.
+  // Step 3 starts six seconds later once the user has moved its grip.
   const moved = c.steps[2].from + 6 * glide(t, GRIP, DROP);
   const starts = c.steps.map((s, i) => (i === 2 ? moved : s.from));
   const shown = t < SET ? 0 : Math.min(c.steps.length, 1 + Math.floor((t - SET) / EACH));
@@ -370,12 +372,12 @@ function Check({ c }: { c: WindowCopy }) {
   return (
     <>
       <CardHeader icon="tasks" title={c.process} right={<Close />} />
-      <Film look={LOOKS[active]}>
+      <Film step={active}>
         <Bar starts={starts} length={c.length} now={now} active={active} handles={editing} shown={shown} />
       </Film>
       <Controls
         left={editing ? <CButton icon="check" filled pressed={t >= SAVE} /> : <CButton icon="ellipsis" />}
-        right={!editing && t < CHECKED && <CButton icon="check" text={c.check.checked} filled pressed={t >= CHECK} />}
+        right={null}
       />
     </>
   );
@@ -408,7 +410,7 @@ function Follow({ c }: { c: WindowCopy }) {
   return (
     <>
       <CardHeader icon="tasks" title={c.process} right={<Close />} />
-      <Film look={LOOKS[active]}>
+      <Film step={active}>
         <Bar starts={starts} length={c.length} now={from + (to - from) * part} active={active} />
       </Film>
       <Controls playing next={t >= NEXT && t < NEXT_UP} />
