@@ -143,26 +143,37 @@ export const ENTRIES: Entry[] = [
   // revised 14.09.2026, read 03.10.2026). Only iCloud since 03.10.2026: Migadu is
   // retired, Google Workspace is off the table, Microsoft 365 may come later —
   // when the mailbox moves, this section and "transfers" change with it.
+  // Copies in Gmail and Claude added 22.12.2026 (policies.google.com/privacy and
+  // /frameworks, anthropic.com/legal/privacy of 10.12.2026, read that day).
   {
     id: "recipients",
-    title: { de: "Empfänger und Auftragsverarbeiter", en: "Recipients and processors" },
+    title: { de: "Empfänger", en: "Recipients" },
     body: {
       de: (
-        <p>
-          Vercel Inc., unser Hosting-Anbieter, verarbeitet die Anfragen, um
-          diese Website zu betreiben. Schreiben Sie uns eine E-Mail, liegt sie
-          in unserem Postfach bei iCloud Mail, einem Dienst der Apple
-          Distribution International Ltd. (Cork, Irland). Weitere Empfänger
-          gibt es nicht.
-        </p>
+        <>
+          <p>
+            Vercel Inc., unser Hosting-Anbieter, verarbeitet die Anfragen, um diese Website zu betreiben.
+          </p>
+          <p>
+            Schreiben Sie uns eine E-Mail, liegt sie in unserem Postfach bei iCloud Mail, einem Dienst der Apple Distribution International Ltd. (Cork, Irland). Ein Teil unserer E-Mails wird zusätzlich in ein Postfach bei Gmail kopiert, einem Dienst der Google Ireland Limited (Dublin, Irland).
+          </p>
+          <p>
+            Zum Lesen, Sortieren und Beantworten von E-Mails nutzen wir den KI-Assistenten Claude der Anthropic Ireland, Limited (Dublin, Irland). Er verarbeitet dabei den Inhalt Ihrer Nachricht.
+          </p>
+        </>
       ),
       en: (
-        <p>
-          Vercel Inc., our hosting provider, processes requests to run this
-          site. If you email us, your message is kept in our mailbox at iCloud
-          Mail, a service of Apple Distribution International Ltd. (Cork,
-          Ireland). There are no other recipients.
-        </p>
+        <>
+          <p>
+            Vercel Inc., our hosting provider, processes requests to run this site.
+          </p>
+          <p>
+            If you email us, your message is kept in our mailbox at iCloud Mail, a service of Apple Distribution International Ltd. (Cork, Ireland). Some of our emails are also copied to a mailbox at Gmail, a service of Google Ireland Limited (Dublin, Ireland).
+          </p>
+          <p>
+            We use the AI assistant Claude by Anthropic Ireland, Limited (Dublin, Ireland) to read, sort and answer emails. In doing so it processes the content of your message.
+          </p>
+        </>
       ),
     },
   },
@@ -178,25 +189,24 @@ export const ENTRIES: Entry[] = [
     title: { de: "Datenübermittlung in Drittländer", en: "International data transfers" },
     body: {
       de: (
-        <p>
-          Der serverseitige Code dieser Website läuft in Frankfurt am Main,
-          sodass Anfragen innerhalb der EU verarbeitet werden. Vercel ist ein
-          US-Unternehmen; für jeden Zugriff von außerhalb der EU stützen wir
-          uns auf die Standardvertragsklauseln der Europäischen Kommission.
-          Apple kann E-Mails auch auf Servern außerhalb der EU speichern und
-          stützt solche Übermittlungen ebenfalls auf die
-          Standardvertragsklauseln.
-        </p>
+        <>
+          <p>
+            Der serverseitige Code dieser Website läuft in Frankfurt am Main, sodass Anfragen innerhalb der EU verarbeitet werden. Vercel ist ein US-Unternehmen; für jeden Zugriff von außerhalb der EU stützen wir uns auf die Standardvertragsklauseln der Europäischen Kommission.
+          </p>
+          <p>
+            Apple, Google und Anthropic können E-Mails auch außerhalb der EU verarbeiten, vor allem in den USA. Apple und Anthropic stützen das auf Standardvertragsklauseln, Google auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln.
+          </p>
+        </>
       ),
       en: (
-        <p>
-          This site’s server-side code runs in Frankfurt, Germany, so requests
-          are processed inside the EU. Vercel is a US company, and for any
-          access from outside the EU we rely on the European Commission’s
-          standard contractual clauses. Apple may store emails on servers
-          outside the EU and bases such transfers on the standard contractual
-          clauses as well.
-        </p>
+        <>
+          <p>
+            This site’s server-side code runs in Frankfurt, Germany, so requests are processed inside the EU. Vercel is a US company, and for any access from outside the EU we rely on the European Commission’s standard contractual clauses.
+          </p>
+          <p>
+            Apple, Google and Anthropic may also process emails outside the EU, above all in the USA. Apple and Anthropic base this on standard contractual clauses, Google on the EU-US Data Privacy Framework and on standard contractual clauses.
+          </p>
+        </>
       ),
     },
   },
