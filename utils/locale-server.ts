@@ -3,14 +3,20 @@ import { cookies, headers } from "next/headers";
 import { LOCALE_COOKIE, type Locale } from "./locale";
 
 // Server half of the locale (see utils/locale.ts). The visitor's own choice
-// (the cookie the footer switch writes) wins; without one, the browser's
-// language preference decides; and with neither, German. Reading cookies() and
-// headers() makes a page dynamic — the home page already is (visitor geo), and
-// the others accept it for the switch.
+// (the cookie the language switch writes) wins. Without one, a visitor from a
+// German-speaking country gets German whatever the browser says, because many
+// company computers there run in English (Simon, 23.12.2026); from anywhere
+// else the browser's language preference decides; and with neither, German.
+// The country is Vercel's, read from the request and never stored; locally the
+// header is missing. Reading cookies() and headers() makes a page dynamic.
+const GERMAN_SPEAKING = new Set(["DE", "AT", "CH", "LI"]);
+
 export async function getLocale(): Promise<Locale> {
   const chosen = (await cookies()).get(LOCALE_COOKIE)?.value;
   if (chosen === "de" || chosen === "en") return chosen;
-  return fromAcceptLanguage((await headers()).get("accept-language"));
+  const h = await headers();
+  if (GERMAN_SPEAKING.has(h.get("x-vercel-ip-country") ?? "")) return "de";
+  return fromAcceptLanguage(h.get("accept-language"));
 }
 
 // Accept-Language is a weighted list ("de-CH, en;q=0.8, fr;q=0.5"). Take the

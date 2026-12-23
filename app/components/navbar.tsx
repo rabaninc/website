@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Locale } from "@/utils/locale";
 
+import { useLocaleSwitch } from "./language-flip";
 import { LinkStyle } from "./link-style";
 
 // The right-hand navbar links (also stacked in the phone menu), per language.
@@ -47,6 +48,9 @@ const UI = {
   en: { menu: "Menu", closeMenu: "Close menu", sections: "Section index", closeSections: "Close section index", signIn: "Sign in" },
 } as const;
 
+// The other language, named in itself, so whoever needs it can read it.
+const OTHER = { de: { lang: "en", name: "English" }, en: { lang: "de", name: "Deutsch" } } as const;
+
 // The app itself: signed out, every path there opens its sign-in screen.
 const APP_URL = "https://app.raban.ai";
 
@@ -73,6 +77,7 @@ function pathCrumbs(
 export function Navbar({ locale = "de" }: { locale?: Locale }) {
   const pathname = usePathname();
   const ui = UI[locale];
+  const switchLocale = useLocaleSwitch(locale);
   // Page-supplied labels for path segments the URL can't name (e.g. an id → its
   // person's name); pages dispatch "raban-crumb" once resolved.
   const [crumbOverrides, setCrumbOverrides] = useState<Record<string, string>>({});
@@ -138,6 +143,16 @@ export function Navbar({ locale = "de" }: { locale?: Locale }) {
         </a>
       </LinkStyle>
     </>
+  );
+
+  // The way to the other language: always in sight in the bar, on a phone too,
+  // never inside the menu (Simon, 23.12.2026).
+  const language = (
+    <LinkStyle chrome>
+      <button type="button" lang={OTHER[locale].lang} onClick={switchLocale} className="cursor-pointer bg-transparent p-0">
+        {OTHER[locale].name}
+      </button>
+    </LinkStyle>
   );
 
   // Close the phone navcard whenever the path changes. Resetting state on a route
@@ -281,9 +296,11 @@ export function Navbar({ locale = "de" }: { locale?: Locale }) {
       </div>
       <div className="hidden flex-none items-center gap-[var(--gutter)] sm:flex">
         {actions()}
+        {language}
       </div>
       {/* Phone: one button toggles the navcard, swapping + for × in place. */}
-      <div className="flex h-[var(--nav-h)] flex-none items-center sm:hidden">
+      <div className="flex h-[var(--nav-h)] flex-none items-center gap-[var(--gutter)] sm:hidden">
+        {language}
         <LinkStyle chrome>
           <button
             type="button"

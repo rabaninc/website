@@ -64,12 +64,12 @@ export function document(page: Page, locale: Locale): string {
 
 const LLMS = {
   de: {
-    how: "Jede Seite gibt es auch als Markdown: an ihrer eigenen Adresse mit `Accept: text/markdown` oder unter ihrem Pfad mit `.md` (die Startseite unter `/index.md`). Die Sprache folgt `Accept-Language`; ohne Angabe Deutsch.",
+    how: "Jede Seite gibt es auch als Markdown: an ihrer eigenen Adresse mit `Accept: text/markdown` oder unter ihrem Pfad mit `.md` (die Startseite unter `/index.md`). Aus Deutschland, Österreich und der Schweiz auf Deutsch, sonst folgt die Sprache `Accept-Language`; ohne Angabe Deutsch.",
     pages: "Seiten",
     full: "Alle Seiten in einer Datei",
   },
   en: {
-    how: "Every page is also available as Markdown: at its own address with `Accept: text/markdown`, or at its path plus `.md` (the home page at `/index.md`). The language follows `Accept-Language`; without one, German.",
+    how: "Every page is also available as Markdown: at its own address with `Accept: text/markdown`, or at its path plus `.md` (the home page at `/index.md`). From Germany, Austria and Switzerland it is in German; elsewhere the language follows `Accept-Language`; without one, German.",
     pages: "Pages",
     full: "All pages in one file",
   },
