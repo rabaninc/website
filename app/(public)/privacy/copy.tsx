@@ -63,7 +63,7 @@ export const ENTRIES: Entry[] = [
             Unser Hosting-Anbieter Vercel Inc. (USA) liefert die Seiten von Frankfurt am Main aus. Dabei speichert er für eine Stunde die aufgerufene Seite, den Zeitpunkt, den HTTP-Status, den Browser und die Region. Für Zugriffe aus den USA gelten die Standardvertragsklauseln der EU. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
           <p>
-            Wir nutzen keine Analyse, kein Tracking und keine Werbung. Nur wenn Sie in der Fußzeile die Sprache wechseln, merkt sich ein Cookie diese Wahl für ein Jahr (§ 25 Abs. 2 TDDDG).
+            Wir nutzen keine Analyse, kein Tracking und keine Werbung. Damit die Seite in einer passenden Sprache erscheint, lesen wir beim Aufruf das Land, aus dem Sie zugreifen, und die Spracheinstellung Ihres Browsers; wir speichern beides nicht. Nur wenn Sie die Sprache wechseln, merkt sich ein Cookie diese Wahl für ein Jahr (§ 25 Abs. 2 TDDDG).
           </p>
         </>
       ),
@@ -73,7 +73,7 @@ export const ENTRIES: Entry[] = [
             Our hosting provider Vercel Inc. (USA) serves the pages from Frankfurt, Germany. For one hour it stores the page requested, the time, the HTTP status, the browser and the region. The EU’s standard contractual clauses apply to any access from the USA. The legal basis is our legitimate interest in a working and secure website (Art. 6 (1) (f) GDPR).
           </p>
           <p>
-            We use no analytics, no tracking and no advertising. Only if you switch the language in the footer does a cookie remember that choice for one year (§ 25 (2) TDDDG).
+            We use no analytics, no tracking and no advertising. To show the page in a suitable language, we read the country you are visiting from and your browser’s language setting when the page loads; we store neither. Only if you switch the language does a cookie remember that choice for one year (§ 25 (2) TDDDG).
           </p>
         </>
       ),

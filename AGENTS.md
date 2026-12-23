@@ -21,8 +21,7 @@ Repo, hier bewusst nicht verlinkt): die
 Gestaltungssprache, die Navigationsleiste, die Fusszeile, der Hell-Dunkel-Schalter
 und das Seitenraster. **Nicht übernommen** wurden
 Anmeldung/Konten, die `/backdoor`-Oberfläche und sämtliche personenbezogenen
-Daten. Seit dem 29.09.2026 trägt die Navbar rechts „Anmelden" („Sign in") als
-letzten Punkt, als Text wie die anderen, ebenso die Fußkarte in der Spalte
+Daten. Seit dem 29.09.2026 trägt die Navbar rechts „Anmelden" („Sign in"), als Text wie die anderen, ebenso die Fußkarte in der Spalte
 „Raban" — nur ein Link auf
 `https://app.raban.ai`, dessen Anmeldung dort liegt; die Website selbst hat
 weiter keine Konten.
@@ -83,6 +82,12 @@ schreibt daraus das Markdown, beides kann also nicht auseinanderlaufen. Wer
 einen Text ändert, ändert ihn dort; eine neue Seite kommt in
 `app/md/pages.ts`. Die gezeichneten App-Fenster stehen im Markdown als ihr
 Alt-Text (es gibt kein Bild, auf das man verlinken könnte).
+
+**Sprache (Simon, 23.12.2026):** Aus Deutschland, Österreich, der Schweiz und Liechtenstein erscheint die Seite immer
+auf Deutsch, auch wenn der Browser Englisch meldet; von anderswo entscheidet der Browser (`utils/locale-server.ts`,
+Land aus Vercels Kopfzeile `x-vercel-ip-country`, nicht gespeichert, steht in der Datenschutzerklärung). Der Wechsel
+steht als Wort („English“ / „Deutsch“) ganz rechts in der Navbar, auch am Handy immer sichtbar, dazu der Schalter in
+der Fußkarte. Die eigene Wahl gewinnt und gilt ein Jahr (Cookie).
 
 **Titel und falsche Adressen (03.10.2026):** Jede Seite trägt im Tab und in
 Suchergebnissen ihren eigenen Titel, denselben wie im Markdown („Raban - Über
