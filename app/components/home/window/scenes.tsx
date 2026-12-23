@@ -2,11 +2,13 @@
 
 import Image, { type StaticImageData } from "next/image";
 
-import s1 from "@/public/start/schritt-1.jpg";
-import s2 from "@/public/start/schritt-2.jpg";
-import s3 from "@/public/start/schritt-3.jpg";
-import s4 from "@/public/start/schritt-4.jpg";
-import s5 from "@/public/start/schritt-5.jpg";
+import s1 from "@/public/start/montieren-1.jpg";
+import s2 from "@/public/start/montieren-2.jpg";
+import s3 from "@/public/start/montieren-3.jpg";
+import s4 from "@/public/start/montieren-4.jpg";
+import s5 from "@/public/start/montieren-5.jpg";
+import fertig from "@/public/start/montieren-fertig.jpg";
+import kabel from "@/public/start/montieren-kabel.jpg";
 
 import { AppWindow, CardHeader, HeadButton, More } from "../app-window";
 
@@ -269,13 +271,13 @@ function Record({ c }: { c: WindowCopy }) {
       <div className="grid min-h-0 flex-1 grid-cols-3 content-start gap-5 px-5 pt-2.5 text-[20px] leading-[25px]">
         {t >= THERE && (
           <Show at={THERE}>
-            <Tile photo={s1} name={c.process} />
+            <Tile photo={s3} name={c.process} />
           </Show>
         )}
-        <Tile photo={s5} name={r.tiles[0]} />
-        <Tile photo={s4} name={r.tiles[1]} />
-        <Tile photo={s2} name={r.tiles[2]} />
-        <Tile photo={s3} name={r.tiles[3]} />
+        <Tile photo={s1} name={r.tiles[0]} />
+        <Tile photo={s2} name={r.tiles[1]} />
+        <Tile photo={kabel} name={r.tiles[2]} />
+        <Tile photo={fertig} name={r.tiles[3]} />
       </div>
       {watching && (
         <p className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-3 text-[20px] leading-[25px] text-app-grey">

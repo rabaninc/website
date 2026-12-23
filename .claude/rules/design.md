@@ -25,7 +25,7 @@ existiert hier nicht.
 Gilt vor allem, was darunter steht. Farben (nur als Tokens in `app/globals.css`): Papier `#F0F2EE`, Schrift `#171D16`,
 Reseda `#4F6646` (RAL 6011, das Grün deutscher Werkzeugmaschinen, abgedunkelt) für Knöpfe, Schrittleiste und den einen
 großen Block, Schrank `#E1E5DE`, Fußkarte `#22301F`. Eine Schrift: Barlow, 400 und 600. Das Eine, was auffällt, ist der
-Film mit der Schrittleiste; alles andere bleibt ruhig. Hintergrund einfarbig, große Abschnitte über die volle Breite,
+Film mit der Schrittleiste (drei Beispiele zum Umschalten, das gewählte grün unterstrichen); alles andere bleibt ruhig. Hintergrund einfarbig, große Abschnitte über die volle Breite,
 keine Klammern, Raster oder Mono-Schrift auf der Startseite. Globus, Preistabelle und Reißverschluss gibt es nicht mehr;
 ihre Regeln unten sind Geschichte. Navbar, Fußkarte, Schalter, Abschnittsverzeichnis und die App-Fenster gelten weiter
 wie unten beschrieben.
