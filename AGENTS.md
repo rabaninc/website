@@ -43,10 +43,12 @@ angepasst werden, sonst blockiert der Browser es.
 
 **Texte und Grafiken (Umbau 22.12.2026, Simon).** Die Seite spricht zu Geschäftsführern und Betriebsleitern in der
 Fertigung und sagt **„Sie“**, auf jeder Seite. Startseite: Leitsatz „Einmal zeigen. Jeder kann es nachmachen.“, ein
-Satz, ein Knopf; darunter ein stummer Film einer Aufgabe an einer CNC-Drehmaschine mit antippbarer Schrittleiste
-(`app/components/home/schritt-film.tsx`, `public/start/`, Clips von Mixkit, freie Lizenz); „Einer kann es. Und wenn er
+Satz, ein Knopf; darunter drei stumme Filme zum Umschalten (Montieren, Blech biegen, Maschine einrichten; Simon, 23.12.2026) mit
+antippbarer Schrittleiste (`app/components/home/schritt-film.tsx`, `public/start/`, Clips von Pexels und Mixkit, freie
+Lizenz, Quellen im Kopf der Datei). Die Beispiele heißen nach der Tätigkeit, nie nach der Branche, damit sich niemand
+ausgeschlossen fühlt; deshalb heißt es auch „am Arbeitsplatz“, nicht „an der Maschine“; „Einer kann es. Und wenn er
 fehlt?“ mit drei Fällen; die App in drei gezeichneten Fenstern (`app/components/home/window/`), dieselbe Aufgabe wie
-im Film; wie wir anfangen (Test kostenlos, kein Preis); wer wir sind; fünf Fragen zu Videos, Daten und Betriebsrat.
+im ersten Film; wie wir anfangen (Test kostenlos, kein Preis); wer wir sind; fünf Fragen zu Videos, Daten und Betriebsrat.
 `/about`: Auszeichnung mit Karte und Fotos, Team; kein Pitch Deck (Simon, 22.12.2026). `/contact`: eine Zeile, die Adresse, was nach dem Schreiben passiert. Namen und
 Erkennbares zu Pilotbetrieben stehen nie auf der Seite. Sprachen der App nur nennen, wenn es sie in der App gibt.
 Das `Placeholder`-Bauteil bleibt für offene Stellen; vor jedem Livegang muss `grep -rn "<Placeholder" app` leer

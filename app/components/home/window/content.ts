@@ -1,6 +1,6 @@
 // What the three app windows on home show, in both languages: one station in
-// a machine shop, and in it setting up the CNC lathe for a new job — filmed
-// once, split into steps, followed at the machine. Station and steps are
+// an assembly shop, and in it fitting the cover of an engine — filmed
+// once, split into steps, followed at the workplace. Station and steps are
 // invented; the account is Johannes Koch's in the
 // firm "Raban", as in the founders' own login.
 
@@ -33,19 +33,19 @@ export type WindowCopy = {
 export const WINDOWS: Record<"de" | "en", WindowCopy> = {
   de: {
     menu: { search: "Suchen", orders: "Stationen", person: "Johannes Koch", firm: "Raban" },
-    order: "CNC-Drehmaschine",
-    process: "Neuen Auftrag einrichten",
+    order: "Motormontage",
+    process: "Deckel montieren",
     steps: [
-      { name: "Werte eingeben", from: 0 },
-      { name: "Anzeige prüfen", from: 21 },
-      { name: "Spannfutter messen", from: 52 },
-      { name: "Maschine starten", from: 84 },
-      { name: "Erstes Teil drehen", from: 109 },
+      { name: "Zahnräder prüfen", from: 0 },
+      { name: "Dichtung auflegen", from: 21 },
+      { name: "Deckel aufsetzen", from: 52 },
+      { name: "Deckel festklopfen", from: 84 },
+      { name: "Schrauben einsetzen", from: 109 },
     ],
     length: 134,
     record: {
       button: "Video aufnehmen",
-      tiles: ["Spannbacken wechseln", "Werkzeug vermessen", "Kühlmittel nachfüllen", "Späne entfernen"],
+      tiles: ["Zahnräder einsetzen", "Dichtung wechseln", "Kabel anschließen", "Motor prüfen"],
       draft: "5 Schritte",
       watching: "Raban sieht sich das Video an …",
     },
@@ -53,19 +53,19 @@ export const WINDOWS: Record<"de" | "en", WindowCopy> = {
   },
   en: {
     menu: { search: "Search", orders: "Stations", person: "Johannes Koch", firm: "Raban" },
-    order: "CNC lathe",
-    process: "Setting up a new job",
+    order: "Engine assembly",
+    process: "Fitting the cover",
     steps: [
-      { name: "Enter the values", from: 0 },
-      { name: "Check the display", from: 21 },
-      { name: "Measure the chuck", from: 52 },
-      { name: "Start the machine", from: 84 },
-      { name: "Turn the first part", from: 109 },
+      { name: "Check the gears", from: 0 },
+      { name: "Lay on the gasket", from: 21 },
+      { name: "Put on the cover", from: 52 },
+      { name: "Tap it down", from: 84 },
+      { name: "Insert the bolts", from: 109 },
     ],
     length: 134,
     record: {
       button: "Record video",
-      tiles: ["Changing the chuck jaws", "Measuring a tool", "Topping up coolant", "Clearing the chips"],
+      tiles: ["Inserting the gears", "Changing the gasket", "Connecting the cable", "Checking the engine"],
       draft: "5 steps",
       watching: "Raban is watching the video …",
     },
