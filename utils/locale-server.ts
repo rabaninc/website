@@ -11,11 +11,18 @@ import { LOCALE_COOKIE, type Locale } from "./locale";
 // header is missing. Reading cookies() and headers() makes a page dynamic.
 const GERMAN_SPEAKING = new Set(["DE", "AT", "CH", "LI"]);
 
-export async function getLocale(): Promise<Locale> {
+//
+// A program that reads the page itself, a search engine's or an assistant's,
+// also gets German: it asks from the USA in English by habit, and would keep
+// the English page for a German question. Browsers name themselves with
+// Sec-Fetch-Mode, programs do not. The Markdown for agents still follows
+// Accept-Language (`agent`), because there someone asks for it on purpose.
+export async function getLocale(reader: "browser" | "agent" = "browser"): Promise<Locale> {
   const chosen = (await cookies()).get(LOCALE_COOKIE)?.value;
   if (chosen === "de" || chosen === "en") return chosen;
   const h = await headers();
   if (GERMAN_SPEAKING.has(h.get("x-vercel-ip-country") ?? "")) return "de";
+  if (reader === "browser" && !h.has("sec-fetch-mode")) return "de";
   return fromAcceptLanguage(h.get("accept-language"));
 }
 

@@ -3,14 +3,14 @@ import { Fotos } from "@/app/components/pitch/fotos";
 import { Karte } from "@/app/components/pitch/karte";
 import { Team } from "@/app/components/pitch/team";
 import { BODY, DISPLAY_FIT } from "@/app/components/type";
-import { titleAt } from "@/app/md/pages";
+import { metadataAt } from "@/app/md/pages";
 import { getLocale } from "@/utils/locale-server";
 
 import { AWARD, fotosFor, TEAM, teamFor } from "./copy";
 
 // The tab and search results name the page (app/md/pages.ts).
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: titleAt("/about", await getLocale()) };
+  return metadataAt("/about", await getLocale());
 }
 
 // /about opens with the AI Start award (2026-10-06; Johannes picked the map):

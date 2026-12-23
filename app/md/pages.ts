@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
+
 import { footerMarkdown } from "@/app/components/footer";
 import { PREVIEW } from "@/app/preview";
 import type { Locale } from "@/utils/locale";
 import { ORIGIN, blocks, link, list } from "@/utils/markdown";
 
 import * as about from "../(public)/about/copy";
+import * as guide from "../(public)/arbeitsanweisung-aus-video/copy";
 import * as contact from "../(public)/contact/copy";
 import * as home from "../(public)/copy";
 import * as legal from "../(public)/legal/copy";
@@ -14,10 +17,28 @@ import * as privacy from "../(public)/privacy/copy";
 // beside its copy. A page's Markdown lives at its own address (asked with
 // Accept: text/markdown) and at its .md twin — /index.md for the home page —
 // both routed to app/md/ by next.config.ts. A new page goes in this list.
-type Page = { path: string; name: (locale: Locale) => string; markdown: (locale: Locale) => string };
+type Page = {
+  path: string;
+  name: (locale: Locale) => string;
+  markdown: (locale: Locale) => string;
+  /** What search results show, where it is not „Raban - <name>“ and the
+   *  site's own description. */
+  search?: (locale: Locale) => { title: string; description: string };
+};
 
 export const PAGES: Page[] = [
-  { path: "/", name: (l) => ({ de: "Startseite", en: "Home" })[l], markdown: home.markdown },
+  {
+    path: "/",
+    name: (l) => ({ de: "Startseite", en: "Home" })[l],
+    markdown: home.markdown,
+    search: (l) => ({ title: PREVIEW[l].search, description: PREVIEW[l].description }),
+  },
+  {
+    path: guide.PATH,
+    name: (l) => guide.T[l].h1,
+    markdown: guide.markdown,
+    search: (l) => guide.T[l],
+  },
   { path: "/about", name: (l) => about.T[l].label, markdown: about.markdown },
   { path: "/contact", name: (l) => contact.T[l].label, markdown: contact.markdown },
   { path: "/privacy", name: (l) => privacy.H1[l], markdown: privacy.markdown },
@@ -33,13 +54,27 @@ function twin(page: Page): string {
   return page.path === "/" ? "/index.md" : `${page.path}.md`;
 }
 
-/** A page's title: the link preview's line on the home page, „Raban - <name>“
- *  on the others. The browser tab and search results show it (each page's
+/** A page's title: its own search title (the home page and the guide say what
+ *  people look for, since 2026-12-23), else „Raban - <name>“. The browser tab and search results show it (each page's
  *  generateMetadata reads it here, since 2026-10-03; before, every tab said
  *  „Raban“), and its Markdown's frontmatter carries the same. */
 export function titleAt(path: string, locale: Locale): string {
   const page = pageAt(path);
-  return !page || page.path === "/" ? PREVIEW[locale].title : `Raban - ${page.name(locale)}`;
+  if (!page) return PREVIEW[locale].search;
+  return page.search?.(locale).title ?? `Raban - ${page.name(locale)}`;
+}
+
+function descriptionAt(path: string, locale: Locale): string {
+  return pageAt(path)?.search?.(locale).description ?? PREVIEW[locale].description;
+}
+
+/** A page's <head>: title, description and its one true address. */
+export function metadataAt(path: string, locale: Locale): Metadata {
+  return {
+    title: titleAt(path, locale),
+    description: descriptionAt(path, locale),
+    alternates: { canonical: path },
+  };
 }
 
 /** The frontmatter an agent reads first, as Cloudflare's Markdown for Agents
@@ -49,7 +84,7 @@ function frontmatter(page: Page, locale: Locale): string {
   return [
     "---",
     `title: ${JSON.stringify(titleAt(page.path, locale))}`,
-    `description: ${JSON.stringify(PREVIEW[locale].description)}`,
+    `description: ${JSON.stringify(descriptionAt(page.path, locale))}`,
     `url: ${new URL(page.path, ORIGIN)}`,
     `language: ${locale}`,
     `image: ${new URL(`/vorschau/${locale}.png`, ORIGIN)}`,

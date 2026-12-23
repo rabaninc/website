@@ -15,7 +15,7 @@ const NOT_FOUND = {
 export async function GET(_: Request, { params }: { params: Promise<{ seite?: string[] }> }) {
   const { seite = [] } = await params;
   const page = pageAt(`/${seite.join("/")}`);
-  const locale = await getLocale();
+  const locale = await getLocale("agent");
   const headers = new Headers({
     "Content-Type": "text/markdown; charset=utf-8",
     // The same address answers HTML or Markdown, in German or English.

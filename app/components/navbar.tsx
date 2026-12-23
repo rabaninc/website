@@ -32,11 +32,13 @@ const GLOBE_PAGES = new Set(["/"]);
 const CRUMBS: Record<Locale, Record<string, string>> = {
   de: {
     ...Object.fromEntries(NAV_LINKS.de),
+    "/arbeitsanweisung-aus-video": "Anleitung",
     "/privacy": "Datenschutz",
     "/legal": "Impressum",
   },
   en: {
     ...Object.fromEntries(NAV_LINKS.en),
+    "/arbeitsanweisung-aus-video": "Guide",
     "/privacy": "Privacy policy",
     "/legal": "Legal notice",
   },

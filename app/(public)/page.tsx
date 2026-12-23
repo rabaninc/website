@@ -2,20 +2,42 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { titleAt } from "@/app/md/pages";
+import { metadataAt } from "@/app/md/pages";
 import johannes from "@/public/team/johannes.jpg";
 import simon from "@/public/team/simon.jpg";
+import type { Locale } from "@/utils/locale";
 import { getLocale } from "@/utils/locale-server";
+import { ORIGIN } from "@/utils/markdown";
 
 import { SchrittFilm } from "../components/home/schritt-film";
 import { WINDOWS } from "../components/home/window/content";
 import { CheckScene, FollowScene, RecordScene } from "../components/home/window/scenes";
 import { BODY, SECTION } from "../components/type";
+import { PREVIEW } from "../preview";
+import { PATH as GUIDE } from "./arbeitsanweisung-aus-video/copy";
 import { T } from "./copy";
 
 // The tab and search results name the page (app/md/pages.ts).
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: titleAt("/", await getLocale()) };
+  return metadataAt("/", await getLocale());
+}
+
+/** schema.org's Organization, only what the pages say in words too. */
+function organization(locale: Locale) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${ORIGIN}/#organization`,
+    name: "Raban",
+    legalName: "Raban GbR",
+    url: ORIGIN,
+    logo: `${ORIGIN}/icon1.png`,
+    description: PREVIEW[locale].description,
+    email: "humans@raban.ai",
+    address: { "@type": "PostalAddress", addressLocality: "Heilbronn", addressCountry: "DE" },
+    founder: T[locale].team.people.map((name) => ({ "@type": "Person", name })),
+    sameAs: ["https://www.linkedin.com/company/raban-ai"],
+  };
 }
 
 // The home page (rebuild of 2026-12-22): what Raban does in one line, a real
@@ -49,6 +71,12 @@ export default async function HomePage() {
 
   return (
     <main className="bg-paper text-ink">
+      {/* Who Raban is, for machines: the name alone also belongs to a person,
+          a place and other firms. „<“ escaped, as Next asks for inline JSON. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization(locale)).replace(/</g, "\\u003c") }}
+      />
       <section className={`${WRAP} pb-20 pt-[calc(var(--nav-h)+36px)] md:pb-28 md:pt-[calc(var(--nav-h)+56px)]`}>
         <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-20">
           <h1 className="whitespace-pre-line text-[clamp(38px,4.6vw,68px)] font-medium leading-[1] tracking-[-0.025em]">
@@ -103,6 +131,11 @@ export default async function HomePage() {
             );
           })}
         </ol>
+        <p className="mt-16 text-[18px] md:mt-24 md:text-[20px]">
+          <Link href={GUIDE} className="font-medium text-reseda underline underline-offset-4 hover:text-slab">
+            {t.guide}
+          </Link>
+        </p>
       </section>
 
       {/* How a firm starts, and what it costs. */}
