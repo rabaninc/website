@@ -32,6 +32,7 @@ const T = {
         label: "Raban",
         links: [
           ["/about", "Über uns"],
+          ["/arbeitsanweisung-aus-video", "Anleitung"],
           ["/contact", "Kontakt"],
           ["https://app.raban.ai", "Anmelden"],
         ],
@@ -55,6 +56,7 @@ const T = {
         label: "Raban",
         links: [
           ["/about", "About"],
+          ["/arbeitsanweisung-aus-video", "Guide"],
           ["/contact", "Contact"],
           ["https://app.raban.ai", "Sign in"],
         ],

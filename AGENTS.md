@@ -89,10 +89,19 @@ Land aus Vercels Kopfzeile `x-vercel-ip-country`, nicht gespeichert, steht in de
 steht als Wort („English“ / „Deutsch“) ganz rechts in der Navbar, auch am Handy immer sichtbar, dazu der Schalter in
 der Fußkarte. Die eigene Wahl gewinnt und gilt ein Jahr (Cookie).
 
+**Gefunden werden (Simon, 23.12.2026):** Suchmaschinen und KI-Assistenten nennen Seiten, deren Titel, erster Absatz
+und Überschriften die Frage der Leute in deren Worten beantworten (Studie arXiv 2610.15033, Oktober 2026; Extradateien,
+FAQ-Blöcke und schema.org bringen dort nichts Messbares, Googles Leitfaden vom 02.12.2026 sagt dasselbe). Deshalb sagt
+die Startseite in Titel, Beschreibung und erstem Absatz „Arbeitsanweisung“, und `/arbeitsanweisung-aus-video`
+beantwortet genau eine Frage. Weitere solche Seiten nur, wenn wir dazu etwas Eigenes wissen, nie eine Seite je
+Suchwort. Was dort über Raban steht, muss die App heute können. Titel, Beschreibung und feste Adresse jeder Seite kommen
+aus `metadataAt` in `app/md/pages.ts`; die Sitemap liest dieselbe Liste. Programme, die eine Seite lesen, bekommen immer
+Deutsch (`utils/locale-server.ts`), sonst läge bei ihnen die englische Fassung.
+
 **Titel und falsche Adressen (03.10.2026):** Jede Seite trägt im Tab und in
 Suchergebnissen ihren eigenen Titel, denselben wie im Markdown („Raban - Über
-uns“ …, die Startseite „Raban - Wissen was bleibt“; `titleAt` in
-`app/md/pages.ts`, vorher hieß jede Seite nur „Raban“). Eine falsche Adresse
+uns“ …; Startseite und Anleitung tragen eigene Suchtitel, geteilte Links zeigen weiter „Raban - Wissen was bleibt“; `titleAt` in
+`app/md/pages.ts`). Eine falsche Adresse
 zeigt „Seite nicht gefunden.“ mit einem Link zur Startseite im selben Rahmen
 wie jede Seite, mit Fußkarte und Schaltern (`app/not-found.tsx` legt das
 Layout von `(public)` darum), und die Navbar nennt nur Seiten, die es gibt.

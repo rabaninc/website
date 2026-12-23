@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DISPLAY, LABEL } from "@/app/components/type";
-import { titleAt } from "@/app/md/pages";
+import { metadataAt } from "@/app/md/pages";
 import { getLocale } from "@/utils/locale-server";
 
 import { Address } from "./address";
@@ -8,7 +8,7 @@ import { T } from "./copy";
 
 // The tab and search results name the page (app/md/pages.ts).
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: titleAt("/contact", await getLocale()) };
+  return metadataAt("/contact", await getLocale());
 }
 
 // Kontakt in the home page's language (Johannes, 2026-09-29): one display

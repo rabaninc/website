@@ -7,7 +7,8 @@ import { blocks, link, list } from "@/utils/markdown";
 export const T = {
   de: {
     lede: "Einmal zeigen.\nJeder kann es nachmachen.",
-    deck: "Ein erfahrener Kollege macht die Aufgabe einmal vor und nimmt sie freihändig auf. Raban teilt das Video in Schritte. Die laufen dann direkt am Arbeitsplatz.",
+    deck: "Ein erfahrener Kollege macht die Aufgabe einmal vor und nimmt sie freihändig auf. Raban macht aus dem Video eine Arbeitsanweisung in Schritten. Die läuft dann direkt am Arbeitsplatz.",
+    guide: "So wird aus einem Video eine Arbeitsanweisung",
     cta: "Gespräch vereinbaren",
     film: {
       choose: "Beispiel wählen",
@@ -129,7 +130,8 @@ export const T = {
   },
   en: {
     lede: "Show it once.\nAnyone can follow.",
-    deck: "An experienced colleague does the task once and records it hands-free. Raban splits the video into steps. They then play right at the workplace.",
+    deck: "An experienced colleague does the task once and records it hands-free. Raban turns the video into a step-by-step work instruction. It then plays right at the workplace.",
+    guide: "How to create work instructions from video",
     cta: "Arrange a call",
     film: {
       choose: "Choose an example",
@@ -265,6 +267,7 @@ export function markdown(locale: Locale): string {
     list(t.why.cases.map(([label, text]) => `**${label}:** ${text}`)),
     `## ${t.how}`,
     ...t.rows.map((row) => blocks(`### ${row.title}`, row.body, `*${row.alt}*`)),
+    link(t.guide, "/arbeitsanweisung-aus-video"),
     `## ${t.start.title}`,
     list(t.start.steps.map(([label, text]) => `**${label}:** ${text}`)),
     t.start.price,
