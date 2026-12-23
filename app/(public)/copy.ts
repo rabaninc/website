@@ -14,7 +14,7 @@ export const T = {
       jump: "Zu Schritt",
       pause: "Film anhalten",
       play: "Film abspielen",
-      other: { question: "Ihre Aufgabe ist nicht dabei?", link: "Zeigen Sie sie uns." },
+      other: "Das geht mit jeder Aufgabe, die man vormachen kann.",
       tasks: [
         {
           id: "montieren",
@@ -136,7 +136,7 @@ export const T = {
       jump: "Go to step",
       pause: "Pause film",
       play: "Play film",
-      other: { question: "Your task isn’t here?", link: "Show it to us." },
+      other: "This works for any task you can show.",
       tasks: [
         {
           id: "montieren",
@@ -260,7 +260,7 @@ export function markdown(locale: Locale): string {
     t.deck,
     link(t.cta, "/contact"),
     ...t.film.tasks.map((task) => `**${task.name}:** *${task.label}*`),
-    `${t.film.other.question} ${link(t.film.other.link, "/contact")}`,
+    t.film.other,
     `## ${t.why.display.replace("\n", " ")}`,
     list(t.why.cases.map(([label, text]) => `**${label}:** ${text}`)),
     `## ${t.how}`,

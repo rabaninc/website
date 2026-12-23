@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 // The hero's picture: a real task, and under it the thing Raban does with it.
@@ -48,8 +47,8 @@ export function SchrittFilm({
   jump: string;
   pause: string;
   play: string;
-  /** For the firm whose task is not here: a question and a link. */
-  other: { question: string; link: string };
+  /** For the firm whose task is not among the three. */
+  other: string;
 }) {
   const films = useRef<(HTMLVideoElement | null)[]>([]);
   const [task, setTask] = useState(0);
@@ -178,12 +177,7 @@ export function SchrittFilm({
           );
         })}
       </ol>
-      <p className="mt-6 text-[18px] leading-[1.4]">
-        {other.question}{" "}
-        <Link href="/contact" className="font-medium text-reseda underline underline-offset-4 hover:text-slab">
-          {other.link}
-        </Link>
-      </p>
+      <p className="mt-6 text-[18px] leading-[1.4] md:text-[20px]">{other}</p>
     </div>
   );
 }
